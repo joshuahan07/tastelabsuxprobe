@@ -1,10 +1,13 @@
 import json
+import math
 import sys
 from pathlib import Path
 
 DEFAULT_LOG_PATH = Path(__file__).parent / "sample_log.json"
+CLICK_TOLERANCE_PX = 15
 MIN_FAILED_ATTEMPTS = 2
-REQUIRED_STEP_FIELDS = ["step", "action", "page_before", "state_changed"]
+REQUIRED_FIELDS = ["n", "action"]
+CATEGORY = "dead_end"
 
 
 def load_log(log_path):
@@ -16,67 +19,130 @@ def load_log(log_path):
     except json.JSONDecodeError as error:
         sys.exit(f"Error: log file is not valid JSON ({error})")
 
-    if not isinstance(log_data, dict) or "steps" not in log_data:
-        sys.exit("Error: log must be a JSON object with a 'steps' key.")
-    if not isinstance(log_data["steps"], list):
-        sys.exit("Error: 'steps' must be a list.")
+    if not isinstance(log_data, dict) or not isinstance(log_data.get("measurements"), list):
+        sys.exit("Error: log must be a JSON object with a 'measurements' list.")
 
-    for index, step in enumerate(log_data["steps"]):
-        for field in REQUIRED_STEP_FIELDS:
-            if field not in step:
-                sys.exit(f"Error: step at position {index} is missing required field '{field}'.")
+    for index, measurement in enumerate(log_data["measurements"]):
+        if not isinstance(measurement, dict):
+            sys.exit(f"Error: measurement at position {index} is not an object.")
+        for field in REQUIRED_FIELDS:
+            if field not in measurement:
+                sys.exit(f"Error: measurement at position {index} is missing required field '{field}'.")
     return log_data
 
 
-def element_key(step):
-    if step.get("target"):
-        return step["target"]
-    if step.get("coordinates"):
-        return tuple(step["coordinates"])
-    return None
+def valid_coords(coords):
+    if not isinstance(coords, (list, tuple)) or len(coords) != 2:
+        return False
+    return all(
+        isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+        for value in coords
+    )
+
+
+def coordinates_match(coords_a, coords_b):
+    if not valid_coords(coords_a) or not valid_coords(coords_b):
+        return False
+    return math.dist(coords_a, coords_b) <= CLICK_TOLERANCE_PX
+
+
+def page_of(signature):
+    if not isinstance(signature, str) or "|" not in signature:
+        return None
+    url = signature.rpartition("|")[0].strip()
+    return url or None
+
+
+def state_changed(measurement):
+    before = measurement.get("sig_before")
+    after = measurement.get("sig_after")
+    if before is None or after is None:
+        return None
+    return before != after
+
+
+def scroll_position(measurement):
+    value = measurement.get("scroll_total")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def same_context(a, b):
+    page_a = page_of(a.get("sig_before"))
+    scroll_a = scroll_position(a)
+    return (
+        page_a is not None
+        and page_a == page_of(b.get("sig_before"))
+        and scroll_a is not None
+        and scroll_a == scroll_position(b)
+    )
+
+
+def is_failed_click(measurement):
+    return (
+        measurement["action"] == "click"
+        and valid_coords(measurement.get("coords"))
+        and state_changed(measurement) is False
+        and not measurement.get("error_message")
+    )
+
+
+def build_flag(log_data, run, index):
+    first = run[0]
+    page = page_of(first.get("sig_before"))
+    return {
+        "id": f"{log_data.get('session_id', 'session')}-{CATEGORY}-{index:03d}",
+        "category": CATEGORY,
+        "severity": None,
+        "site": log_data.get("site"),
+        "task": log_data.get("task"),
+        "step": first["n"],
+        "steps": [m["n"] for m in run],
+        "page": page,
+        "expected": "Clicking an element produces a visible response or state change",
+        "observed": (
+            f"{len(run)} consecutive clicks within {CLICK_TOLERANCE_PX}px of "
+            f"({first['coords'][0]}, {first['coords'][1]}) left the page signature unchanged "
+            "and no error was reported"
+        ),
+        "evidence": [m.get("screenshot") for m in run if m.get("screenshot")],
+        "metrics": {
+            "failed_attempts": len(run),
+            "coords": [list(m["coords"]) for m in run],
+            "max_distance_px": round(max(math.dist(first["coords"], m["coords"]) for m in run), 1),
+        },
+    }
 
 
 def detect_dead_ends(log_data):
     flags = []
-    current_run = []
+    run = []
 
     def close_run():
-        if len(current_run) >= MIN_FAILED_ATTEMPTS:
-            first = current_run[0]
-            flags.append({
-                "steps": [s["step"] for s in current_run],
-                "page": first["page_before"],
-                "target": first.get("target"),
-                "coordinates": first.get("coordinates"),
-                "failed_attempts": len(current_run),
-            })
+        if len(run) >= MIN_FAILED_ATTEMPTS:
+            flags.append(build_flag(log_data, run, len(flags) + 1))
 
-    for step in log_data["steps"]:
-        is_failed_click = step["action"] == "click" and step["state_changed"] is False
-
-        if not is_failed_click:
+    for measurement in log_data["measurements"]:
+        if not is_failed_click(measurement):
             close_run()
-            current_run = []
+            run = []
             continue
 
-        same_as_previous = (
-            current_run
-            and element_key(step) is not None
-            and element_key(step) == element_key(current_run[-1])
-            and step["page_before"] == current_run[-1]["page_before"]
-        )
-        if same_as_previous:
-            current_run.append(step)
+        if run and coordinates_match(run[0]["coords"], measurement["coords"]) and same_context(run[0], measurement):
+            run.append(measurement)
         else:
             close_run()
-            current_run = [step]
+            run = [measurement]
 
     close_run()
     return flags
 
 
 def print_results(log_data, flags):
-    print("Dead End")
+    print("=== Dead End Detection ===")
+    print(f"Site: {log_data.get('site')}  Task: {log_data.get('task')}")
+    print(f"Click tolerance: {CLICK_TOLERANCE_PX} px")
     print()
     if not flags:
         print("No defects detected.")
@@ -84,12 +150,11 @@ def print_results(log_data, flags):
         print("[FLAG] Potential dead end")
         print(f"Steps: {flag['steps'][0]}-{flag['steps'][-1]}")
         print(f"Page: {flag['page']}")
-        if flag["target"]:
-            print(f"Target: {flag['target']}")
-        if flag["coordinates"]:
-            print(f"Coordinates: ({flag['coordinates'][0]}, {flag['coordinates'][1]})")
-        print(f"Failed attempts: {flag['failed_attempts']}")
-        print("Reason: Repeated clicks produced no observable state change.")
+        print(f"Coordinates: {', '.join(f'({x}, {y})' for x, y in flag['metrics']['coords'])}")
+        print(f"Max distance from first click: {flag['metrics']['max_distance_px']} px")
+        print(f"Failed attempts: {flag['metrics']['failed_attempts']}")
+        print(f"Evidence: {', '.join(flag['evidence'])}")
+        print("Reason: Repeated clicks produced no detected state change and no error.")
         print()
     print(f"Total flags detected: {len(flags)}")
 
