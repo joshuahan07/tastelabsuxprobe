@@ -27,7 +27,7 @@ baselines/baselines.csv ───────────┘
 3. **Walk the same task as a human** and record it as a column in `baselines/baselines.csv`.
 4. **Build the report.** `report_builder` runs every detector on the log, compares it against the matching human run in `baselines/baselines.csv` (by the log's `category`, `model` and `task`), and writes a markdown report into `findings/`.
 
-> **Status:** `agent/` and `tasks/` are still stubs, so steps 1–2 aren't wired up yet.
+> **Status:** `agent/` and `tasks/` are still stubs, so steps 1–2 aren't wired up yet. See [`TODO.md`](TODO.md) for what's left.
 > Steps 3–4 work today on hand-written logs like `defect_detector/sample_log.json`.
 
 ### Try it now
