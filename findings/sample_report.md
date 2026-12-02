@@ -1,14 +1,26 @@
 # UX findings: sample run
 
-**Log:** `defect_detector/sample_log.json`
+**Task:** Purchase an Item · **Category:** ecommerce · **Model:** claude-code · **Log:** `defect_detector/sample_log.json`
 
 ## Summary
 
-Over 20 steps the agent used 13 clicks against 6 for a human (2.2×) and ran into **5 UX problems** (1 high, 4 medium).
+Over 20 steps the agent used 13 clicks against 16 for a human (0.8×) and ran into **4 UX problems** (1 high, 3 medium).
 
 - **Most serious:** Dead end (high) on Products page, steps 2–4. The agent clicked the Filter Wireless checkbox 3 times in a row and nothing on the screen changed.
 - **Where:** Products page (3 findings), Checkout page (1 finding)
-- **Types:** Dead end, Discoverability failure, Unclear interaction, Unhelpful error, Inefficient path
+- **Types:** Dead end, Discoverability failure, Unclear interaction, Unhelpful error
+
+## Human baseline
+
+From `baselines/baselines.csv` (Ecommerce-Claude, "Purchase an Item").
+
+| | Human | Agent |
+|---|---|---|
+| Clicks | 16 | 13 |
+| Scrolled | Down ~1 screen-length | |
+| Pages visited | 3 | |
+| Went backward | No | |
+| Completed | Yes | |
 
 ## All findings
 
@@ -18,7 +30,6 @@ Over 20 steps the agent used 13 clicks against 6 for a human (2.2×) and ran int
 | 2 | Discoverability failure | Medium | Products page, steps 5–8 |
 | 3 | Unclear interaction | Medium | Products page, steps 8–9 |
 | 4 | Unhelpful error | Medium | Checkout page, steps 17–18 |
-| 5 | Inefficient path | Medium | Whole run |
 
 ---
 
@@ -108,25 +119,5 @@ The agent clicked the Place Order button twice. Each time the page said "Invalid
 | `page` | /checkout |
 | `error_message` | Invalid input. |
 | `attempts` | 2 |
-
-</details>
-
----
-
-## Inefficient path · Medium
-
-**Whole run**
-
-The agent needed 13 clicks to finish the task; a human did it in 6. That's 2.2x as many (7 extra).
-
-<details><summary>Raw detector output</summary>
-
-| Field | Value |
-|---|---|
-| `baseline_clicks` | 6 |
-| `observed_clicks` | 13 |
-| `excess_clicks` | 7 |
-| `click_ratio` | 2.17 |
-| `percent_increase` | 116.67 |
 
 </details>

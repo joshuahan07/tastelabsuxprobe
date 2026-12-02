@@ -1,4 +1,7 @@
 {
+  "category": "ecommerce",
+  "model": "claude-code",
+  "task": "Purchase an Item",
   "steps": [
     {"step": 1,  "timestamp": 2.4,  "action": "click",  "coordinates": [640, 80],   "target": "nav_shop_link",              "input_value": null,    "page_before": "/",                         "page_after": "/products",                  "state_changed": true,  "scroll_distance": null, "error_message": null,            "target_found": null},
     {"step": 2,  "timestamp": 6.1,  "action": "click",  "coordinates": [200, 600],  "target": "filter_wireless_checkbox",   "input_value": null,    "page_before": "/products",                 "page_after": "/products",                  "state_changed": false, "scroll_distance": null, "error_message": null,            "target_found": null},

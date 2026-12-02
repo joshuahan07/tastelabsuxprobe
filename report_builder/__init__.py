@@ -19,10 +19,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from .analyze import LogError, analyze, load_log
-from .render import render_finding, render_json, render_markdown, render_summary
+from .baselines import DEFAULT_BASELINES_PATH, Baseline, BaselineError, find_baseline, load_baselines
+from .render import render_baseline, render_finding, render_json, render_markdown, render_summary
 from .schema import CATEGORIES, SEVERITIES, Finding, Report
 
 __all__ = [
+    "Baseline",
+    "BaselineError",
     "CATEGORIES",
     "SEVERITIES",
     "Finding",
@@ -30,7 +33,10 @@ __all__ = [
     "Report",
     "analyze",
     "build_report",
+    "find_baseline",
+    "load_baselines",
     "load_log",
+    "render_baseline",
     "render_finding",
     "render_json",
     "render_markdown",
@@ -44,11 +50,13 @@ def build_report(
     *,
     screenshots_dir: str | Path | None = None,
     baseline_clicks: int | None = None,
+    baselines_path: str | Path | None = DEFAULT_BASELINES_PATH,
     title: str | None = None,
     include_evidence: bool = True,
 ) -> str:
     """Analyze a log and return the markdown report; also write it if output_path is given."""
-    report = analyze(log_source, baseline_clicks=baseline_clicks, title=title)
+    report = analyze(log_source, baseline_clicks=baseline_clicks,
+                     baselines_path=baselines_path, title=title)
     text = render_markdown(
         report,
         screenshots_dir=screenshots_dir,

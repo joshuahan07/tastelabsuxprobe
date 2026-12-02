@@ -11,6 +11,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .baselines import (
+    DEFAULT_BASELINES_PATH,
+    Baseline,
+    BaselineError,
+    find_baseline,
+    load_baselines,
+)
 from .schema import Finding, Report
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -211,17 +218,13 @@ def _unclear_interaction_findings(log: dict) -> list[Finding]:
 
 
 def _inefficient_path_findings(log: dict, baseline_clicks: int) -> list[Finding]:
-    # The detector reads its baseline from a module constant; swap it in for this call.
-    original = inefficient_path.HUMAN_BASELINE_CLICKS
-    inefficient_path.HUMAN_BASELINE_CLICKS = baseline_clicks
-    try:
-        flags = inefficient_path.detect_inefficient_path(log)
-    finally:
-        inefficient_path.HUMAN_BASELINE_CLICKS = original
+    flags = inefficient_path.detect_inefficient_path(log, baseline_clicks)
 
     out = []
     for flag in flags:
         ratio = flag["click_ratio"]
+        human = (f"a human did it in {flag['baseline_clicks']}" if flag["baseline_clicks"]
+                 else "a human did it without clicking at all")
         out.append(Finding(
             category="inefficient_path",
             severity=_grade(ratio, INEFFICIENT_PATH_RATIO),
@@ -230,8 +233,7 @@ def _inefficient_path_findings(log: dict, baseline_clicks: int) -> list[Finding]
             screenshot_step=None,
             summary=(
                 f"The agent needed {flag['observed_clicks']} clicks to finish the task; "
-                f"a human did it in {flag['baseline_clicks']}. That's {ratio:.1f}x as many "
-                f"({flag['excess_clicks']} extra)."
+                f"{human}. That's {ratio:.1f}x as many ({flag['excess_clicks']} extra)."
             ),
             evidence=flag,
         ))
@@ -240,32 +242,84 @@ def _inefficient_path_findings(log: dict, baseline_clicks: int) -> list[Finding]
 
 # --- Public entry point ---------------------------------------------------
 
+def _resolve_baseline(
+    log: dict,
+    baseline_clicks: int | None,
+    baselines_path: str | Path | None,
+    warnings: list[str],
+) -> tuple[int | None, Baseline | None, str | None]:
+    """Pick the human click count to compare against, and say where it came from.
+
+    Order: an explicit baseline_clicks override, then the matching row of
+    baselines/baselines.csv (the human-walked runs), then the log's own
+    "human_baseline_clicks" key. Returns (clicks, matched Baseline, source).
+    """
+    matched = None
+    if baselines_path is not None:
+        try:
+            matched = find_baseline(
+                load_baselines(baselines_path),
+                category=log.get("category"),
+                model=log.get("model"),
+                task=log.get("task"),
+            )
+        except BaselineError as e:
+            warnings.append(str(e))
+        else:
+            if matched is None and all(log.get(k) for k in ("category", "model", "task")):
+                warnings.append(
+                    f"no human baseline in {Path(baselines_path).name} for "
+                    f"{log['category']} / {log['model']} / \"{log['task']}\""
+                )
+
+    if baseline_clicks is not None:
+        return baseline_clicks, matched, "override"
+    if matched is not None and matched.clicks is not None:
+        return matched.clicks, matched, "baselines.csv"
+    if log.get("human_baseline_clicks") is not None:
+        return log["human_baseline_clicks"], matched, "log"
+    return None, matched, None
+
+
 def analyze(
     log_source: str | Path | dict,
     *,
     baseline_clicks: int | None = None,
+    baselines_path: str | Path | None = DEFAULT_BASELINES_PATH,
     title: str | None = None,
 ) -> Report:
     """Run every detector on a log and return a Report of standardized Findings.
 
-    baseline_clicks: human click count for the same task. Falls back to the
-    log's "human_baseline_clicks" key, then to the detector's default.
+    The human baseline for the inefficient-path check comes from
+    baselines/baselines.csv, matched on the log's "category", "model" and
+    "task" keys. baseline_clicks overrides it; the log's own
+    "human_baseline_clicks" key is the last fallback. With no baseline at all,
+    the inefficient-path check is skipped with a warning.
+
+    baselines_path: a different baselines CSV, or None to not read one.
     """
     log = load_log(log_source)
     log_path = None if isinstance(log_source, dict) else str(log_source)
+    warnings: list[str] = []
 
-    if baseline_clicks is None:
-        baseline_clicks = log.get("human_baseline_clicks", inefficient_path.HUMAN_BASELINE_CLICKS)
+    baseline_clicks, baseline, baseline_source = _resolve_baseline(
+        log, baseline_clicks, baselines_path, warnings,
+    )
 
     runners = [
         ("dead_end", lambda: _dead_end_findings(log)),
         ("unhelpful_error", lambda: _unhelpful_error_findings(log)),
         ("discoverability", lambda: _discoverability_findings(log)),
         ("unclear_interaction", lambda: _unclear_interaction_findings(log)),
-        ("inefficient_path", lambda: _inefficient_path_findings(log, baseline_clicks)),
     ]
+    if baseline_clicks is not None:
+        runners.append(("inefficient_path", lambda: _inefficient_path_findings(log, baseline_clicks)))
+    else:
+        warnings.append(
+            "inefficient_path detector skipped: no human baseline (add category/model/task "
+            "to the log so it matches baselines/baselines.csv, or pass -b)"
+        )
     findings: list[Finding] = []
-    warnings: list[str] = []
     for name, run in runners:
         try:
             findings.extend(run())
@@ -285,6 +339,8 @@ def analyze(
         total_steps=len(log["steps"]),
         observed_clicks=sum(1 for s in log["steps"] if s.get("action") == "click"),
         baseline_clicks=baseline_clicks,
+        baseline=baseline.to_dict() if baseline else None,
+        baseline_source=baseline_source,
         findings=findings,
         warnings=warnings,
         metadata=metadata,

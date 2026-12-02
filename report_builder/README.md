@@ -44,7 +44,7 @@ python -m report_builder defect_detector/sample_log.json
 python -m report_builder reports/ecommerce/claude-code/run_01.json \
     -o findings/ecommerce/claude-code/run_01.md \
     -s reports/ecommerce/claude-code/run_01_screenshots \
-    -b 5 -t "Ecommerce checkout (claude-code)"
+    -t "Ecommerce checkout (claude-code)"
 ```
 
 `python report_builder/cli.py ...` works too.
@@ -55,7 +55,9 @@ python -m report_builder reports/ecommerce/claude-code/run_01.json \
 | `-o, --output FILE` | Write the report here. Default: print to stdout |
 | `-s, --screenshots DIR` | Folder of per-step screenshots to embed |
 | `--screenshot-pattern` | Screenshot filename pattern. Default: `step_{step:02d}.png` |
-| `-b, --baseline-clicks N` | How many clicks a human needed for the same task |
+| `-b, --baseline-clicks N` | Override the human click count (normally read from `baselines/baselines.csv`) |
+| `--baselines FILE` | Use a different baselines CSV. Default: `baselines/baselines.csv` |
+| `--no-baselines` | Don't read a baselines CSV |
 | `-t, --title TEXT` | Report title |
 | `-f, --format` | `markdown` (default) or `json` |
 | `--no-evidence` | Leave out the raw detector output under each finding |
@@ -72,11 +74,10 @@ markdown = build_report(
     "run.json",
     "findings/run.md",
     screenshots_dir="shots/",
-    baseline_clicks=5,
 )
 
 # or step by step
-report = analyze("run.json", baseline_clicks=5)   # also accepts a parsed log dict
+report = analyze("run.json")                       # also accepts a parsed log dict
 for finding in report.findings:                    # sorted most severe first
     print(finding.category, finding.severity, finding.steps)
 markdown = render_markdown(report, output_path="findings/run.md")
@@ -104,7 +105,48 @@ A JSON object with a `steps` list. Each step:
 | `target_found` | `true` | discoverability |
 
 Optional top-level keys `task`, `site`, `category`, `model` are shown at the top
-of the report, and `human_baseline_clicks` sets the baseline if `-b` isn't given.
+of the report. `category`, `model` and `task` are also how the run is matched to
+its human baseline (below).
+
+## Human baselines
+
+`baselines/baselines.csv` is the source of truth for how a human did each task.
+For every run, the row with the same category, model and task is looked up and:
+
+- its click count is the baseline for the **inefficient path** check, and
+- the whole human run (clicks, scrolling, pages, notes) is shown in a
+  "Human baseline" section of the report next to the agent's numbers.
+
+Matching ignores case and punctuation, and accepts either the CSV's names or the
+folder names: `WebApp` = `productivity`, `Business` = `small-business`,
+`Claude` = `claude-code`, `Gemini` = `antigravity`, `Codex` = `codex-astra`.
+So a log with
+
+```json
+{"category": "ecommerce", "model": "claude-code", "task": "Purchase an Item", "steps": [...]}
+```
+
+is compared against the 16 clicks in the `Ecommerce-Claude` / `Purchase an Item` column.
+
+Where the baseline click count comes from, in order:
+
+1. `-b N` (or `baseline_clicks=`), as a manual override
+2. the matching row of `baselines/baselines.csv`
+3. the log's own `human_baseline_clicks` key
+
+With none of these, the inefficient path check is skipped with a warning. Tasks a
+human did without clicking (some small-business and dashboard tasks) are
+compared as if the human needed one click.
+
+To see what was parsed from the CSV:
+
+```bash
+python -m report_builder.baselines
+```
+
+To add a task, add a column under the right `Site:` block (or a new block) in the
+same layout: `Site:`, `Task:`, `Clicks:`, `Scrolled:`, `Pages Visited:`,
+`Went Backward:`, `Completed:`, `Notes:`, then a blank row.
 
 If the steps lack a field a detector needs, that detector is skipped with a
 warning and the rest of the report still builds.
@@ -142,6 +184,7 @@ Set at the top of `analyze.py`. These are first guesses; tune them as real runs 
 |---|---|
 | `schema.py` | `Finding` and `Report` dataclasses, category and severity names |
 | `analyze.py` | Loads the log, runs each detector, converts flags to Findings |
+| `baselines.py` | Parses `baselines/baselines.csv` and matches a run to its human baseline |
 | `render.py` | Markdown and JSON output |
 | `cli.py`, `__main__.py` | Command line |
 | `__init__.py` | Public API, `build_report` |

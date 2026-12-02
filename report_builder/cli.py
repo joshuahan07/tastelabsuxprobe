@@ -10,7 +10,7 @@ if __package__ in (None, ""):
     # Run as a plain script (python report_builder/cli.py): make the package importable.
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from report_builder.analyze import LogError, analyze
+from report_builder.analyze import DEFAULT_BASELINES_PATH, LogError, analyze
 from report_builder.render import DEFAULT_SCREENSHOT_PATTERN, render_json, render_markdown
 
 
@@ -27,8 +27,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--screenshot-pattern", default=DEFAULT_SCREENSHOT_PATTERN,
                         help=f"screenshot filename pattern (default: {DEFAULT_SCREENSHOT_PATTERN})")
     parser.add_argument("-b", "--baseline-clicks", type=int,
-                        help="human click count for this task (default: log's "
-                             "human_baseline_clicks, else the detector default)")
+                        help="override the human click count for this task (default: the "
+                             "matching row of baselines/baselines.csv, else the log's "
+                             "human_baseline_clicks)")
+    parser.add_argument("--baselines", type=Path, default=DEFAULT_BASELINES_PATH,
+                        help="human baselines CSV, matched on the log's category/model/task "
+                             "(default: baselines/baselines.csv)")
+    parser.add_argument("--no-baselines", action="store_true",
+                        help="don't read a baselines CSV")
     parser.add_argument("-t", "--title", help="report title")
     parser.add_argument("-f", "--format", choices=["markdown", "json"], default="markdown",
                         help="markdown for people, json for tooling (default: markdown)")
@@ -37,7 +43,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        report = analyze(args.log, baseline_clicks=args.baseline_clicks, title=args.title)
+        report = analyze(
+            args.log,
+            baseline_clicks=args.baseline_clicks,
+            baselines_path=None if args.no_baselines else args.baselines,
+            title=args.title,
+        )
     except LogError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

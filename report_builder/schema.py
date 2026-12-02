@@ -70,6 +70,8 @@ class Report:
     observed_clicks: int
     baseline_clicks: int | None
     findings: list[Finding]
+    baseline: dict[str, Any] | None = None   # the matching human run from baselines.csv
+    baseline_source: str | None = None       # "baselines.csv", "override", "log", or None
     warnings: list[str] = field(default_factory=list)  # detectors that could not run, etc.
     metadata: dict[str, Any] = field(default_factory=dict)  # task/site/model if the log has them
 

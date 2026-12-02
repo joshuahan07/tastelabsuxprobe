@@ -90,6 +90,8 @@ def render_summary(report: Report) -> str:
     if report.baseline_clicks:
         ratio = report.observed_clicks / report.baseline_clicks
         clicks += f" against {report.baseline_clicks} for a human ({ratio:.1f}×)"
+    elif report.baseline_clicks == 0:
+        clicks += " where a human needed none"
 
     if not findings:
         lines.append(
@@ -130,6 +132,33 @@ def render_summary(report: Report) -> str:
     return "\n".join(lines)
 
 
+def render_baseline(report: Report) -> str:
+    """The matching human run from baselines/baselines.csv, side by side with the agent."""
+    b = report.baseline
+    if not b:
+        return ""
+    yes_no = {True: "Yes", False: "No", None: "?"}
+    lines = [
+        "## Human baseline",
+        "",
+        f"From `baselines/baselines.csv` ({b['site_label']}, \"{b['task']}\")"
+        + (", overridden with `-b` for the click comparison" if report.baseline_source == "override" else "")
+        + ".",
+        "",
+        "| | Human | Agent |",
+        "|---|---|---|",
+        f"| Clicks | {'?' if b['clicks'] is None else b['clicks']} | {report.observed_clicks} |",
+        f"| Scrolled | {b['scrolled'] or '?'} | |",
+        f"| Pages visited | {'?' if b['pages_visited'] is None else b['pages_visited']} | |",
+        f"| Went backward | {yes_no[b['went_backward']]} | |",
+        f"| Completed | {yes_no[b['completed']]} | |",
+    ]
+    notes = [n for n in (b.get("notes"), b.get("category_notes")) if n]
+    if notes:
+        lines += [""] + [f"> {n}" for n in notes]
+    return "\n".join(lines)
+
+
 def render_markdown(
     report: Report,
     *,
@@ -154,6 +183,10 @@ def render_markdown(
         lines += [" · ".join(meta), ""]
 
     lines += [render_summary(report), ""]
+
+    human = render_baseline(report)
+    if human:
+        lines += [human, ""]
 
     if report.findings:
         lines += ["## All findings", ""]
