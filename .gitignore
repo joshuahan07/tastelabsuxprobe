@@ -3,3 +3,6 @@ sites/**/.next/
 sites/**/dist/
 sites/**/build/
 sites/**/.vercel/
+__pycache__/
+*.pyc
+.DS_Store
