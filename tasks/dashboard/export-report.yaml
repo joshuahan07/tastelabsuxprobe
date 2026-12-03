@@ -1,0 +1,6 @@
+name: Export report
+category: dashboard
+instruction: >
+  Export the dashboard's report so it is downloaded as a file.
+done_when: The browser reports that a file was downloaded.
+max_steps: 15

@@ -1,0 +1,6 @@
+name: View the Address of Shop
+category: small-business
+instruction: >
+  Find the street address of this business.
+done_when: The business's street address is visible on screen.
+max_steps: 20

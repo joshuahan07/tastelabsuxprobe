@@ -1,0 +1,6 @@
+name: View Specific Sale
+category: dashboard
+instruction: >
+  Find the list of individual sales or orders, pick one, and view its details.
+done_when: One specific sale's details (such as its amount, customer or date) are visible on screen.
+max_steps: 20

@@ -133,7 +133,7 @@ def render_summary(report: Report) -> str:
 
 
 def render_baseline(report: Report) -> str:
-    """The matching human run from baselines/baselines.csv, side by side with the agent."""
+    """The matching human run from defect_detector/baselines.csv, side by side with the agent."""
     b = report.baseline
     if not b:
         return ""
@@ -141,7 +141,7 @@ def render_baseline(report: Report) -> str:
     lines = [
         "## Human baseline",
         "",
-        f"From `baselines/baselines.csv` ({b['site_label']}, \"{b['task']}\")"
+        f"From `defect_detector/baselines.csv` ({b['site_label']}, \"{b['task']}\")"
         + (", overridden with `-b` for the click comparison" if report.baseline_source == "override" else "")
         + ".",
         "",

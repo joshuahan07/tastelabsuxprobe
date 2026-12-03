@@ -1,0 +1,6 @@
+name: Make New Homework Task
+category: productivity
+instruction: >
+  Add a new task to the to-do list called "Math homework".
+done_when: A task named "Math homework" appears in the task list.
+max_steps: 15

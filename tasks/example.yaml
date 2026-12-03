@@ -1,0 +1,25 @@
+# Template for a task file. Copy into tasks/<category>/<slug>.yaml.
+#
+# name must match the Task: row in defect_detector/baselines.csv word for word,
+# or the human-baseline lookup fails.
+name: Remove Item from Bag
+category: ecommerce
+
+# What the model is told to do. Write it the way you'd brief a test participant:
+# the goal, not the clicks.
+instruction: >
+  There is an item in your shopping bag. Remove it so the bag is empty.
+
+# Told to the model so it knows when to call `done`.
+done_when: The bag is shown and it is empty.
+
+# The run stops after this many actions.
+max_steps: 15
+
+# Optional starting state, per site model. Runs in the harness (never shown to
+# the model) before the first screenshot; the page is then reloaded.
+#   local_storage: {key: value}   value is JSON-encoded unless it is a string
+#   script: "JS statements run in the page"
+setup:
+  claude-code:
+    - local_storage: {halden-cart: [{id: essential-tee, size: M, qty: 1}]}
