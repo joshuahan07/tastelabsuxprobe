@@ -1,4 +1,4 @@
-"""Load the human-walked baselines from baselines/baselines.csv.
+"""Load the human-walked baselines from defect_detector/baselines.csv.
 
 The CSV is laid out sideways: each block of rows is one site category, each
 column is one (site, task) pair, and each row is one measurement:
@@ -30,7 +30,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-DEFAULT_BASELINES_PATH = Path(__file__).resolve().parent.parent / "baselines" / "baselines.csv"
+DEFAULT_BASELINES_PATH = Path(__file__).resolve().parent.parent / "defect_detector" / "baselines.csv"
 
 # Site prefix in the CSV -> category folder under sites/ and reports/.
 CATEGORY_ALIASES = {

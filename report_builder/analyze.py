@@ -74,6 +74,9 @@ def describe_target(target: Any) -> str:
         return "an unlabeled element"
     if isinstance(target, (list, tuple)):
         return f"the spot at ({target[0]}, {target[1]})"
+    if " " in str(target).strip():
+        # The agent's own wording, e.g. "Add to bag button": keep it as written.
+        return f"the {target}" if str(target).split()[-1].lower() in _CONTROL_SUFFIXES else f"“{target}”"
     words = str(target).replace("-", "_").split("_")
     kind = None
     if len(words) > 1 and words[-1].lower() in _CONTROL_SUFFIXES:
@@ -86,7 +89,7 @@ def describe_page(path: str | None) -> str:
     """'/checkout' -> 'Checkout page'; '/products/wh-1000/reviews' -> 'Reviews page'."""
     if path is None:
         return "Whole run"
-    segments = [s for s in path.strip("/").split("/") if s]
+    segments = [s for s in path.replace("#", "/").strip("/").split("/") if s]
     if not segments:
         return "Home page"
     return segments[-1].replace("-", " ").replace("_", " ").capitalize() + " page"
@@ -107,7 +110,11 @@ def _times(n: int) -> str:
 # --- Loading --------------------------------------------------------------
 
 def load_log(source: str | Path | dict) -> dict:
-    """Accept a path to a JSON log or an already-parsed log dict."""
+    """Accept a path to a JSON log or an already-parsed log dict.
+
+    The log is the detectors' format: a JSON object with a `measurements` list
+    (see defect_detector/sample_log.json and agent/loop.py).
+    """
     if isinstance(source, dict):
         log = source
     else:
@@ -118,9 +125,22 @@ def load_log(source: str | Path | dict) -> dict:
             raise LogError(f"log file not found: {path}") from e
         except json.JSONDecodeError as e:
             raise LogError(f"log file is not valid JSON: {e}") from e
-    if not isinstance(log, dict) or not isinstance(log.get("steps"), list):
-        raise LogError("log must be a JSON object with a 'steps' list")
+    if not isinstance(log, dict) or not isinstance(log.get("measurements"), list):
+        raise LogError("log must be a JSON object with a 'measurements' list")
+    for i, m in enumerate(log["measurements"]):
+        if not isinstance(m, dict) or "n" not in m or "action" not in m:
+            raise LogError(f"measurement at position {i} needs at least 'n' and 'action'")
     return log
+
+
+def _by_step(log: dict) -> dict[int, dict]:
+    return {m["n"]: m for m in log["measurements"]}
+
+
+def _target_of(log: dict, step: int | None) -> Any:
+    """The model's name for what it acted on at `step`, else its click coordinates."""
+    m = _by_step(log).get(step) or {}
+    return m.get("target") or m.get("coords")
 
 
 # --- Converting each detector's flags into Findings -----------------------
@@ -128,8 +148,8 @@ def load_log(source: str | Path | dict) -> dict:
 def _dead_end_findings(log: dict) -> list[Finding]:
     out = []
     for flag in dead_end.detect_dead_ends(log):
-        n = flag["failed_attempts"]
-        target = describe_target(flag["target"] or flag["coordinates"])
+        n = flag["metrics"]["failed_attempts"]
+        target = describe_target(_target_of(log, flag["steps"][0]))
         out.append(Finding(
             category="dead_end",
             severity=_grade(n, DEAD_END_ATTEMPTS),
@@ -147,22 +167,21 @@ def _dead_end_findings(log: dict) -> list[Finding]:
 
 
 def _unhelpful_error_findings(log: dict) -> list[Finding]:
-    steps_by_number = {s["step"]: s for s in log["steps"]}
+    steps_by_number = _by_step(log)
     out = []
     for flag in unhelpful_error.detect_unhelpful_errors(log):
-        n = flag["attempts"]
-        target = describe_target(flag["target"])
-        verb = "clicked" if flag["action"] == "click" else f"used ({flag['action']})"
+        n = flag["metrics"]["attempts"]
+        target = describe_target(_target_of(log, flag["steps"][0]))
         summary = (
-            f"The agent {verb} {target} {_times(n)}. Each time the page said "
-            f"\"{flag['error_message']}\" without saying what was wrong, so it kept "
+            f"The agent clicked {target} {_times(n)}. Each time the page said "
+            f"\"{flag['metrics']['error_message']}\" without saying what was wrong, so it kept "
             f"retrying the same thing."
         )
         # Say how it finally got unstuck, if the very next step shows it.
         after = steps_by_number.get(flag["steps"][-1] + 1)
-        if after and after["action"] == "input" and after.get("target"):
+        if after and after["action"] in ("click", "input") and after.get("target"):
             summary += (
-                f" It only moved on at step {after['step']} after changing "
+                f" It only moved on at step {after['n']} by using "
                 f"{describe_target(after['target'])}, which the error never pointed to."
             )
         out.append(Finding(
@@ -170,7 +189,7 @@ def _unhelpful_error_findings(log: dict) -> list[Finding]:
             severity=_grade(n, UNHELPFUL_ERROR_ATTEMPTS),
             page=flag["page"],
             steps=flag["steps"],
-            screenshot_step=flag["steps"][0],
+            screenshot_step=flag["steps"][-1],
             summary=summary,
             evidence=flag,
         ))
@@ -180,17 +199,18 @@ def _unhelpful_error_findings(log: dict) -> list[Finding]:
 def _discoverability_findings(log: dict) -> list[Finding]:
     out = []
     for flag in discoverability.detect_discoverability_problems(log):
-        px = flag["total_scroll_distance"]
+        m = flag["metrics"]
+        px = m["scroll_distance_px"]
+        found = m["found_at_step"]
         out.append(Finding(
             category="discoverability_failure",
             severity=_grade(px, DISCOVERABILITY_SCROLL_PX),
             page=flag["page"],
             steps=flag["steps"],
-            screenshot_step=flag["found_at_step"],
+            screenshot_step=found,
             summary=(
-                f"The agent scrolled {flag['scroll_actions']} times ({px:,} px) before it "
-                f"found {describe_target(flag['target_found'])} at step "
-                f"{flag['found_at_step']}. What it needed was buried well below the fold."
+                f"The agent scrolled {m['scroll_actions']} times ({px:,} px) before what it "
+                f"needed came into view at step {found}. It was buried well below the fold."
             ),
             evidence=flag,
         ))
@@ -200,16 +220,18 @@ def _discoverability_findings(log: dict) -> list[Finding]:
 def _unclear_interaction_findings(log: dict) -> list[Finding]:
     out = []
     for flag in unclear_interaction.detect_unclear_interactions(log):
-        secs = flag["elapsed_seconds"]
+        m = flag["metrics"]
+        secs = m["elapsed_seconds"]
+        click_step, back_step = flag["steps"]
         out.append(Finding(
             category="unclear_interaction",
             severity=_grade_inverse(secs, UNCLEAR_INTERACTION_SECONDS),
-            page=flag["original_page"],
-            steps=[flag["click_step"], flag["back_step"]],
-            screenshot_step=flag["click_step"],
+            page=m["original_page"],
+            steps=[click_step, back_step],
+            screenshot_step=click_step,
             summary=(
-                f"The agent clicked {describe_target(flag['target'])}, landed on "
-                f"`{flag['destination_page']}`, and went back {secs:g} s later. The "
+                f"The agent clicked {describe_target(_target_of(log, click_step))}, landed on "
+                f"`{m['destination_page']}`, and went back {secs:g} s later. The "
                 f"control didn't lead where it looked like it would."
             ),
             evidence=flag,
@@ -217,24 +239,35 @@ def _unclear_interaction_findings(log: dict) -> list[Finding]:
     return out
 
 
-def _inefficient_path_findings(log: dict, baseline_clicks: int) -> list[Finding]:
-    flags = inefficient_path.detect_inefficient_path(log, baseline_clicks)
+def _inefficient_path_findings(log: dict, baseline_clicks: int, warnings: list[str]) -> list[Finding]:
+    # The detector looks the baseline up by (site, task); hand it the already-resolved
+    # count under the log's own key so -b overrides and alias matching keep working.
+    site = log.get("site") or "this site"
+    task = log.get("task") or "this task"
+    baselines = {(site, task): {"clicks": baseline_clicks, "completed": True}}
+    flags, comparison = inefficient_path.detect_inefficient_path({**log, "site": site, "task": task}, baselines)
+    if comparison["status"] == "task_not_completed":
+        warnings.append("inefficient_path detector skipped: the agent did not complete the task")
 
     out = []
     for flag in flags:
-        ratio = flag["click_ratio"]
-        human = (f"a human did it in {flag['baseline_clicks']}" if flag["baseline_clicks"]
-                 else "a human did it without clicking at all")
+        m = flag["metrics"]
+        ratio = m["click_ratio"]
+        if m["zero_click_baseline"]:
+            summary = (f"The agent needed {m['clicks']} clicks to finish the task; a human did it "
+                       f"without clicking at all (by scrolling).")
+            severity = "medium" if m["clicks"] >= 2 else "low"
+        else:
+            summary = (f"The agent needed {m['clicks']} clicks to finish the task; a human did it in "
+                       f"{m['baseline_clicks']}. That's {ratio:.1f}x as many ({m['excess_clicks']} extra).")
+            severity = _grade(ratio, INEFFICIENT_PATH_RATIO)
         out.append(Finding(
             category="inefficient_path",
-            severity=_grade(ratio, INEFFICIENT_PATH_RATIO),
+            severity=severity,
             page=None,
             steps=[],
             screenshot_step=None,
-            summary=(
-                f"The agent needed {flag['observed_clicks']} clicks to finish the task; "
-                f"{human}. That's {ratio:.1f}x as many ({flag['excess_clicks']} extra)."
-            ),
+            summary=summary,
             evidence=flag,
         ))
     return out
@@ -251,25 +284,30 @@ def _resolve_baseline(
     """Pick the human click count to compare against, and say where it came from.
 
     Order: an explicit baseline_clicks override, then the matching row of
-    baselines/baselines.csv (the human-walked runs), then the log's own
+    defect_detector/baselines.csv (the human-walked runs), then the log's own
     "human_baseline_clicks" key. Returns (clicks, matched Baseline, source).
     """
     matched = None
+    category, model = log.get("category"), log.get("model")
+    site = log.get("site")
+    if (not category or not model) and isinstance(site, str) and "-" in site:
+        # Older logs only carry the CSV's site label, e.g. "Ecommerce-Gemini".
+        category, model = site.split("-", 1)
     if baselines_path is not None:
         try:
             matched = find_baseline(
                 load_baselines(baselines_path),
-                category=log.get("category"),
-                model=log.get("model"),
+                category=category,
+                model=model,
                 task=log.get("task"),
             )
         except BaselineError as e:
             warnings.append(str(e))
         else:
-            if matched is None and all(log.get(k) for k in ("category", "model", "task")):
+            if matched is None and category and model and log.get("task"):
                 warnings.append(
                     f"no human baseline in {Path(baselines_path).name} for "
-                    f"{log['category']} / {log['model']} / \"{log['task']}\""
+                    f"{category} / {model} / \"{log['task']}\""
                 )
 
     if baseline_clicks is not None:
@@ -291,7 +329,7 @@ def analyze(
     """Run every detector on a log and return a Report of standardized Findings.
 
     The human baseline for the inefficient-path check comes from
-    baselines/baselines.csv, matched on the log's "category", "model" and
+    defect_detector/baselines.csv, matched on the log's "category", "model" and
     "task" keys. baseline_clicks overrides it; the log's own
     "human_baseline_clicks" key is the last fallback. With no baseline at all,
     the inefficient-path check is skipped with a warning.
@@ -313,11 +351,12 @@ def analyze(
         ("unclear_interaction", lambda: _unclear_interaction_findings(log)),
     ]
     if baseline_clicks is not None:
-        runners.append(("inefficient_path", lambda: _inefficient_path_findings(log, baseline_clicks)))
+        runners.append(("inefficient_path",
+                        lambda: _inefficient_path_findings(log, baseline_clicks, warnings)))
     else:
         warnings.append(
             "inefficient_path detector skipped: no human baseline (add category/model/task "
-            "to the log so it matches baselines/baselines.csv, or pass -b)"
+            "to the log so it matches defect_detector/baselines.csv, or pass -b)"
         )
     findings: list[Finding] = []
     for name, run in runners:
@@ -325,7 +364,7 @@ def analyze(
             findings.extend(run())
         except KeyError as e:
             # One detector needing a field the log lacks shouldn't sink the whole report.
-            warnings.append(f"{name} detector skipped: log steps are missing field {e}")
+            warnings.append(f"{name} detector skipped: log measurements are missing field {e}")
 
     findings.sort(key=Finding.sort_key)
 
@@ -336,8 +375,8 @@ def analyze(
     return Report(
         title=title,
         log_path=log_path,
-        total_steps=len(log["steps"]),
-        observed_clicks=sum(1 for s in log["steps"] if s.get("action") == "click"),
+        total_steps=len(log["measurements"]),
+        observed_clicks=sum(1 for m in log["measurements"] if m.get("action") == "click"),
         baseline_clicks=baseline_clicks,
         baseline=baseline.to_dict() if baseline else None,
         baseline_source=baseline_source,

@@ -2,6 +2,10 @@
 
 Turns raw defect-detector output into a report a person would actually read.
 
+Normally you don't call it directly: `runner/run_analysis.py` builds a report after
+every agent run (and `--report-only` rebuilds them all). Use it by hand to
+re-render one log or to tweak options.
+
 The detectors in `defect_detector/` print things like:
 
 ```
@@ -23,7 +27,7 @@ Attempts with same error: 2
 
 The agent clicked the Place Order button twice. Each time the page said "Invalid input."
 without saying what was wrong, so it kept retrying the same thing. It only moved on at
-step 19 after changing the Zip Code field, which the error never pointed to.
+step 19 by using the Zip Code field, which the error never pointed to.
 ```
 
 See [`findings/sample_report.md`](../findings/sample_report.md) for a full example generated from
@@ -41,9 +45,9 @@ Run from the repo root:
 python -m report_builder defect_detector/sample_log.json
 
 # write it to a file, with screenshots embedded
-python -m report_builder reports/ecommerce/claude-code/run_01.json \
-    -o findings/ecommerce/claude-code/run_01.md \
-    -s reports/ecommerce/claude-code/run_01_screenshots \
+python -m report_builder reports/ecommerce/claude-code/purchase-an-item_20261203-154613.json \
+    -o findings/ecommerce/claude-code/purchase-an-item.md \
+    -s reports/ecommerce/claude-code/purchase-an-item_20261203-154613_screenshots \
     -t "Ecommerce checkout (claude-code)"
 ```
 
@@ -55,8 +59,8 @@ python -m report_builder reports/ecommerce/claude-code/run_01.json \
 | `-o, --output FILE` | Write the report here. Default: print to stdout |
 | `-s, --screenshots DIR` | Folder of per-step screenshots to embed |
 | `--screenshot-pattern` | Screenshot filename pattern. Default: `step_{step:02d}.png` |
-| `-b, --baseline-clicks N` | Override the human click count (normally read from `baselines/baselines.csv`) |
-| `--baselines FILE` | Use a different baselines CSV. Default: `baselines/baselines.csv` |
+| `-b, --baseline-clicks N` | Override the human click count (normally read from `defect_detector/baselines.csv`) |
+| `--baselines FILE` | Use a different baselines CSV. Default: `defect_detector/baselines.csv` |
 | `--no-baselines` | Don't read a baselines CSV |
 | `-t, --title TEXT` | Report title |
 | `-f, --format` | `markdown` (default) or `json` |
@@ -88,29 +92,34 @@ overview = render_summary(report)                  # just the summary section
 
 ## Input: the step log
 
-A JSON object with a `steps` list. Each step:
+The detectors' format: a JSON object with a `measurements` list (example:
+`defect_detector/sample_log.json`; the agent writes it in `agent/loop.py`). Each measurement:
 
 | Field | Example | Used by |
 |---|---|---|
-| `step` | `17` | all |
-| `timestamp` | `84.2` (seconds from start) | unclear_interaction |
-| `action` | `"click"`, `"scroll"`, `"input"`, `"back"` | all |
-| `coordinates` | `[980, 840]` | dead_end, unhelpful_error |
-| `target` | `"place_order_button"` | dead_end, unhelpful_error, unclear_interaction |
-| `input_value` | `"63130"` | (shown in evidence) |
-| `page_before` / `page_after` | `"/checkout"` | most detectors |
-| `state_changed` | `false` | dead_end |
-| `scroll_distance` | `600` | discoverability |
-| `error_message` | `"Invalid input."` or `null` | unhelpful_error |
-| `target_found` | `true` | discoverability |
+| `n` | `17` | all |
+| `action` | `"click"`, `"scroll"`, `"input"`, `"key"`, `"back"` | all |
+| `coords` | `[980, 840]` (clicks only) | dead_end, unhelpful_error |
+| `sig_before` / `sig_after` | `"/checkout\|4"`: page path, then a screen id that changes whenever the screenshot visibly changes | most detectors |
+| `scroll_total` | `1800` (cumulative px scrolled) | dead_end, unhelpful_error, discoverability |
+| `timestamp` | `"2026-12-03T18:00:06.120Z"` | unclear_interaction |
+| `error_message` | `"Invalid input."` or `null`: error visible *after* this action | unhelpful_error, dead_end |
+| `target_found` | `true`: what the agent needed was visible *after* this action | discoverability |
+| `target` | `"Place Order button"`: the agent's own name for it (report wording only) | |
 
-Optional top-level keys `task`, `site`, `category`, `model` are shown at the top
-of the report. `category`, `model` and `task` are also how the run is matched to
-its human baseline (below).
+Top-level keys: `site` (the CSV label, e.g. `"Ecommerce-Claude"`), `task`, `task_completed`,
+and, from the agent, `category`, `model`, `agent_model` and `outcome` (`done`, `give_up`,
+`max_steps` or `error`). `task`, `site`, `category` and `model` are shown at the top of
+the report and used to find the human baseline (below).
+
+The agent also writes fields the detectors don't read but that help when reading a
+run: `reasoning`, `input_value`, `state_changed`, `model_seconds`, `notices` (browser
+pop-ups and downloads), and the full `instruction`. Its screenshots are named
+`step_NN.png`, which is the default `--screenshot-pattern`.
 
 ## Human baselines
 
-`baselines/baselines.csv` is the source of truth for how a human did each task.
+`defect_detector/baselines.csv` is the source of truth for how a human did each task.
 For every run, the row with the same category, model and task is looked up and:
 
 - its click count is the baseline for the **inefficient path** check, and
@@ -120,10 +129,11 @@ For every run, the row with the same category, model and task is looked up and:
 Matching ignores case and punctuation, and accepts either the CSV's names or the
 folder names: `WebApp` = `productivity`, `Business` = `small-business`,
 `Claude` = `claude-code`, `Gemini` = `antigravity`, `Codex` = `codex-astra`.
-So a log with
+A log with no `category`/`model` keys is matched on its `site` label instead
+(`"Ecommerce-Gemini"`), as with `sample_log.json`. So a log with
 
 ```json
-{"category": "ecommerce", "model": "claude-code", "task": "Purchase an Item", "steps": [...]}
+{"category": "ecommerce", "model": "claude-code", "task": "Purchase an Item", "measurements": [...]}
 ```
 
 is compared against the 16 clicks in the `Ecommerce-Claude` / `Purchase an Item` column.
@@ -131,12 +141,14 @@ is compared against the 16 clicks in the `Ecommerce-Claude` / `Purchase an Item`
 Where the baseline click count comes from, in order:
 
 1. `-b N` (or `baseline_clicks=`), as a manual override
-2. the matching row of `baselines/baselines.csv`
+2. the matching row of `defect_detector/baselines.csv`
 3. the log's own `human_baseline_clicks` key
 
-With none of these, the inefficient path check is skipped with a warning. Tasks a
-human did without clicking (some small-business and dashboard tasks) are
-compared as if the human needed one click.
+With none of these, the inefficient path check is skipped with a warning. It is also
+skipped, with a warning, when the agent didn't finish the task (`task_completed` is
+not true), since a click count only means something for a completed run. Tasks a
+human did without clicking (some small-business and dashboard tasks) are flagged
+whenever the agent clicked at all: low severity for one click, medium for two or more.
 
 To see what was parsed from the CSV:
 
@@ -148,7 +160,7 @@ To add a task, add a column under the right `Site:` block (or a new block) in th
 same layout: `Site:`, `Task:`, `Clicks:`, `Scrolled:`, `Pages Visited:`,
 `Went Backward:`, `Completed:`, `Notes:`, then a blank row.
 
-If the steps lack a field a detector needs, that detector is skipped with a
+If the measurements lack a field a detector needs, that detector is skipped with a
 warning and the rest of the report still builds.
 
 ## Output: the Finding schema
@@ -177,14 +189,19 @@ Set at the top of `analyze.py`. These are first guesses; tune them as real runs 
 | Discoverability failure | ≥ 3000 px scrolled | ≥ 1500 px | — |
 | Unclear interaction | went back within 2 s | within 4 s | within 5 s |
 | Inefficient path | ≥ 2.5× human clicks | ≥ 1.5× | — |
+| Inefficient path, 0-click human baseline | — | ≥ 2 clicks | 1 click |
+
+Whether something is flagged at all is decided by the detectors in `defect_detector/`
+(e.g. discoverability needs more than 1500 px, unclear interaction a return within 5 s);
+these thresholds only grade what they flag.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `schema.py` | `Finding` and `Report` dataclasses, category and severity names |
-| `analyze.py` | Loads the log, runs each detector, converts flags to Findings |
-| `baselines.py` | Parses `baselines/baselines.csv` and matches a run to its human baseline |
+| `analyze.py` | Loads the log, runs each detector, converts flags to Findings (severity + summary text) |
+| `baselines.py` | Parses `defect_detector/baselines.csv` and matches a run to its human baseline |
 | `render.py` | Markdown and JSON output |
 | `cli.py`, `__main__.py` | Command line |
 | `__init__.py` | Public API, `build_report` |

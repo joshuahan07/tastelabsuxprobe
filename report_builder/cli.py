@@ -28,11 +28,11 @@ def main(argv: list[str] | None = None) -> int:
                         help=f"screenshot filename pattern (default: {DEFAULT_SCREENSHOT_PATTERN})")
     parser.add_argument("-b", "--baseline-clicks", type=int,
                         help="override the human click count for this task (default: the "
-                             "matching row of baselines/baselines.csv, else the log's "
+                             "matching row of defect_detector/baselines.csv, else the log's "
                              "human_baseline_clicks)")
     parser.add_argument("--baselines", type=Path, default=DEFAULT_BASELINES_PATH,
                         help="human baselines CSV, matched on the log's category/model/task "
-                             "(default: baselines/baselines.csv)")
+                             "(default: defect_detector/baselines.csv)")
     parser.add_argument("--no-baselines", action="store_true",
                         help="don't read a baselines CSV")
     parser.add_argument("-t", "--title", help="report title")

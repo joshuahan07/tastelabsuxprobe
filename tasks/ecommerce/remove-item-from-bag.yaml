@@ -1,0 +1,13 @@
+name: Remove Item from Bag
+category: ecommerce
+instruction: >
+  There is one item in your shopping bag. Remove it so the bag is empty.
+done_when: The bag is shown and it is empty.
+max_steps: 15
+setup:
+  antigravity:
+    - script: "localStorage.setItem('aether_cart', JSON.stringify([{...PRODUCTS[0], size: 'M', color: PRODUCTS[0].colors[0].name, quantity: 1}]))"
+  claude-code:
+    - local_storage: {halden-cart: [{id: essential-tee, size: M, qty: 1}]}
+  codex-astra:
+    - local_storage: {form-cart: [{id: 1, size: M, qty: 1}]}

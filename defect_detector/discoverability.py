@@ -4,7 +4,8 @@ from pathlib import Path
 
 DEFAULT_LOG_PATH = Path(__file__).parent / "sample_log.json"
 SCROLL_THRESHOLD_PX = 1500
-REQUIRED_STEP_FIELDS = ["step", "action", "page_before"]
+REQUIRED_FIELDS = ["n", "action"]
+CATEGORY = "discoverability"
 
 
 def load_log(log_path):
@@ -16,61 +17,109 @@ def load_log(log_path):
     except json.JSONDecodeError as error:
         sys.exit(f"Error: log file is not valid JSON ({error})")
 
-    if not isinstance(log_data, dict) or "steps" not in log_data:
-        sys.exit("Error: log must be a JSON object with a 'steps' key.")
-    if not isinstance(log_data["steps"], list):
-        sys.exit("Error: 'steps' must be a list.")
+    if not isinstance(log_data, dict) or not isinstance(log_data.get("measurements"), list):
+        sys.exit("Error: log must be a JSON object with a 'measurements' list.")
 
-    for index, step in enumerate(log_data["steps"]):
-        for field in REQUIRED_STEP_FIELDS:
-            if field not in step:
-                sys.exit(f"Error: step at position {index} is missing required field '{field}'.")
+    for index, measurement in enumerate(log_data["measurements"]):
+        if not isinstance(measurement, dict):
+            sys.exit(f"Error: measurement at position {index} is not an object.")
+        for field in REQUIRED_FIELDS:
+            if field not in measurement:
+                sys.exit(f"Error: measurement at position {index} is missing required field '{field}'.")
     return log_data
+
+
+def page_of(signature):
+    if not isinstance(signature, str) or "|" not in signature:
+        return None
+    url = signature.rpartition("|")[0].strip()
+    return url or None
+
+
+def scroll_position(measurement):
+    value = measurement.get("scroll_total")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def scroll_distance(start_total, run):
+    totals = [start_total] + [scroll_position(m) for m in run]
+    if any(total is None for total in totals):
+        return None
+    if any(later < earlier for earlier, later in zip(totals, totals[1:])):
+        return None
+    return totals[-1] - totals[0]
+
+
+def build_flag(log_data, run, found, page, distance, index):
+    included = run + ([found] if found is not run[-1] else [])
+    return {
+        "id": f"{log_data.get('session_id', 'session')}-{CATEGORY}-{index:03d}",
+        "category": CATEGORY,
+        "severity": None,
+        "site": log_data.get("site"),
+        "task": log_data.get("task"),
+        "step": run[0]["n"],
+        "steps": [m["n"] for m in included],
+        "page": page,
+        "expected": f"Intended target is reachable within {SCROLL_THRESHOLD_PX}px of scrolling",
+        "observed": (
+            f"Agent scrolled {distance}px over {len(run)} scroll actions before reporting "
+            f"the target found at step {found['n']}"
+        ),
+        "evidence": [m.get("screenshot") for m in included if m.get("screenshot")],
+        "metrics": {
+            "scroll_distance_px": distance,
+            "scroll_actions": len(run),
+            "found_at_step": found["n"],
+            "threshold_px": SCROLL_THRESHOLD_PX,
+        },
+    }
 
 
 def detect_discoverability_problems(log_data):
     flags = []
-    scroll_steps = []
-    total_distance = 0 
-    search_page = None 
+    measurements = log_data["measurements"]
+    run = []
+    run_page = None
+    start_total = None
 
-    def evaluate(found_step):
-        if scroll_steps and total_distance > SCROLL_THRESHOLD_PX:
-            steps = [s["step"] for s in scroll_steps]
-            if found_step["step"] not in steps:
-                steps.append(found_step["step"])
-            flags.append({
-                "steps": steps,
-                "page": search_page,
-                "total_scroll_distance": total_distance,
-                "scroll_actions": len(scroll_steps),
-                "target_found": found_step.get("target") or "(unnamed target)",
-                "found_at_step": found_step["step"],
-            })
+    def evaluate(found):
+        distance = scroll_distance(start_total, run)
+        if distance is not None and distance > SCROLL_THRESHOLD_PX:
+            flags.append(build_flag(log_data, run, found, run_page, distance, len(flags) + 1))
 
-    for step in log_data["steps"]:
-        page = step["page_before"]
+    for index, measurement in enumerate(measurements):
+        page = page_of(measurement.get("sig_before"))
 
-        if step["action"] == "scroll":
-            if page != search_page:
-                scroll_steps, total_distance, search_page = [], 0, page
-            scroll_steps.append(step)
-            total_distance += abs(step.get("scroll_distance") or 0)
-            if step.get("target_found") is True:
-                evaluate(step)
-                scroll_steps, total_distance, search_page = [], 0, None
+        if measurement["action"] == "scroll":
+            if page is None:
+                run, run_page = [], None
+                continue
+            if not run or page != run_page:
+                run_page = page
+                start_total = scroll_position(measurements[index - 1]) if index > 0 else 0
+                run = []
+            run.append(measurement)
+            if page_of(measurement.get("sig_after")) != run_page:
+                run, run_page = [], None
+                continue
+            if measurement.get("target_found") is True:
+                evaluate(measurement)
+                run, run_page = [], None
             continue
 
-        if step.get("target_found") is True and page == search_page:
-            evaluate(step)
-
-        scroll_steps, total_distance, search_page = [], 0, None
+        if run and measurement.get("target_found") is True and page == run_page:
+            evaluate(measurement)
+        run, run_page = [], None
 
     return flags
 
 
 def print_results(log_data, flags):
-    print("Discoverability")
+    print("=== Discoverability Detection ===")
+    print(f"Site: {log_data.get('site')}  Task: {log_data.get('task')}")
     print(f"Threshold: more than {SCROLL_THRESHOLD_PX} px of scrolling before finding target")
     print()
     if not flags:
@@ -79,10 +128,11 @@ def print_results(log_data, flags):
         print("[FLAG] Potential discoverability problem")
         print(f"Steps: {flag['steps'][0]}-{flag['steps'][-1]}")
         print(f"Page: {flag['page']}")
-        print(f"Scroll actions: {flag['scroll_actions']}")
-        print(f"Total scroll distance: {flag['total_scroll_distance']} px")
-        print(f"Target found: {flag['target_found']} (step {flag['found_at_step']})")
-        print("Reason: User scrolled a long distance before locating the intended target.")
+        print(f"Scroll actions: {flag['metrics']['scroll_actions']}")
+        print(f"Scroll distance: {flag['metrics']['scroll_distance_px']} px")
+        print(f"Target found at step: {flag['metrics']['found_at_step']}")
+        print(f"Evidence: {', '.join(flag['evidence'])}")
+        print("Reason: The agent scrolled a long distance before locating the intended target.")
         print()
     print(f"Total flags detected: {len(flags)}")
 
