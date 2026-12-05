@@ -1,0 +1,292 @@
+{
+  "run_id": "20261205T004050Z_antigravity-view-a-specific-category-of-",
+  "category": "small-business",
+  "model": "antigravity",
+  "task": "View a Specific Category of Options to Purchase",
+  "site": "Business-Gemini",
+  "task_spec": {
+    "name": "antigravity-view-a-specific-category-of-options-to-purchase",
+    "category": "small-business",
+    "site_model": "antigravity",
+    "baseline_task": "View a Specific Category of Options to Purchase",
+    "site_url": "https://aura-coffee-roastery.surge.sh/",
+    "task": "View only the bakery items this shop sells, and tell me the names of two of them.",
+    "success_criteria": "Only the shop's bakery items are showing.",
+    "source_file": "tasks/small-business/antigravity-view-a-specific-category-of-options-to-purchase.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T00:40:50+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 7.37,
+      "timestamp_iso": "2026-12-05T00:40:57.928+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          403,
+          74
+        ]
+      },
+      "coordinates": [
+        403,
+        74
+      ],
+      "model_coordinates": [
+        315,
+        103
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/",
+        "content_length": 92972,
+        "content_hash": "410f91d0ca286df9",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93066,
+        "content_hash": "3b9d3b6e0f291bc8",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4548,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Navigating to the Menu & Prices page to find the bakery category and view bakery items.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 11.31,
+      "timestamp_iso": "2026-12-05T00:41:01.877+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1051,
+          340
+        ]
+      },
+      "coordinates": [
+        1051,
+        340
+      ],
+      "model_coordinates": [
+        821,
+        472
+      ],
+      "target": "Bakery & Bites filter button",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93066,
+        "content_hash": "07a054c81189ef83",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "95e384bf54714e8a",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2079,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Filter the menu items to display only Bakery & Bites.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 3,
+      "timestamp": 15.43,
+      "timestamp_iso": "2026-12-05T00:41:05.988+00:00",
+      "model_turn": 3,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "Bakery & Bites section",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "95e384bf54714e8a",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "95e384bf54714e8a",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4247,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Scroll down to see the titles/names of the bakery items under the active Bakery & Bites filter.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Only the shop's bakery items are showing. Two of them are French Cultured Butter Croissant and Almond Frangipane Escargot.",
+  "final_url": "https://aura-coffee-roastery.surge.sh/#menu",
+  "success_check": null,
+  "finished_at": "2026-12-05T00:41:17.368+00:00",
+  "duration_seconds": 26.81,
+  "total_steps": 3,
+  "cumulative_scroll_distance": 300,
+  "usage": {
+    "input_tokens": 7319,
+    "output_tokens": 2577,
+    "requests": 4
+  },
+  "model_notes": [
+    "Navigating to the Menu & Prices page to find the bakery category and view bakery items.",
+    "Filter the menu items to display only Bakery & Bites.",
+    "Scroll down to see the titles/names of the bakery items under the active Bakery & Bites filter.",
+    "The bakery items category is currently displayed, showing bakery items such as French Cultured Butter Croissant and Almond Frangipane Escargot."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T004050Z_antigravity-view-a-specific-category-of-",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        403,
+        74
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "reasoning": "Navigating to the Menu & Prices page to find the bakery category and view bakery items.",
+      "screenshot": "20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T00:40:57.928+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "coords": [
+        1051,
+        340
+      ],
+      "target": "Bakery & Bites filter button",
+      "input_value": null,
+      "reasoning": "Filter the menu items to display only Bakery & Bites.",
+      "screenshot": "20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T00:41:01.877+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "scroll",
+      "coords": null,
+      "target": "Bakery & Bites section",
+      "input_value": null,
+      "reasoning": "Scroll down to see the titles/names of the bakery items under the active Bakery & Bites filter.",
+      "screenshot": "20261205T004050Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T00:41:05.988+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    }
+  ]
+}

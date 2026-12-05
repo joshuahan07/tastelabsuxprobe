@@ -1,0 +1,10 @@
+# Human baseline: baselines.csv, small-business / antigravity / "View a Specific Category of Options to Purchase".
+# The site's code was never committed (sites/small-business/antigravity holds only .gitkeep);
+# it is deployed on surge.sh, so this task runs against the live deploy.
+name: antigravity-view-a-specific-category-of-options-to-purchase
+category: small-business
+site_model: antigravity
+baseline_task: View a Specific Category of Options to Purchase
+site_url: https://aura-coffee-roastery.surge.sh/
+task: View only the bakery items this shop sells, and tell me the names of two of them.
+success_criteria: Only the shop's bakery items are showing.

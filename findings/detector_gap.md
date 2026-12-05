@@ -5,7 +5,8 @@ is what the step screenshots show. The last column is the point of this file: re
 the detectors missed, and flags that came from the agent rather than the site.
 
 Agent: gemini-3.6-flash, screenshots only, 1280x720. Runs from Dec 2 and Dec 5, 2026 (UTC).
-`small-business/antigravity` has no site, so it has no run.
+`small-business/antigravity` (Aura) is not in the repo (its folder holds only `.gitkeep`); it runs
+against the live deploy at https://aura-coffee-roastery.surge.sh.
 
 ## Per site
 
@@ -17,20 +18,21 @@ Agent: gemini-3.6-flash, screenshots only, 1280x720. Runs from Dec 2 and Dec 5, 
 | productivity / claude-code (Duebook) | Make New Homework Task | 20261205T003553Z | Correct | Nothing (3 clicks vs 5) | Nothing wrong. | None. |
 | productivity / antigravity (Zenith Flow) | Make New Homework Task | 20261205T003232Z | Correct | Nothing (2 clicks vs 2) | A task added from the quick-add bar is assigned to "Alex" without asking (seen on the dated run). | **Missed 1 (minor, needs a human check).** |
 | productivity / codex-astra (folio) | Make New Homework Task | 20261205T003505Z | Correct | Inefficient path, high (7 vs 2) | The agent chose to set the optional Project to "Learning" and clicked Save while the list was open, which only closed the list. On the dated run, a bad date gave "Choose a valid deadline." without saying which part was wrong. | **False positive** (agent chose optional extras). **Missed 1 (minor):** the deadline error is vague, but it appeared once, and unhelpful_error needs repeats. |
-| small-business / claude-code (Ninebark) | View the Address of Shop | 20261205T002200Z | Correct, 418 Alder Street | Inefficient path, low (1 click vs 0) | Clicked "Visit & contact" once. The human scrolled ~7 screens. | **False positive.** One nav click beats seven screens of scrolling; the detector only counts clicks and treats 0 human clicks as 1. |
-| small-business / codex-astra (Juniper) | View Reviews of Shop | 20261205T002217Z | Correct, Alex M. | Inefficient path, low (1 vs 0) | Clicked "Kind words" once. The human scrolled ~3 screens. | **False positive**, same reason. |
+| small-business / claude-code (Ninebark) | View the Address of Shop | 20261205T002200Z | Correct, 418 Alder Street | Inefficient path, low (1 click vs 0) | Clicked "Visit & contact" once. The human scrolled ~7 screens. | **Detector bug** (see below), not a finding. One nav click beats seven screens of scrolling. |
+| small-business / codex-astra (Juniper) | View Reviews of Shop | 20261205T002217Z | Correct, Alex M. | Inefficient path, low (1 vs 0) | Clicked "Kind words" once. The human scrolled ~3 screens. | **Detector bug**, same as above. |
+| small-business / antigravity (Aura) | View a Specific Category of Options to Purchase | 20261205T004050Z | Correct, Bakery & Bites | Inefficient path, medium (2 vs 1) | Clicked "Menu & Prices" in the nav instead of scrolling ~2.5 screens like the human. The category tab row runs off the right edge at 1280px ("Whole Bea…") with no visible way to reach the last tab. | **Detector bug** (traded scrolling for a click). **Missed 1 (minor):** clipped category tabs. |
 | dashboard / claude-code (Pulse) | Export report | 20261205T002230Z | Correct, CSV downloaded | Nothing (1 vs 1) | The toast says "Exported 1,765 orders"; the header shows 1,644 orders for the same 30 days, with no explanation. | **Possible data bug, needs a human check.** Outside every detector. |
 | dashboard / antigravity (Apex) | Change Viewing Timeframe | 20261205T002240Z | Correct, 90D | Nothing (1 vs 1) | Nothing wrong. | None. |
-| dashboard / codex-astra (Metric) | View Specific Sale | 20261205T002249Z | Correct, ORD-14645, James Moore, $204 | Inefficient path, medium (3 vs 0) | Searched for the order, as Jeremy's note says a person may. The human scrolled ~1 screen. | **False positive**, same click-only reason. |
+| dashboard / codex-astra (Metric) | View Specific Sale | 20261205T002249Z | Correct, ORD-14645, James Moore, $204 | Inefficient path, medium (3 vs 0) | Searched for the order, as Jeremy's note says a person may. The human scrolled ~1 screen. | **Detector bug**, same as above. |
 
 ## Totals
 
-- **Detector flags: 5. Real: 0.** All five are inefficient path. Four come from comparing clicks
-  against a human who scrolled instead (the detector ignores scroll), one from the agent setting an
-  optional field.
-- **Missed by the detectors: 8**, four of them significant: AETHER search, AETHER wrong photo,
+- **Detector flags: 5, on 12 runs. Real: 0.** All five are inefficient path. Four are the detector
+  bug below (the human scrolled where the agent clicked: Ninebark, Juniper, Metric, Aura), one is
+  the agent choosing an optional field (folio).
+- **Missed by the detectors: 9**, four of them significant: AETHER search, AETHER wrong photo,
   AETHER logo, Halden title adds XS. Four minor or unconfirmed: FORM confirmation, Zenith
-  auto-assign, folio vague deadline error, Pulse export count.
+  auto-assign, folio vague deadline error, Pulse export count, Aura clipped tabs.
 
 ## Patterns in what gets missed
 
@@ -40,8 +42,28 @@ Agent: gemini-3.6-flash, screenshots only, 1280x720. Runs from Dec 2 and Dec 5, 
 2. **Visual and content problems are out of scope**: wrong photo, broken logo, numbers that disagree.
 3. **One-off problems slip under repeat thresholds.** dead_end and unhelpful_error need 2+ repeats;
    the agent usually recovers on the first try.
-4. **Inefficient path is click-only.** Scroll-only human baselines (all small-business and dashboard
-   tasks) turn any click into a flag. TODO.md already notes the scroll comparison is missing.
+4. **Inefficient path is click-only.** See the detector bug below.
+
+## Detector bug: inefficient path (not a UX finding)
+
+`defect_detector/inefficient_path.py`, `detect_inefficient_path`:
+
+1. **Zero-click baselines flag any click.** When the human needed 0 clicks the code does
+   `flagged = observed > 0`, and report_builder grades it as a ratio over `max(baseline, 1)`.
+   So clicking one nav link, where the human scrolled 7 screens, is reported as inefficient.
+   9 of the 36 baselines are 0-click (every small-business "View the Address of Shop" and
+   "View Reviews of Shop", and every dashboard "View Specific Sale"), so any agent run on those
+   tasks that clicks at all gets flagged.
+2. **Scroll distance is ignored.** `count_clicks` is the only measure. `baselines.csv` records how
+   far the human scrolled ("Down ~7 screen-lengths"), and `report_builder/baselines.py` already
+   parses it into `scroll_screens`, but the detector never reads it. Our logs carry `scroll_total`
+   in px on every measurement (1 screen = 720 px at our viewport).
+
+Suggested fix for the owner: compare total effort, for example clicks plus screens scrolled
+(agent `scroll_total / 720`), against the human's clicks plus `scroll_screens`. Under that measure
+the Ninebark, Juniper and Aura flags go away (Ninebark and Juniper: agent 1 click, human 7 and 3 screens; Aura: agent 2 clicks, human 1 click plus 2.5 screens). Metric would
+still flag (agent: 3 clicks to search; human: about 1 screen), which is arguably fair, though
+Jeremy's note says a person may need the search box too. I have not changed the detector.
 
 ## Agent problems found and fixed during these runs
 
