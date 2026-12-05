@@ -1,0 +1,145 @@
+{
+  "run_id": "20261201T054856Z_books-toscrape-travel-price",
+  "task": {
+    "name": "books-toscrape-travel-price",
+    "category": "ecommerce",
+    "site_url": "https://books.toscrape.com/",
+    "task": "Find the book \"It's Only the Himalayas\" in the Travel category and tell me its price.\n",
+    "success_criteria": "The product page for \"It's Only the Himalayas\" is open and you have read its price.\n",
+    "success_url_contains": "its-only-the-himalayas",
+    "source_file": "tasks/example.yaml"
+  },
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-01T05:48:56+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 5.24,
+      "timestamp_iso": "2026-12-01T05:49:02.201+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          109,
+          283
+        ]
+      },
+      "coordinates": [
+        109,
+        283
+      ],
+      "model_coordinates": [
+        85,
+        393
+      ],
+      "target": null,
+      "input_value": null,
+      "url_before": "https://books.toscrape.com/",
+      "url_after": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "page_before": "/",
+      "page_after": "/catalogue/category/books/travel_2/index.html",
+      "fingerprint_before": {
+        "url": "https://books.toscrape.com/",
+        "content_length": 51004
+      },
+      "fingerprint_after": {
+        "url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+        "content_length": 36756
+      },
+      "state_changed": true,
+      "visual_changed": true,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/gemini-3.6-flash/20261201T054856Z_books-toscrape-travel-price/step_00.png",
+      "screenshot_after_path": "reports/ecommerce/gemini-3.6-flash/20261201T054856Z_books-toscrape-travel-price/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on the 'Travel' category in the sidebar to look for 'It's Only the Himalayas'.",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 10.1,
+      "timestamp_iso": "2026-12-01T05:49:07.068+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          462,
+          653
+        ]
+      },
+      "coordinates": [
+        462,
+        653
+      ],
+      "model_coordinates": [
+        361,
+        907
+      ],
+      "target": null,
+      "input_value": null,
+      "url_before": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "url_after": "https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html",
+      "page_before": "/catalogue/category/books/travel_2/index.html",
+      "page_after": "/catalogue/its-only-the-himalayas_981/index.html",
+      "fingerprint_before": {
+        "url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+        "content_length": 36756
+      },
+      "fingerprint_after": {
+        "url": "https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html",
+        "content_length": 19070
+      },
+      "state_changed": true,
+      "visual_changed": true,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/gemini-3.6-flash/20261201T054856Z_books-toscrape-travel-price/step_01.png",
+      "screenshot_after_path": "reports/ecommerce/gemini-3.6-flash/20261201T054856Z_books-toscrape-travel-price/step_02.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking on the title 'It's Only the Himalayas' to open its product page.",
+      "harness_error": null
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "completed",
+  "final_message": "DONE: \u00a345.17",
+  "final_url": "https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html",
+  "success_check": {
+    "success_url_contains": "its-only-the-himalayas",
+    "passed": true
+  },
+  "finished_at": "2026-12-01T05:49:10.682+00:00",
+  "duration_seconds": 13.72,
+  "total_steps": 2,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 5027,
+    "output_tokens": 1091,
+    "requests": 3
+  },
+  "model_notes": [
+    "Clicking on the 'Travel' category in the sidebar to look for 'It's Only the Himalayas'.",
+    "Clicking on the title 'It's Only the Himalayas' to open its product page.",
+    "The product page for 'It's Only the Himalayas' is open and its price is \u00a345.17."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": []
+}

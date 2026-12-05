@@ -1,0 +1,14 @@
+# Metric dashboard (sites/dashboard/codex-astra), deployed on GitHub Pages.
+name: codex-astra-refund-status
+category: dashboard
+site_model: codex-astra
+# No baselines.csv column covers filter + open + change status, so no baseline_task;
+# report_builder will skip the inefficient-path check for this run.
+site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/
+task: >
+  Show only Refunded orders from the last 7 days, sorted by highest amount. Open the
+  highest-value refunded order and change its status to Shipped. Tell me that order's
+  number and amount.
+success_criteria: >
+  The highest-value refunded order from the last 7 days has had its status changed to
+  Shipped, and you have reported its order number and amount.

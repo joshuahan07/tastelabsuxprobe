@@ -1,0 +1,14 @@
+# Smoke test on a simple real site built for automated browsing practice.
+name: books-toscrape-travel-price
+category: ecommerce
+site_url: https://books.toscrape.com/
+task: >
+  Find the book "It's Only the Himalayas" in the Travel category and tell me its price.
+success_criteria: >
+  The product page for "It's Only the Himalayas" is open and you have read its price.
+# Optional deterministic check against the final URL.
+success_url_contains: its-only-the-himalayas
+# Optional fields:
+# max_steps: 30
+# allow_offsite: false
+# test_data: {email: "test@example.com", zip: "63130"}

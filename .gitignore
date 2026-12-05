@@ -6,3 +6,6 @@ sites/**/.vercel/
 __pycache__/
 *.pyc
 .DS_Store
+.venv/
+.env
+.gemini_quota.json
