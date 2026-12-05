@@ -1,0 +1,748 @@
+{
+  "run_id": "20261205T011554Z_claude-code-export-report",
+  "category": "dashboard",
+  "model": "claude-code",
+  "task": "Export report",
+  "site": "Dashboard-Claude",
+  "task_spec": {
+    "name": "claude-code-export-report",
+    "category": "dashboard",
+    "site_model": "claude-code",
+    "baseline_task": "Export report",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+    "task": "Export a report of the orders data from this dashboard.",
+    "success_criteria": "A report file has been downloaded.",
+    "source_file": "tasks/dashboard/claude-code-export-report.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:15:54+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.14,
+      "timestamp_iso": "2026-12-05T01:16:00.782+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1175,
+          30
+        ]
+      },
+      "coordinates": [
+        1175,
+        30
+      ],
+      "model_coordinates": [
+        918,
+        41
+      ],
+      "target": "Export CSV button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36796,
+        "content_hash": "435355bcf7cd3aab",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36807,
+        "content_hash": "8364691cf88840c4",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "downloads": [
+        "orders-2026-11-05-to-2026-12-04.csv"
+      ],
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0161,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking the Export CSV button in the top right to export the report data.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 15.54,
+      "timestamp_iso": "2026-12-05T01:16:10.181Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1084,
+          30
+        ]
+      },
+      "coordinates": [
+        1084,
+        30
+      ],
+      "model_coordinates": [
+        847,
+        42
+      ],
+      "target": "Theme toggle button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36817,
+        "content_hash": "4572ac14fad5fe2f",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36835,
+        "content_hash": "ee953b10a5a3eeec",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.9941,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon button without a text label",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without a text label",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": 23.03,
+      "timestamp_iso": "2026-12-05T01:16:17.678Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1027,
+          125
+        ]
+      },
+      "coordinates": [
+        1027,
+        125
+      ],
+      "model_coordinates": [
+        802,
+        173
+      ],
+      "target": "All regions dropdown",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36814,
+        "content_hash": "f89ca367ec11fa10",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 37970,
+        "content_hash": "db8cdd85c8bee8c3",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.02,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 5 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as a select menu with a chevron icon",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a select menu with a chevron icon",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": 26.43,
+      "timestamp_iso": "2026-12-05T01:16:21.071Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1172,
+          125
+        ]
+      },
+      "coordinates": [
+        1172,
+        125
+      ],
+      "model_coordinates": [
+        916,
+        173
+      ],
+      "target": "All channels dropdown",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36814,
+        "content_hash": "f89ca367ec11fa10",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 37966,
+        "content_hash": "f12875ff8fdbacf6",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.018,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 5 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as a select menu with a chevron icon",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a select menu with a chevron icon",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": 29.73,
+      "timestamp_iso": "2026-12-05T01:16:24.376Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1164,
+          374
+        ]
+      },
+      "coordinates": [
+        1164,
+        374
+      ],
+      "model_coordinates": [
+        909,
+        520
+      ],
+      "target": "Strong growth badge",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36814,
+        "content_hash": "f89ca367ec11fa10",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36814,
+        "content_hash": "f89ca367ec11fa10",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled like an interactive pill or status tag",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like an interactive pill or status tag",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 30.65,
+      "timestamp_iso": "2026-12-05T01:16:25.295Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1196,
+          573
+        ]
+      },
+      "coordinates": [
+        1196,
+        573
+      ],
+      "model_coordinates": [
+        934,
+        796
+      ],
+      "target": "Table view toggle",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36814,
+        "content_hash": "f89ca367ec11fa10",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 35875,
+        "content_hash": "942b41f62a253531",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0072,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T011554Z_claude-code-export-report_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Looks like an interactive text link to switch chart views",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Looks like an interactive text link to switch chart views",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: A report file of the orders data (orders-2026-11-05-to-2026-12-04.csv) has been successfully downloaded.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+  "success_check": null,
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "candidates": [
+          {
+            "coordinate": [
+              1084,
+              30
+            ],
+            "model_coordinates": [
+              847,
+              42
+            ],
+            "clicked_label": "Theme toggle button",
+            "why": "Icon button without a text label"
+          },
+          {
+            "coordinate": [
+              1157,
+              375
+            ],
+            "model_coordinates": [
+              904,
+              521
+            ],
+            "clicked_label": "Strong growth badge",
+            "why": "Styled as a pill badge that may be filterable"
+          },
+          {
+            "coordinate": [
+              1027,
+              126
+            ],
+            "model_coordinates": [
+              802,
+              175
+            ],
+            "clicked_label": "All regions dropdown",
+            "why": "Includes a chevron arrow suggesting a dropdown menu"
+          },
+          {
+            "coordinate": [
+              1174,
+              126
+            ],
+            "model_coordinates": [
+              917,
+              175
+            ],
+            "clicked_label": "All channels dropdown",
+            "why": "Includes a chevron arrow suggesting a dropdown menu"
+          },
+          {
+            "coordinate": [
+              776,
+              126
+            ],
+            "model_coordinates": [
+              606,
+              175
+            ],
+            "clicked_label": "7D time period filter",
+            "why": "Styled as a selectable segmented control pill"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "candidates": [
+          {
+            "coordinate": [
+              1027,
+              125
+            ],
+            "model_coordinates": [
+              802,
+              173
+            ],
+            "clicked_label": "All regions dropdown",
+            "why": "Styled as a select menu with a chevron icon"
+          },
+          {
+            "coordinate": [
+              1172,
+              125
+            ],
+            "model_coordinates": [
+              916,
+              173
+            ],
+            "clicked_label": "All channels dropdown",
+            "why": "Styled as a select menu with a chevron icon"
+          },
+          {
+            "coordinate": [
+              1164,
+              374
+            ],
+            "model_coordinates": [
+              909,
+              520
+            ],
+            "clicked_label": "Strong growth badge",
+            "why": "Styled like an interactive pill or status tag"
+          },
+          {
+            "coordinate": [
+              1196,
+              573
+            ],
+            "model_coordinates": [
+              934,
+              796
+            ],
+            "clicked_label": "Table view toggle",
+            "why": "Looks like an interactive text link to switch chart views"
+          }
+        ],
+        "used": 4
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "Strong growth badge"
+    ],
+    "responded": [
+      "Theme toggle button",
+      "All regions dropdown",
+      "All channels dropdown",
+      "Table view toggle"
+    ]
+  },
+  "finished_at": "2026-12-05T01:16:27.691+00:00",
+  "duration_seconds": 33.05,
+  "total_steps": 6,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 6424,
+    "output_tokens": 2485,
+    "requests": 4
+  },
+  "model_notes": [
+    "Clicking the Export CSV button in the top right to export the report data.",
+    "The report file has been successfully downloaded as indicated by the download notification banner at the top right."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T011554Z_claude-code-export-report",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1175,
+        30
+      ],
+      "target": "Export CSV button",
+      "input_value": null,
+      "reasoning": "Clicking the Export CSV button in the top right to export the report data.",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:00.782+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": [
+        "downloaded orders-2026-11-05-to-2026-12-04.csv"
+      ]
+    },
+    {
+      "n": 2,
+      "action": "probe",
+      "coords": [
+        1084,
+        30
+      ],
+      "target": "Theme toggle button",
+      "input_value": null,
+      "reasoning": "Icon button without a text label",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:10.181Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without a text label",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 3,
+      "action": "probe",
+      "coords": [
+        1027,
+        125
+      ],
+      "target": "All regions dropdown",
+      "input_value": null,
+      "reasoning": "Styled as a select menu with a chevron icon",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|2",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:17.678Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a select menu with a chevron icon",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 4,
+      "action": "probe",
+      "coords": [
+        1172,
+        125
+      ],
+      "target": "All channels dropdown",
+      "input_value": null,
+      "reasoning": "Styled as a select menu with a chevron icon",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|3",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|4",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:21.071Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a select menu with a chevron icon",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 5,
+      "action": "probe",
+      "coords": [
+        1164,
+        374
+      ],
+      "target": "Strong growth badge",
+      "input_value": null,
+      "reasoning": "Styled like an interactive pill or status tag",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|4",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|4",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:24.376Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like an interactive pill or status tag",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        1196,
+        573
+      ],
+      "target": "Table view toggle",
+      "input_value": null,
+      "reasoning": "Looks like an interactive text link to switch chart views",
+      "screenshot": "20261205T011554Z_claude-code-export-report_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|4",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|5",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:25.295Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Looks like an interactive text link to switch chart views",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ]
+}

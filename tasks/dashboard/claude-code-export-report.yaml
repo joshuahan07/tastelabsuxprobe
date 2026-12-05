@@ -5,4 +5,9 @@ site_model: claude-code
 baseline_task: Export report
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/
 task: Export a report of the orders data from this dashboard.
-success_criteria: A report file has been downloaded.
+success_criteria:
+  done_when: A report file has been downloaded.
+  steps:
+  - An export control is visible on the dashboard.
+  - Using it produces a file (or asks for a format first, then produces a file), with visible confirmation.
+  - Anything the confirmation reports (row count, date range) matches what the dashboard shows.

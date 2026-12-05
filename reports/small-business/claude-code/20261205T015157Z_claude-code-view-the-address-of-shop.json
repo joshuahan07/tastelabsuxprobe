@@ -1,0 +1,237 @@
+{
+  "run_id": "20261205T015157Z_claude-code-view-the-address-of-shop",
+  "category": "small-business",
+  "model": "claude-code",
+  "task": "View the Address of Shop",
+  "site": "Business-Claude",
+  "task_spec": {
+    "name": "claude-code-view-the-address-of-shop",
+    "category": "small-business",
+    "site_model": "claude-code",
+    "baseline_task": "View the Address of Shop",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+    "task": "Find the shop's street address and tell me what it is.",
+    "success_criteria": {
+      "done_when": "The shop's street address is visible on screen.",
+      "steps": [
+        "The address is reachable from a navigation link or a clearly labeled contact or location section.",
+        "The street address is shown in readable text with the street and city."
+      ]
+    },
+    "source_file": "tasks/small-business/claude-code-view-the-address-of-shop.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:51:57+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 7.5,
+      "timestamp_iso": "2026-12-05T01:52:05.459+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1128,
+          32
+        ]
+      },
+      "coordinates": [
+        1128,
+        32
+      ],
+      "model_coordinates": [
+        881,
+        45
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.3127,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/claude-code/20261205T015157Z_claude-code-view-the-address-of-shop_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T015157Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking 'VISIT & CONTACT' to view the shop's address details.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp_iso": "2026-12-05T01:52:14.682+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "The street address is shown in readable text with the street and city.",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T015157Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The page displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT' under Address without providing the city name.",
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The street address is shown in readable text with the street and city.",
+        "expected": "The address section should show the full street address including both the street and the city.",
+        "observed": "The page displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT' under Address without providing the city name.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: 418 Alder Street",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The address is reachable from a navigation link or a clearly labeled contact or location section.",
+      "The street address is shown in readable text with the street and city."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "The visitor clicked the 'VISIT & CONTACT' link in the top navigation, which opened a page with a dedicated Address section."
+      },
+      {
+        "criterion": 2,
+        "verdict": "not_met",
+        "evidence": "The address section displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT', but omits the city."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:"
+    ],
+    "usage": {
+      "input_tokens": 2680,
+      "output_tokens": 1176
+    },
+    "gaps": [
+      {
+        "criterion_number": 2,
+        "criterion": "The street address is shown in readable text with the street and city.",
+        "expected": "The address section should show the full street address including both the street and the city.",
+        "observed": "The page displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT' under Address without providing the city name.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 1
+  },
+  "finished_at": "2026-12-05T01:52:14.683+00:00",
+  "duration_seconds": 16.72,
+  "total_steps": 2,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 6269,
+    "output_tokens": 1672,
+    "requests": 3
+  },
+  "model_notes": [
+    "Clicking 'VISIT & CONTACT' to view the shop's address details.",
+    "The shop's street address is clearly displayed under the ADDRESS header on the page."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T015157Z_claude-code-view-the-address-of-shop",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1128,
+        32
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "reasoning": "Clicking 'VISIT & CONTACT' to view the shop's address details.",
+      "screenshot": "20261205T015157Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|0",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:52:05.459+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "The street address is shown in readable text with the street and city.",
+      "input_value": null,
+      "reasoning": "The page displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT' under Address without providing the city name.",
+      "screenshot": "20261205T015157Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:52:14.682+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The street address is shown in readable text with the street and city.",
+        "expected": "The address section should show the full street address including both the street and the city.",
+        "observed": "The page displays '418 ALDER STREET' and 'RIVERSIDE DISTRICT' under Address without providing the city name.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ]
+}

@@ -33,6 +33,33 @@ against the live deploy at https://aura-coffee-roastery.surge.sh.
 - **Missed by the detectors: 9**, four of them significant: AETHER search, AETHER wrong photo,
   AETHER logo, Halden title adds XS. Four minor or unconfirmed: FORM confirmation, Zenith
   auto-assign, folio vague deadline error, Pulse export count, Aura clipped tabs.
+- **Found by the affordance probe: 9 more** dead look-clickable elements (next section).
+
+## Found by the affordance probe (experimental, `--probe`)
+
+Dead elements that look clickable, each verified by clicking it outside the agent. Details in
+`affordance_probe.md`. The current detectors ignore `probe` steps, so these are still invisible
+to them; the data is in the log (`action: "probe"`, `sig_before == sig_after`).
+
+| Site | Dead element |
+|---|---|
+| Metric | Date range chip |
+| folio | Priority tag and assignee avatar in the task row |
+| Zenith | Topic tags (`#Security`, `#Executive`), row assignee avatars, "PRO" badge |
+| Pulse | "Strong growth" badge |
+| Juniper | Reviewer avatars, review cards (weak) |
+
+**9 new findings** by site and pattern, none of them in the known list of 26 defects.
+Pulse's KPI cards are also dead, but the probe missed them; the click-test script found them.
+
+## Found by the expectation check (experimental, `--expect`)
+
+Two gaps not already in this list, from running the check on all 12 sites (details in `expectation_check.md`):
+
+| Site | Finding |
+|---|---|
+| Zenith | A quick-added task silently gets a due date ("Tomorrow") and "Medium" priority; the date was left blank and there is no priority control. Extends the "Alex" auto-assign finding. |
+| Ninebark | The address is "418 Alder Street, Riverside District", with no city, state or ZIP anywhere on the site. Needs a human call. |
 
 ## Patterns in what gets missed
 

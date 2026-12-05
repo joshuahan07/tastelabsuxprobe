@@ -373,6 +373,129 @@ def _gemini_turn(model, prompt, shot, effort):
     return turn
 
 
+# ---- affordance probe (experimental; see agent/probe.py) ---------------------
+
+PROBE_SYSTEM = f"""You are reviewing a web page for usability problems. You see one screenshot \
+of the browser viewport and nothing else.
+
+List elements that look like they might respond to a click but whose effect is not obvious \
+from the screenshot: tags, chips, pills and badges; chevrons and arrows; avatars and profile \
+pictures; icons without a text label; cards, rows or tiles that are highlighted or styled like \
+they can be opened. Put these first. Clearly labeled buttons and main navigation links almost \
+always work, so list them only if nothing else on the screen looks clickable. Only include \
+elements that were NOT part of the task the visitor just did (you get a list of what they \
+already clicked).
+
+Never pick anything that would delete data, submit or pay, sign out, or leave the site. Skip \
+text fields and plain body text.
+
+Respond with one JSON object: {{"candidates": [...]}} with up to the number of elements you are \
+asked for, in the order above. Each candidate has:
+- "x", "y": the element's center on a 0-{GEMINI_COORD_SCALE} scale of the screenshot.
+- "clicked_label": a short name a person would use, like "High priority tag" or "Profile picture".
+- "why": a few words on what makes it look clickable."""
+
+PROBE_SCHEMA = {
+    "type": "object",
+    "properties": {"candidates": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"x": {"type": "integer"}, "y": {"type": "integer"},
+                       "clicked_label": {"type": "string"}, "why": {"type": "string"}},
+        "required": ["x", "y", "clicked_label", "why"]}}},
+    "required": ["candidates"],
+}
+
+
+def probe_candidates(model, prompt, shot):
+    """Ask Gemini which elements on this screenshot look clickable but were off the task path.
+
+    Returns (candidates with pixel coordinates, usage, api key name).
+    """
+    from google.genai import types
+    config = types.GenerateContentConfig(system_instruction=PROBE_SYSTEM, response_mime_type="application/json",
+                                         response_json_schema=PROBE_SCHEMA)
+    contents = [prompt, types.Part.from_bytes(data=shot.png, mime_type="image/png")]
+    response, key_name = _gemini_call(model, contents, config)
+    meta = response.usage_metadata
+    usage = {"input_tokens": meta.prompt_token_count or 0,
+             "output_tokens": (meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0)}
+    try:
+        raw = json.loads(response.text).get("candidates") or []
+    except (TypeError, ValueError):
+        raw = []
+    out = []
+    for c in raw:
+        if isinstance(c.get("x"), (int, float)) and isinstance(c.get("y"), (int, float)):
+            out.append({"coordinate": [_to_pixels(c["x"], shot.width), _to_pixels(c["y"], shot.height)],
+                        "model_coordinates": [c["x"], c["y"]],
+                        "clicked_label": (c.get("clicked_label") or "").strip() or None,
+                        "why": (c.get("why") or "").strip() or None})
+    return out, usage, key_name
+
+
+EXPECTATION_SYSTEM = """You are reviewing a recorded website visit for usability problems. You get the \
+visitor's task, a numbered list of what a correct completion looks like, the visitor's steps, and \
+screenshots taken after some of those steps. You see only screenshots and the step list.
+
+The visitor completed the task. Your job is to find where the site fell short of the list even \
+though the task got done: a step the site never presented, an input it accepted that it should \
+have refused, a feature that did not work so the visitor had to go another way, a confirmation \
+missing details. Judge only what the screenshots and steps show.
+
+For every numbered criterion, give a verdict:
+- "met": the screenshots show it happened as described.
+- "not_met": the screenshots show it did not happen, or happened wrongly.
+- "not_exercised": the visit never tested it (for example, no field was filled in wrong, or the \
+visitor never searched), so there is no evidence either way. Do not guess.
+
+For every "not_met" criterion, add one gap with:
+- "criterion": its number.
+- "expected": what a correct site would have done, in one sentence.
+- "observed": what actually happened, in one sentence, citing what is on screen.
+- "step": the step number whose screenshot shows the gap most clearly.
+- "cause": "site" if the site behaved wrongly, "agent" if the visitor caused it (a mis-click, a \
+detour it chose), "unclear" if you cannot tell. Only "site" gaps are usability findings.
+
+Respond with one JSON object: {"criteria": [...], "gaps": [...]}."""
+
+EXPECTATION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "criteria": {"type": "array", "items": {"type": "object", "properties": {
+            "criterion": {"type": "integer"},
+            "verdict": {"type": "string", "enum": ["met", "not_met", "not_exercised"]},
+            "evidence": {"type": "string"}}, "required": ["criterion", "verdict", "evidence"]}},
+        "gaps": {"type": "array", "items": {"type": "object", "properties": {
+            "criterion": {"type": "integer"}, "expected": {"type": "string"}, "observed": {"type": "string"},
+            "step": {"type": "integer"}, "cause": {"type": "string", "enum": ["site", "agent", "unclear"]}},
+            "required": ["criterion", "expected", "observed", "step", "cause"]}},
+    },
+    "required": ["criteria", "gaps"],
+}
+
+
+def expectation_review(model, prompt, shots):
+    """Ask Gemini to compare a finished run against step-by-step expectations.
+
+    shots: [(label, png bytes)]. Returns (parsed dict, usage, api key name).
+    """
+    from google.genai import types
+    config = types.GenerateContentConfig(system_instruction=EXPECTATION_SYSTEM, response_mime_type="application/json",
+                                         response_json_schema=EXPECTATION_SCHEMA)
+    contents = [prompt]
+    for label, png in shots:
+        contents += [label, types.Part.from_bytes(data=png, mime_type="image/png")]
+    response, key_name = _gemini_call(model, contents, config)
+    meta = response.usage_metadata
+    usage = {"input_tokens": meta.prompt_token_count or 0,
+             "output_tokens": (meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0)}
+    try:
+        parsed = json.loads(response.text)
+    except (TypeError, ValueError):
+        parsed = {"criteria": [], "gaps": [], "unparsed": response.text}
+    return parsed, usage, key_name
+
+
 # ---- registry --------------------------------------------------------------
 
 PROVIDERS = {

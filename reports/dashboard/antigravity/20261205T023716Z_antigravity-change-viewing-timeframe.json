@@ -1,0 +1,795 @@
+{
+  "run_id": "20261205T023716Z_antigravity-change-viewing-timeframe",
+  "category": "dashboard",
+  "model": "antigravity",
+  "task": "Change Viewing Timeframe",
+  "site": "Dashboard-Gemini",
+  "task_spec": {
+    "name": "antigravity-change-viewing-timeframe",
+    "category": "dashboard",
+    "site_model": "antigravity",
+    "baseline_task": "Change Viewing Timeframe",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+    "task": "Change the dashboard so it shows the last 90 days instead of its current timeframe.",
+    "success_criteria": {
+      "done_when": "The dashboard shows data for the last 90 days.",
+      "steps": [
+        "A timeframe control is visible.",
+        "Choosing 90 days marks it as selected and updates the numbers and charts.",
+        "Any date range label on the page matches the 90-day period."
+      ]
+    },
+    "source_file": "tasks/dashboard/antigravity-change-viewing-timeframe.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:37:16+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.89,
+      "timestamp_iso": "2026-12-05T02:37:23.094+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          211,
+          122
+        ]
+      },
+      "coordinates": [
+        211,
+        122
+      ],
+      "model_coordinates": [
+        165,
+        170
+      ],
+      "target": "90D timeframe option",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "0a9194b277c0c67d",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 123580,
+        "content_hash": "2ad61045229339e9",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0225,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking the 90D button to change the dashboard timeframe to the last 90 days.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 22.67,
+      "timestamp_iso": "2026-12-05T02:37:38.871Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          763,
+          32
+        ]
+      },
+      "coordinates": [
+        763,
+        32
+      ],
+      "model_coordinates": [
+        596,
+        44
+      ],
+      "target": "Live Sync badge",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 123580,
+        "content_hash": "2ad61045229339e9",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 123580,
+        "content_hash": "2ad61045229339e9",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0001,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "styled as an interactive status pill",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "styled as an interactive status pill",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": 23.65,
+      "timestamp_iso": "2026-12-05T02:37:39.853Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          867,
+          32
+        ]
+      },
+      "coordinates": [
+        867,
+        32
+      ],
+      "model_coordinates": [
+        677,
+        44
+      ],
+      "target": "USD currency selector",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 123580,
+        "content_hash": "2ad61045229339e9",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 124653,
+        "content_hash": "34e2cb08a994b451",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0063,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 4 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "pill styled element with a downward chevron arrow",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "pill styled element with a downward chevron arrow",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": 32.07,
+      "timestamp_iso": "2026-12-05T02:37:48.273Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1236,
+          32
+        ]
+      },
+      "coordinates": [
+        1236,
+        32
+      ],
+      "model_coordinates": [
+        966,
+        45
+      ],
+      "target": "Theme toggle button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "0a9194b277c0c67d",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "20d0f559119cfc7a",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.9923,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon button without text label",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without text label",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": 42.1,
+      "timestamp_iso": "2026-12-05T02:37:58.300Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          173,
+          22
+        ]
+      },
+      "coordinates": [
+        173,
+        22
+      ],
+      "model_coordinates": [
+        135,
+        31
+      ],
+      "target": "COMMAND CENTER badge",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "20d0f559119cfc7a",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "20d0f559119cfc7a",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0001,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as a pill badge next to the logo which may toggle or open a menu.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a pill badge next to the logo which may toggle or open a menu.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 43.06,
+      "timestamp_iso": "2026-12-05T02:37:59.260Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1070,
+          571
+        ]
+      },
+      "coordinates": [
+        1070,
+        571
+      ],
+      "model_coordinates": [
+        836,
+        793
+      ],
+      "target": "Business Health badge",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "20d0f559119cfc7a",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "20d0f559119cfc7a",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0001,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled like an interactive status pill showing a metric score.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like an interactive status pill showing a metric score.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: The dashboard has been changed to show data for the last 90 days.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "A timeframe control is visible.",
+      "Choosing 90 days marks it as selected and updates the numbers and charts.",
+      "Any date range label on the page matches the 90-day period."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "The timeframe control containing 24H, 7D, 30D, 90D, 12M, and All is visible in the top control bar."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "Clicking 90D in step 1 highlights the 90D pill and updates the metric cards and charts (e.g., Gross Revenue updates from $973,977.00 to $3,027,842.70)."
+      },
+      {
+        "criterion": 3,
+        "verdict": "met",
+        "evidence": "The period display label updates to 'Aug 1, 2026 \u2013 Oct 30, 2026', representing a 90-day range."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:"
+    ],
+    "usage": {
+      "input_tokens": 2704,
+      "output_tokens": 824
+    },
+    "gaps": [],
+    "site_gaps": 0
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "candidates": [
+          {
+            "coordinate": [
+              763,
+              32
+            ],
+            "model_coordinates": [
+              596,
+              44
+            ],
+            "clicked_label": "Live Sync badge",
+            "why": "styled as an interactive status pill"
+          },
+          {
+            "coordinate": [
+              867,
+              32
+            ],
+            "model_coordinates": [
+              677,
+              44
+            ],
+            "clicked_label": "USD currency selector",
+            "why": "pill styled element with a downward chevron arrow"
+          },
+          {
+            "coordinate": [
+              1236,
+              32
+            ],
+            "model_coordinates": [
+              966,
+              44
+            ],
+            "clicked_label": "Settings icon button",
+            "why": "standalone icon button without a text label"
+          },
+          {
+            "coordinate": [
+              440,
+              123
+            ],
+            "model_coordinates": [
+              344,
+              171
+            ],
+            "clicked_label": "All Categories dropdown filter",
+            "why": "styled as a select menu with a chevron arrow"
+          },
+          {
+            "coordinate": [
+              635,
+              123
+            ],
+            "model_coordinates": [
+              496,
+              171
+            ],
+            "clicked_label": "All Channels dropdown filter",
+            "why": "styled as a select dropdown with a chevron arrow"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "candidates": [
+          {
+            "coordinate": [
+              1236,
+              32
+            ],
+            "model_coordinates": [
+              966,
+              45
+            ],
+            "clicked_label": "Theme toggle button",
+            "why": "Icon button without text label"
+          },
+          {
+            "coordinate": [
+              1070,
+              573
+            ],
+            "model_coordinates": [
+              836,
+              796
+            ],
+            "clicked_label": "Business Health badge",
+            "why": "Pill-shaped badge with status text"
+          },
+          {
+            "coordinate": [
+              214,
+              211
+            ],
+            "model_coordinates": [
+              167,
+              293
+            ],
+            "clicked_label": "Gross revenue change badge",
+            "why": "Colored percentage badge"
+          }
+        ],
+        "used": 3
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "candidates": [
+          {
+            "coordinate": [
+              173,
+              22
+            ],
+            "model_coordinates": [
+              135,
+              31
+            ],
+            "clicked_label": "COMMAND CENTER badge",
+            "why": "Styled as a pill badge next to the logo which may toggle or open a menu."
+          },
+          {
+            "coordinate": [
+              1070,
+              571
+            ],
+            "model_coordinates": [
+              836,
+              793
+            ],
+            "clicked_label": "Business Health badge",
+            "why": "Styled like an interactive status pill showing a metric score."
+          }
+        ],
+        "used": 2
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "Live Sync badge",
+      "COMMAND CENTER badge",
+      "Business Health badge"
+    ],
+    "responded": [
+      "USD currency selector",
+      "Theme toggle button"
+    ]
+  },
+  "finished_at": "2026-12-05T02:37:59.260+00:00",
+  "duration_seconds": 43.06,
+  "total_steps": 6,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 10633,
+    "output_tokens": 4327,
+    "requests": 6
+  },
+  "model_notes": [
+    "Clicking the 90D button to change the dashboard timeframe to the last 90 days.",
+    "The 90D timeframe option is selected and the dashboard shows data for the last 90 days (Aug 1, 2026 \u2013 Oct 30, 2026)."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T023716Z_antigravity-change-viewing-timeframe",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        211,
+        122
+      ],
+      "target": "90D timeframe option",
+      "input_value": null,
+      "reasoning": "Clicking the 90D button to change the dashboard timeframe to the last 90 days.",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:23.094+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "probe",
+      "coords": [
+        763,
+        32
+      ],
+      "target": "Live Sync badge",
+      "input_value": null,
+      "reasoning": "styled as an interactive status pill",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:38.871Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "styled as an interactive status pill",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 3,
+      "action": "probe",
+      "coords": [
+        867,
+        32
+      ],
+      "target": "USD currency selector",
+      "input_value": null,
+      "reasoning": "pill styled element with a downward chevron arrow",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:39.853Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "pill styled element with a downward chevron arrow",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 4,
+      "action": "probe",
+      "coords": [
+        1236,
+        32
+      ],
+      "target": "Theme toggle button",
+      "input_value": null,
+      "reasoning": "Icon button without text label",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|2",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:48.273Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without text label",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 5,
+      "action": "probe",
+      "coords": [
+        173,
+        22
+      ],
+      "target": "COMMAND CENTER badge",
+      "input_value": null,
+      "reasoning": "Styled as a pill badge next to the logo which may toggle or open a menu.",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|3",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|3",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:58.300Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a pill badge next to the logo which may toggle or open a menu.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        1070,
+        571
+      ],
+      "target": "Business Health badge",
+      "input_value": null,
+      "reasoning": "Styled like an interactive status pill showing a metric score.",
+      "screenshot": "20261205T023716Z_antigravity-change-viewing-timeframe_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|3",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|3",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:37:59.260Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like an interactive status pill showing a metric score.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ]
+}

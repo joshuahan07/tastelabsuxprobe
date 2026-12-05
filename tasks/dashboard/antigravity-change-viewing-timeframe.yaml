@@ -5,4 +5,9 @@ site_model: antigravity
 baseline_task: Change Viewing Timeframe
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/
 task: Change the dashboard so it shows the last 90 days instead of its current timeframe.
-success_criteria: The dashboard shows data for the last 90 days.
+success_criteria:
+  done_when: The dashboard shows data for the last 90 days.
+  steps:
+  - A timeframe control is visible.
+  - Choosing 90 days marks it as selected and updates the numbers and charts.
+  - Any date range label on the page matches the 90-day period.

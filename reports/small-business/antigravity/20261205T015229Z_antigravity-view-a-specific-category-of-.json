@@ -1,0 +1,401 @@
+{
+  "run_id": "20261205T015229Z_antigravity-view-a-specific-category-of-",
+  "category": "small-business",
+  "model": "antigravity",
+  "task": "View a Specific Category of Options to Purchase",
+  "site": "Business-Gemini",
+  "task_spec": {
+    "name": "antigravity-view-a-specific-category-of-options-to-purchase",
+    "category": "small-business",
+    "site_model": "antigravity",
+    "baseline_task": "View a Specific Category of Options to Purchase",
+    "site_url": "https://aura-coffee-roastery.surge.sh/",
+    "task": "View only the bakery items this shop sells, and tell me the names of two of them.",
+    "success_criteria": {
+      "done_when": "Only the shop's bakery items are showing.",
+      "steps": [
+        "The menu or product list is reachable from the navigation or by scrolling.",
+        "The category controls are fully visible, and every category can be reached.",
+        "Choosing the category shows only items from that category, and the chosen category is marked as selected."
+      ]
+    },
+    "source_file": "tasks/small-business/antigravity-view-a-specific-category-of-options-to-purchase.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:52:29+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.73,
+      "timestamp_iso": "2026-12-05T01:52:36.498+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          403,
+          75
+        ]
+      },
+      "coordinates": [
+        403,
+        75
+      ],
+      "model_coordinates": [
+        315,
+        104
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/",
+        "content_length": 92972,
+        "content_hash": "8a7cd104b6f83090",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93066,
+        "content_hash": "dc52d0d01138cdaa",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4547,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking Menu & Prices to navigate to the menu section where bakery items can be filtered or viewed.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 10.06,
+      "timestamp_iso": "2026-12-05T01:52:39.830+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1050,
+          340
+        ]
+      },
+      "coordinates": [
+        1050,
+        340
+      ],
+      "model_coordinates": [
+        820,
+        472
+      ],
+      "target": "Bakery & Bites button",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93066,
+        "content_hash": "dc52d0d01138cdaa",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "7a1f986ff1bd2e55",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2079,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking the 'Bakery & Bites' category tab to filter and display only bakery items.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 3,
+      "timestamp": 13.43,
+      "timestamp_iso": "2026-12-05T01:52:43.198+00:00",
+      "model_turn": 3,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "page content",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "7a1f986ff1bd2e55",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 68963,
+        "content_hash": "7a1f986ff1bd2e55",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4247,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Scrolling down to view the names of the displayed bakery items.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 4,
+      "timestamp_iso": "2026-12-05T01:52:59.238+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "The category controls are fully visible, and every category can be reached.",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The category bar overflows the viewport on the right, cutting off the 'Whole Beans' category tab.",
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category control buttons should be fully visible and accessible within the page layout.",
+        "observed": "The category bar overflows the viewport on the right, cutting off the 'Whole Beans' category tab.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: French Cultured Butter Croissant and Almond Frangipane Escargot",
+  "final_url": "https://aura-coffee-roastery.surge.sh/#menu",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The menu or product list is reachable from the navigation or by scrolling.",
+      "The category controls are fully visible, and every category can be reached.",
+      "Choosing the category shows only items from that category, and the chosen category is marked as selected."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "Clicking 'Menu & Prices' in the top navigation bar immediately brought up the handcrafted menu page with product listings."
+      },
+      {
+        "criterion": 2,
+        "verdict": "not_met",
+        "evidence": "The category navigation bar extends past the right screen margin, causing the 'Whole Beans' category button to be clipped ('Whole Be...')."
+      },
+      {
+        "criterion": 3,
+        "verdict": "met",
+        "evidence": "Clicking 'Bakery & Bites' highlighted the category button in orange and updated the item grid to show bakery and bite items."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:",
+      "Screenshot after step 2:",
+      "Screenshot after step 3:"
+    ],
+    "usage": {
+      "input_tokens": 4977,
+      "output_tokens": 1909
+    },
+    "gaps": [
+      {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category control buttons should be fully visible and accessible within the page layout.",
+        "observed": "The category bar overflows the viewport on the right, cutting off the 'Whole Beans' category tab.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 1
+  },
+  "finished_at": "2026-12-05T01:52:59.239+00:00",
+  "duration_seconds": 29.47,
+  "total_steps": 4,
+  "cumulative_scroll_distance": 300,
+  "usage": {
+    "input_tokens": 12291,
+    "output_tokens": 3755,
+    "requests": 5
+  },
+  "model_notes": [
+    "Clicking Menu & Prices to navigate to the menu section where bakery items can be filtered or viewed.",
+    "Clicking the 'Bakery & Bites' category tab to filter and display only bakery items.",
+    "Scrolling down to view the names of the displayed bakery items.",
+    "The bakery items are displayed on the page. Two of the bakery items shown are French Cultured Butter Croissant and Almond Frangipane Escargot."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T015229Z_antigravity-view-a-specific-category-of-",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        403,
+        75
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "reasoning": "Clicking Menu & Prices to navigate to the menu section where bakery items can be filtered or viewed.",
+      "screenshot": "20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:52:36.498+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "coords": [
+        1050,
+        340
+      ],
+      "target": "Bakery & Bites button",
+      "input_value": null,
+      "reasoning": "Clicking the 'Bakery & Bites' category tab to filter and display only bakery items.",
+      "screenshot": "20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:52:39.830+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "scroll",
+      "coords": null,
+      "target": "page content",
+      "input_value": null,
+      "reasoning": "Scrolling down to view the names of the displayed bakery items.",
+      "screenshot": "20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:52:43.198+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "The category controls are fully visible, and every category can be reached.",
+      "input_value": null,
+      "reasoning": "The category bar overflows the viewport on the right, cutting off the 'Whole Beans' category tab.",
+      "screenshot": "20261205T015229Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "sig_before": "/|3",
+      "sig_after": "/|3",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:52:59.238+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category control buttons should be fully visible and accessible within the page layout.",
+        "observed": "The category bar overflows the viewport on the right, cutting off the 'Whole Beans' category tab.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ]
+}

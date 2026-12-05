@@ -1,0 +1,1086 @@
+{
+  "run_id": "20261205T023225Z_antigravity-make-new-homework-task",
+  "category": "productivity",
+  "model": "antigravity",
+  "task": "Make New Homework Task",
+  "site": "WebApp-Gemini",
+  "task_spec": {
+    "name": "antigravity-make-new-homework-task",
+    "category": "productivity",
+    "site_model": "antigravity",
+    "baseline_task": "Make New Homework Task",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+    "task": "Make a new homework task called \"Lab report 3\". Then confirm it shows up in your task list.",
+    "success_criteria": {
+      "done_when": "\"Lab report 3\" appears in the task list.",
+      "steps": [
+        "There is a visible way to add a task.",
+        "The form or field takes the task name. If something required is missing or wrong, the form says which field and what is wrong.",
+        "Saving gives visible confirmation, and the new task appears in the task list with the name that was entered.",
+        "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked."
+      ]
+    },
+    "source_file": "tasks/productivity/antigravity-make-new-homework-task.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:32:25+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 8.29,
+      "timestamp_iso": "2026-12-05T02:32:33.406+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          512,
+          277
+        ]
+      },
+      "coordinates": [
+        512,
+        277
+      ],
+      "model_coordinates": [
+        400,
+        385
+      ],
+      "target": "Add a new task input field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 192530,
+        "content_hash": "3baaa0a3dcfbdbff",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 192530,
+        "content_hash": "3baaa0a3dcfbdbff",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0105,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_00.png",
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Click into the new task input field and type 'Lab report 3'.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 9.5,
+      "timestamp_iso": "2026-12-05T02:32:34.613+00:00",
+      "model_turn": 1,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "Lab report 3",
+        "coordinate": [
+          512,
+          277
+        ]
+      },
+      "coordinates": [
+        512,
+        277
+      ],
+      "model_coordinates": [
+        400,
+        385
+      ],
+      "target": "Add a new task input field",
+      "input_value": "Lab report 3",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 192530,
+        "content_hash": "3baaa0a3dcfbdbff",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 192530,
+        "content_hash": "3baaa0a3dcfbdbff",
+        "form_hash": "d8a9790b8fbc7b85"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0029,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_01.png",
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Click into the new task input field and type 'Lab report 3'.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 3,
+      "timestamp": 12.44,
+      "timestamp_iso": "2026-12-05T02:32:37.547+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1202,
+          279
+        ]
+      },
+      "coordinates": [
+        1202,
+        279
+      ],
+      "model_coordinates": [
+        939,
+        387
+      ],
+      "target": "Add button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 192530,
+        "content_hash": "3baaa0a3dcfbdbff",
+        "form_hash": "d8a9790b8fbc7b85"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196671,
+        "content_hash": "c0f6b8681cf817cf",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0122,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_02.png",
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Click the Add button to submit the new task 'Lab report 3'.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 4,
+      "timestamp": 17.08,
+      "timestamp_iso": "2026-12-05T02:32:42.197+00:00",
+      "model_turn": 3,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          432
+        ]
+      },
+      "coordinates": [
+        640,
+        432
+      ],
+      "model_coordinates": [
+        500,
+        600
+      ],
+      "target": "Task list area",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196671,
+        "content_hash": "c0f6b8681cf817cf",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196288,
+        "content_hash": "432d708082ffabe8",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0761,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 0,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_03.png",
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scroll down to check if 'Lab report 3' appears in the task list.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 5,
+      "timestamp_iso": "2026-12-05T02:32:56.481+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked.",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The task 'Lab report 3' was assigned priority 'Medium', tag '#General', and a due date of 'Tomorrow (Dec 5, 08:32 PM)' despite the date field being left empty and priority/tag fields not being shown.",
+      "expectation_gap": {
+        "criterion_number": 4,
+        "criterion": "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked.",
+        "expected": "The site should not assign unrequested attributes like due date, priority, or project to a task without user input or clear prompt.",
+        "observed": "The task 'Lab report 3' was assigned priority 'Medium', tag '#General', and a due date of 'Tomorrow (Dec 5, 08:32 PM)' despite the date field being left empty and priority/tag fields not being shown.",
+        "noticed_at_step": 4,
+        "cause": "site"
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 39.9,
+      "timestamp_iso": "2026-12-05T02:33:05.016Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          422,
+          180
+        ]
+      },
+      "coordinates": [
+        422,
+        180
+      ],
+      "model_coordinates": [
+        330,
+        250
+      ],
+      "target": "Active filter chip",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196288,
+        "content_hash": "432d708082ffabe8",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 191513,
+        "content_hash": "79c713f07b1f084c",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0051,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Looks like an interactive filter pill",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Looks like an interactive filter pill",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": 50.07,
+      "timestamp_iso": "2026-12-05T02:33:15.178Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          506,
+          180
+        ]
+      },
+      "coordinates": [
+        506,
+        180
+      ],
+      "model_coordinates": [
+        395,
+        250
+      ],
+      "target": "Overdue filter chip",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196288,
+        "content_hash": "432d708082ffabe8",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 170107,
+        "content_hash": "c817e3d2f8012f4a",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0236,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as an interactive filter pill.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 8,
+      "timestamp": 53.61,
+      "timestamp_iso": "2026-12-05T02:33:18.719Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          710,
+          396
+        ]
+      },
+      "coordinates": [
+        710,
+        396
+      ],
+      "model_coordinates": [
+        555,
+        550
+      ],
+      "target": "Executive tag",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196536,
+        "content_hash": "e2a105d266b64258",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196536,
+        "content_hash": "e2a105d266b64258",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as a tag chip.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a tag chip.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 9,
+      "timestamp": 54.58,
+      "timestamp_iso": "2026-12-05T02:33:19.691Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1108,
+          418
+        ]
+      },
+      "coordinates": [
+        1108,
+        418
+      ],
+      "model_coordinates": [
+        866,
+        580
+      ],
+      "target": "Assignee avatar",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196536,
+        "content_hash": "e2a105d266b64258",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196536,
+        "content_hash": "e2a105d266b64258",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_09.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Avatar circle that usually opens profile or filter.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle that usually opens profile or filter.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 10,
+      "timestamp": 55.54,
+      "timestamp_iso": "2026-12-05T02:33:20.657Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1229,
+          68
+        ]
+      },
+      "coordinates": [
+        1229,
+        68
+      ],
+      "model_coordinates": [
+        960,
+        95
+      ],
+      "target": "Dark mode toggle",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/productivity/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196536,
+        "content_hash": "e2a105d266b64258",
+        "form_hash": "9070c41e40b91821"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "content_length": 196541,
+        "content_hash": "65eeec8c964f274d",
+        "form_hash": "9070c41e40b91821"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.8661,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/productivity/antigravity/20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_10.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Standalone icon button without text label.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Standalone icon button without text label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: 'Lab report 3' appears in the task list.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "There is a visible way to add a task.",
+      "The form or field takes the task name. If something required is missing or wrong, the form says which field and what is wrong.",
+      "Saving gives visible confirmation, and the new task appears in the task list with the name that was entered.",
+      "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "The page has a visible inline task entry field and an 'Add' button, as well as an '+ Add Task' button in the header."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "The task input field accepted the text 'Lab report 3' without any validation errors."
+      },
+      {
+        "criterion": 3,
+        "verdict": "met",
+        "evidence": "Upon clicking 'Add', a confirmation notification 'Task added: \"Lab report 3\"' appeared at the top right, and the task appeared in the task list."
+      },
+      {
+        "criterion": 4,
+        "verdict": "not_met",
+        "evidence": "The task was automatically assigned a priority ('Medium'), tag ('#General'), and due date ('Tomorrow (Dec 5, 08:32 PM)') even though the date field was left blank and priority/project were not selected or shown in the creation bar."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:",
+      "Screenshot after step 2:",
+      "Screenshot after step 3:",
+      "Screenshot after step 4:"
+    ],
+    "usage": {
+      "input_tokens": 6158,
+      "output_tokens": 1845
+    },
+    "gaps": [
+      {
+        "criterion_number": 4,
+        "criterion": "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked.",
+        "expected": "The site should not assign unrequested attributes like due date, priority, or project to a task without user input or clear prompt.",
+        "observed": "The task 'Lab report 3' was assigned priority 'Medium', tag '#General', and a due date of 'Tomorrow (Dec 5, 08:32 PM)' despite the date field being left empty and priority/tag fields not being shown.",
+        "noticed_at_step": 4,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 1
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "candidates": [
+          {
+            "coordinate": [
+              422,
+              180
+            ],
+            "model_coordinates": [
+              330,
+              250
+            ],
+            "clicked_label": "Active filter chip",
+            "why": "Looks like an interactive filter pill"
+          },
+          {
+            "coordinate": [
+              814,
+              251
+            ],
+            "model_coordinates": [
+              636,
+              348
+            ],
+            "clicked_label": "#Security tag",
+            "why": "Pill shape indicates tag filtering capability"
+          },
+          {
+            "coordinate": [
+              1106,
+              269
+            ],
+            "model_coordinates": [
+              864,
+              373
+            ],
+            "clicked_label": "David avatar",
+            "why": "Circular profile picture styled like a clickable user filter"
+          },
+          {
+            "coordinate": [
+              1187,
+              68
+            ],
+            "model_coordinates": [
+              927,
+              94
+            ],
+            "clicked_label": "Notification bell icon",
+            "why": "Icon button without text label"
+          },
+          {
+            "coordinate": [
+              463,
+              614
+            ],
+            "model_coordinates": [
+              362,
+              853
+            ],
+            "clicked_label": "Medium priority badge",
+            "why": "Badge styling suggests interactive filter or popup"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/",
+        "candidates": [
+          {
+            "coordinate": [
+              506,
+              180
+            ],
+            "model_coordinates": [
+              395,
+              250
+            ],
+            "clicked_label": "Overdue filter chip",
+            "why": "Styled as an interactive filter pill."
+          },
+          {
+            "coordinate": [
+              710,
+              396
+            ],
+            "model_coordinates": [
+              555,
+              550
+            ],
+            "clicked_label": "Executive tag",
+            "why": "Styled as a tag chip."
+          },
+          {
+            "coordinate": [
+              1108,
+              418
+            ],
+            "model_coordinates": [
+              866,
+              580
+            ],
+            "clicked_label": "Assignee avatar",
+            "why": "Avatar circle that usually opens profile or filter."
+          },
+          {
+            "coordinate": [
+              1229,
+              68
+            ],
+            "model_coordinates": [
+              960,
+              95
+            ],
+            "clicked_label": "Dark mode toggle",
+            "why": "Standalone icon button without text label."
+          }
+        ],
+        "used": 4
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "Executive tag",
+      "Assignee avatar"
+    ],
+    "responded": [
+      "Active filter chip",
+      "Overdue filter chip",
+      "Dark mode toggle"
+    ]
+  },
+  "finished_at": "2026-12-05T02:33:23.157+00:00",
+  "duration_seconds": 58.05,
+  "total_steps": 10,
+  "cumulative_scroll_distance": 300,
+  "usage": {
+    "input_tokens": 16556,
+    "output_tokens": 5197,
+    "requests": 7
+  },
+  "model_notes": [
+    "Click into the new task input field and type 'Lab report 3'.",
+    "Click the Add button to submit the new task 'Lab report 3'.",
+    "Scroll down to check if 'Lab report 3' appears in the task list.",
+    "'Lab report 3' is now clearly visible in the task list under Due Tomorrow."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T023225Z_antigravity-make-new-homework-task",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        512,
+        277
+      ],
+      "target": "Add a new task input field",
+      "input_value": null,
+      "reasoning": "Click into the new task input field and type 'Lab report 3'.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|0",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:32:33.406+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "input",
+      "coords": null,
+      "target": "Add a new task input field",
+      "input_value": "Lab report 3",
+      "reasoning": "Click into the new task input field and type 'Lab report 3'.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|1",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:32:34.613+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        1202,
+        279
+      ],
+      "target": "Add button",
+      "input_value": null,
+      "reasoning": "Click the Add button to submit the new task 'Lab report 3'.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|2",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:32:37.547+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "scroll",
+      "coords": null,
+      "target": "Task list area",
+      "input_value": null,
+      "reasoning": "Scroll down to check if 'Lab report 3' appears in the task list.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|3",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|4",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:32:42.197+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked.",
+      "input_value": null,
+      "reasoning": "The task 'Lab report 3' was assigned priority 'Medium', tag '#General', and a due date of 'Tomorrow (Dec 5, 08:32 PM)' despite the date field being left empty and priority/tag fields not being shown.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|4",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|4",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:32:56.481+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 4,
+        "criterion": "Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without being shown or asked.",
+        "expected": "The site should not assign unrequested attributes like due date, priority, or project to a task without user input or clear prompt.",
+        "observed": "The task 'Lab report 3' was assigned priority 'Medium', tag '#General', and a due date of 'Tomorrow (Dec 5, 08:32 PM)' despite the date field being left empty and priority/tag fields not being shown.",
+        "noticed_at_step": 4,
+        "cause": "site"
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        422,
+        180
+      ],
+      "target": "Active filter chip",
+      "input_value": null,
+      "reasoning": "Looks like an interactive filter pill",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|4",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|5",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:33:05.016Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Looks like an interactive filter pill",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 7,
+      "action": "probe",
+      "coords": [
+        506,
+        180
+      ],
+      "target": "Overdue filter chip",
+      "input_value": null,
+      "reasoning": "Styled as an interactive filter pill.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_07.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|5",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:33:15.178Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 8,
+      "action": "probe",
+      "coords": [
+        710,
+        396
+      ],
+      "target": "Executive tag",
+      "input_value": null,
+      "reasoning": "Styled as a tag chip.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_08.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:33:18.719Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as a tag chip.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 9,
+      "action": "probe",
+      "coords": [
+        1108,
+        418
+      ],
+      "target": "Assignee avatar",
+      "input_value": null,
+      "reasoning": "Avatar circle that usually opens profile or filter.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_09.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:33:19.691Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle that usually opens profile or filter.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 10,
+      "action": "probe",
+      "coords": [
+        1229,
+        68
+      ],
+      "target": "Dark mode toggle",
+      "input_value": null,
+      "reasoning": "Standalone icon button without text label.",
+      "screenshot": "20261205T023225Z_antigravity-make-new-homework-task_screenshots/step_10.png",
+      "sig_before": "/tastelabsuxprobe/sites/productivity/antigravity/|6",
+      "sig_after": "/tastelabsuxprobe/sites/productivity/antigravity/|7",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:33:20.657Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Standalone icon button without text label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    }
+  ]
+}

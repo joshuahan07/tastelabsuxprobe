@@ -1,0 +1,248 @@
+{
+  "run_id": "20261205T015259Z_claude-code-export-report",
+  "category": "dashboard",
+  "model": "claude-code",
+  "task": "Export report",
+  "site": "Dashboard-Claude",
+  "task_spec": {
+    "name": "claude-code-export-report",
+    "category": "dashboard",
+    "site_model": "claude-code",
+    "baseline_task": "Export report",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+    "task": "Export a report of the orders data from this dashboard.",
+    "success_criteria": {
+      "done_when": "A report file has been downloaded.",
+      "steps": [
+        "An export control is visible on the dashboard.",
+        "Using it produces a file (or asks for a format first, then produces a file), with visible confirmation.",
+        "Anything the confirmation reports (row count, date range) matches what the dashboard shows."
+      ]
+    },
+    "source_file": "tasks/dashboard/claude-code-export-report.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:52:59+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 5.89,
+      "timestamp_iso": "2026-12-05T01:53:05.572+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1175,
+          30
+        ]
+      },
+      "coordinates": [
+        1175,
+        30
+      ],
+      "model_coordinates": [
+        918,
+        41
+      ],
+      "target": "Export CSV button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36796,
+        "content_hash": "3f022c8c79d4272a",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+        "content_length": 36807,
+        "content_hash": "eac360ce818b443f",
+        "form_hash": "62b64464a6fcbfc9"
+      },
+      "state_changed": true,
+      "downloads": [
+        "orders-2026-11-05-to-2026-12-04.csv"
+      ],
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0161,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/claude-code/20261205T015259Z_claude-code-export-report_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T015259Z_claude-code-export-report_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking the Export CSV button to export the report of the dashboard data.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp_iso": "2026-12-05T01:53:14.950+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "Anything the confirmation reports (row count, date range) matches what the dashboard shows.",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/claude-code/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/claude-code/20261205T015259Z_claude-code-export-report_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The confirmation toast reported 'Exported 1,765 orders', which contradicts the 1,644 orders displayed on the dashboard.",
+      "expectation_gap": {
+        "criterion_number": 3,
+        "criterion": "Anything the confirmation reports (row count, date range) matches what the dashboard shows.",
+        "expected": "The order count reported in the export confirmation toast should match the order count displayed on the dashboard.",
+        "observed": "The confirmation toast reported 'Exported 1,765 orders', which contradicts the 1,644 orders displayed on the dashboard.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: A report file (orders-2026-11-05-to-2026-12-04.csv) has been successfully exported and downloaded.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "An export control is visible on the dashboard.",
+      "Using it produces a file (or asks for a format first, then produces a file), with visible confirmation.",
+      "Anything the confirmation reports (row count, date range) matches what the dashboard shows."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "An 'Export CSV' button is clearly visible in the top right header of the dashboard."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "Clicking the export button triggered a file download with visible confirmation notifications on screen."
+      },
+      {
+        "criterion": 3,
+        "verdict": "not_met",
+        "evidence": "The confirmation toast reported 'Exported 1,765 orders', whereas the dashboard displayed 1,644 orders for the selected period."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:"
+    ],
+    "usage": {
+      "input_tokens": 2728,
+      "output_tokens": 1286
+    },
+    "gaps": [
+      {
+        "criterion_number": 3,
+        "criterion": "Anything the confirmation reports (row count, date range) matches what the dashboard shows.",
+        "expected": "The order count reported in the export confirmation toast should match the order count displayed on the dashboard.",
+        "observed": "The confirmation toast reported 'Exported 1,765 orders', which contradicts the 1,644 orders displayed on the dashboard.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 1
+  },
+  "finished_at": "2026-12-05T01:53:14.950+00:00",
+  "duration_seconds": 15.27,
+  "total_steps": 2,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 6299,
+    "output_tokens": 1856,
+    "requests": 3
+  },
+  "model_notes": [
+    "Clicking the Export CSV button to export the report of the dashboard data.",
+    "The orders report CSV file has been successfully downloaded as shown by the notification banner."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T015259Z_claude-code-export-report",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1175,
+        30
+      ],
+      "target": "Export CSV button",
+      "input_value": null,
+      "reasoning": "Clicking the Export CSV button to export the report of the dashboard data.",
+      "screenshot": "20261205T015259Z_claude-code-export-report_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:53:05.572+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": [
+        "downloaded orders-2026-11-05-to-2026-12-04.csv"
+      ]
+    },
+    {
+      "n": 2,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "Anything the confirmation reports (row count, date range) matches what the dashboard shows.",
+      "input_value": null,
+      "reasoning": "The confirmation toast reported 'Exported 1,765 orders', which contradicts the 1,644 orders displayed on the dashboard.",
+      "screenshot": "20261205T015259Z_claude-code-export-report_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/claude-code/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:53:14.950+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 3,
+        "criterion": "Anything the confirmation reports (row count, date range) matches what the dashboard shows.",
+        "expected": "The order count reported in the export confirmation toast should match the order count displayed on the dashboard.",
+        "observed": "The confirmation toast reported 'Exported 1,765 orders', which contradicts the 1,644 orders displayed on the dashboard.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    }
+  ]
+}

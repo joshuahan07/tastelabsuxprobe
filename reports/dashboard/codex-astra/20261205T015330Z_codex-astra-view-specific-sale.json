@@ -1,0 +1,324 @@
+{
+  "run_id": "20261205T015330Z_codex-astra-view-specific-sale",
+  "category": "dashboard",
+  "model": "codex-astra",
+  "task": "View Specific Sale",
+  "site": "Dashboard-Codex",
+  "task_spec": {
+    "name": "codex-astra-view-specific-sale",
+    "category": "dashboard",
+    "site_model": "codex-astra",
+    "baseline_task": "View Specific Sale",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+    "task": "View the details of order ORD-14645 and tell me the customer's name and the order amount.",
+    "success_criteria": {
+      "done_when": "The details of order ORD-14645 are showing.",
+      "steps": [
+        "The order can be found in the order list or by searching for its ID, and a search for the ID returns it.",
+        "Opening it shows the order ID, the customer and the amount."
+      ]
+    },
+    "source_file": "tasks/dashboard/codex-astra-view-specific-sale.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:53:30+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.97,
+      "timestamp_iso": "2026-12-05T01:53:37.296+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1011,
+          37
+        ]
+      },
+      "coordinates": [
+        1011,
+        37
+      ],
+      "model_coordinates": [
+        790,
+        52
+      ],
+      "target": "Search orders input field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Type ORD-14645 into the search bar to directly find the order details.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 8.15,
+      "timestamp_iso": "2026-12-05T01:53:38.471+00:00",
+      "model_turn": 1,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "ORD-14645\n",
+        "coordinate": [
+          1011,
+          37
+        ]
+      },
+      "coordinates": [
+        1011,
+        37
+      ],
+      "model_coordinates": [
+        790,
+        52
+      ],
+      "target": "Search orders input field",
+      "input_value": "ORD-14645\n",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 68722,
+        "content_hash": "7e95839bed0d015f",
+        "form_hash": "212f9be2f0a6ffa4"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0484,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Type ORD-14645 into the search bar to directly find the order details.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 3,
+      "timestamp": 12.73,
+      "timestamp_iso": "2026-12-05T01:53:43.051+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          314,
+          629
+        ]
+      },
+      "coordinates": [
+        314,
+        629
+      ],
+      "model_coordinates": [
+        245,
+        873
+      ],
+      "target": "Order #14645 link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 68722,
+        "content_hash": "7e95839bed0d015f",
+        "form_hash": "212f9be2f0a6ffa4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 69716,
+        "content_hash": "a54f748b4f5b75ae",
+        "form_hash": "0fcce80741e8856e"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.496,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking on order #14645 to view its full details panel/page.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Customer name is James Moore and the order amount is $204.00.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The order can be found in the order list or by searching for its ID, and a search for the ID returns it.",
+      "Opening it shows the order ID, the customer and the amount."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "Searching for ORD-14645 in the search input navigates to the Orders view and returns order #14645 in the results table."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "Clicking on order #14645 opens a modal titled 'Order ORD-14645' displaying Customer: James Moore and Amount: $204.00."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 2:",
+      "Screenshot after step 3:"
+    ],
+    "usage": {
+      "input_tokens": 3879,
+      "output_tokens": 527
+    },
+    "gaps": [],
+    "site_gaps": 0
+  },
+  "finished_at": "2026-12-05T01:53:48.732+00:00",
+  "duration_seconds": 18.41,
+  "total_steps": 3,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 9430,
+    "output_tokens": 1736,
+    "requests": 4
+  },
+  "model_notes": [
+    "Type ORD-14645 into the search bar to directly find the order details.",
+    "Clicking on order #14645 to view its full details panel/page.",
+    "The details modal for order ORD-14645 is now visible, showing the customer name as James Moore and the order amount as $204.00."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T015330Z_codex-astra-view-specific-sale",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1011,
+        37
+      ],
+      "target": "Search orders input field",
+      "input_value": null,
+      "reasoning": "Type ORD-14645 into the search bar to directly find the order details.",
+      "screenshot": "20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:53:37.296+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "input",
+      "coords": null,
+      "target": "Search orders input field",
+      "input_value": "ORD-14645\n",
+      "reasoning": "Type ORD-14645 into the search bar to directly find the order details.",
+      "screenshot": "20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:53:38.471+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        314,
+        629
+      ],
+      "target": "Order #14645 link",
+      "input_value": null,
+      "reasoning": "Clicking on order #14645 to view its full details panel/page.",
+      "screenshot": "20261205T015330Z_codex-astra-view-specific-sale_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:53:43.051+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    }
+  ]
+}

@@ -107,6 +107,11 @@ class Browser:
         self._downloads = []
         self._notice = None
         self.page.on("download", lambda d: self._downloads.append(d))
+        # A new document (reload, goto, back) wipes the drawn dropdown list, so
+        # forget it; otherwise the next click is swallowed as "closing" a list
+        # that is no longer there.
+        self._select_rows = None
+        self.page.on("domcontentloaded", lambda _: setattr(self, "_select_rows", None))
 
     def close(self):
         try:

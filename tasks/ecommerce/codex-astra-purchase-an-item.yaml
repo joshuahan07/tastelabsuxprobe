@@ -5,7 +5,19 @@ site_model: codex-astra
 baseline_task: Purchase an Item
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/
 task: Buy The Everyday Shirt in size M. Complete the checkout and tell me the order confirmation.
-success_criteria: An order confirmation is showing for The Everyday Shirt in size M.
+success_criteria:
+  done_when: An order confirmation is showing for The Everyday Shirt in size M.
+  steps:
+  - 'Finding the product works: a matching category shows it, and searching for its name shows the matching results right away, where the visitor can see them, without having to scroll or hunt for them.'
+  - The product page shows the item and its price, and lets you pick the requested options (size, and
+    color if asked). The picked options are shown as selected.
+  - Adding to the bag gives visible confirmation, and the bag lists the item with the picked options and
+    price.
+  - Checkout asks for contact details and a shipping address, and offers the shipping choice if the task
+    names one.
+  - Checkout asks for payment details (a card or another payment method) before the order can be placed.
+  - If a field is filled in wrong, the form says which field and what is wrong.
+  - The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).
 test_data:
   full_name: Test User
   first_name: Test

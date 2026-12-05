@@ -1,0 +1,720 @@
+{
+  "run_id": "20261205T023425Z_claude-code-view-the-address-of-shop",
+  "category": "small-business",
+  "model": "claude-code",
+  "task": "View the Address of Shop",
+  "site": "Business-Claude",
+  "task_spec": {
+    "name": "claude-code-view-the-address-of-shop",
+    "category": "small-business",
+    "site_model": "claude-code",
+    "baseline_task": "View the Address of Shop",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+    "task": "Find the shop's street address and tell me what it is.",
+    "success_criteria": {
+      "done_when": "The shop's street address is visible on screen.",
+      "steps": [
+        "The address is reachable from a navigation link or a clearly labeled contact or location section.",
+        "The street address is shown in readable text with the street and city."
+      ]
+    },
+    "source_file": "tasks/small-business/claude-code-view-the-address-of-shop.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:34:25+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.8,
+      "timestamp_iso": "2026-12-05T02:34:32.742+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1126,
+          32
+        ]
+      },
+      "coordinates": [
+        1126,
+        32
+      ],
+      "model_coordinates": [
+        880,
+        44
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.3128,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on Visit & Contact to find the shop's street address.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 24.71,
+      "timestamp_iso": "2026-12-05T02:34:50.654Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          998,
+          417
+        ]
+      },
+      "coordinates": [
+        998,
+        417
+      ],
+      "model_coordinates": [
+        780,
+        579
+      ],
+      "target": "Map pin icon",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0006,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon pin without explicit text label on an interactive map graphic.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon pin without explicit text label on an interactive map graphic.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": 25.65,
+      "timestamp_iso": "2026-12-05T02:34:51.592Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          146,
+          387
+        ]
+      },
+      "coordinates": [
+        146,
+        387
+      ],
+      "model_coordinates": [
+        114,
+        537
+      ],
+      "target": "COPY ADDRESS",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77672,
+        "content_hash": "bf6a8ce32d528acb",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0296,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped action button.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": 28.47,
+      "timestamp_iso": "2026-12-05T02:34:54.412Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          137,
+          582
+        ]
+      },
+      "coordinates": [
+        137,
+        582
+      ],
+      "model_coordinates": [
+        107,
+        808
+      ],
+      "target": "COPY EMAIL",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77655,
+        "content_hash": "a86ba38ed6c36fe6",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0228,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped action button.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": 31.36,
+      "timestamp_iso": "2026-12-05T02:34:57.302Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          288,
+          582
+        ]
+      },
+      "coordinates": [
+        288,
+        582
+      ],
+      "model_coordinates": [
+        225,
+        808
+      ],
+      "target": "OPEN IN MAIL APP",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0002,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped action button.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 33.23,
+      "timestamp_iso": "2026-12-05T02:34:59.169Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          151,
+          32
+        ]
+      },
+      "coordinates": [
+        151,
+        32
+      ],
+      "model_coordinates": [
+        118,
+        44
+      ],
+      "target": "NINEBARK logo",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#top",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#top",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.3121,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Brand logo in header usually links back to the home page.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Brand logo in header usually links back to the home page.",
+        "url_changed": true,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: 418 Alder Street",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The address is reachable from a navigation link or a clearly labeled contact or location section.",
+      "The street address is shown in readable text with the street and city."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "The top navigation bar contains a clearly labeled 'VISIT & CONTACT' link, which directly opens the page containing the address section as seen in step 1."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "Screenshot 1 displays the street address '418 ALDER STREET' along with 'RIVERSIDE DISTRICT' in clean, prominent text under the ADDRESS section."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:"
+    ],
+    "usage": {
+      "input_tokens": 2680,
+      "output_tokens": 1509
+    },
+    "gaps": [],
+    "site_gaps": 0
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "candidates": [
+          {
+            "coordinate": [
+              998,
+              417
+            ],
+            "model_coordinates": [
+              780,
+              579
+            ],
+            "clicked_label": "Map pin icon",
+            "why": "Icon pin without explicit text label on an interactive map graphic."
+          },
+          {
+            "coordinate": [
+              146,
+              387
+            ],
+            "model_coordinates": [
+              114,
+              537
+            ],
+            "clicked_label": "COPY ADDRESS",
+            "why": "Pill-shaped action button."
+          },
+          {
+            "coordinate": [
+              137,
+              582
+            ],
+            "model_coordinates": [
+              107,
+              808
+            ],
+            "clicked_label": "COPY EMAIL",
+            "why": "Pill-shaped action button."
+          },
+          {
+            "coordinate": [
+              288,
+              582
+            ],
+            "model_coordinates": [
+              225,
+              808
+            ],
+            "clicked_label": "OPEN IN MAIL APP",
+            "why": "Pill-shaped action button."
+          },
+          {
+            "coordinate": [
+              151,
+              32
+            ],
+            "model_coordinates": [
+              118,
+              44
+            ],
+            "clicked_label": "NINEBARK logo",
+            "why": "Brand logo in header usually links back to the home page."
+          }
+        ],
+        "used": 5
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "Map pin icon",
+      "OPEN IN MAIL APP"
+    ],
+    "responded": [
+      "COPY ADDRESS",
+      "COPY EMAIL",
+      "NINEBARK logo"
+    ]
+  },
+  "finished_at": "2026-12-05T02:35:02.046+00:00",
+  "duration_seconds": 36.1,
+  "total_steps": 6,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 7691,
+    "output_tokens": 2977,
+    "requests": 4
+  },
+  "model_notes": [
+    "Clicking on Visit & Contact to find the shop's street address.",
+    "The shop's street address is clearly displayed under the ADDRESS section."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T023425Z_claude-code-view-the-address-of-shop",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1126,
+        32
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "reasoning": "Clicking on Visit & Contact to find the shop's street address.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|0",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:32.742+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "probe",
+      "coords": [
+        998,
+        417
+      ],
+      "target": "Map pin icon",
+      "input_value": null,
+      "reasoning": "Icon pin without explicit text label on an interactive map graphic.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:50.654Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon pin without explicit text label on an interactive map graphic.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 3,
+      "action": "probe",
+      "coords": [
+        146,
+        387
+      ],
+      "target": "COPY ADDRESS",
+      "input_value": null,
+      "reasoning": "Pill-shaped action button.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:51.592Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 4,
+      "action": "probe",
+      "coords": [
+        137,
+        582
+      ],
+      "target": "COPY EMAIL",
+      "input_value": null,
+      "reasoning": "Pill-shaped action button.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|2",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:54.412Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 5,
+      "action": "probe",
+      "coords": [
+        288,
+        582
+      ],
+      "target": "OPEN IN MAIL APP",
+      "input_value": null,
+      "reasoning": "Pill-shaped action button.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|3",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|3",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:57.302Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped action button.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        151,
+        32
+      ],
+      "target": "NINEBARK logo",
+      "input_value": null,
+      "reasoning": "Brand logo in header usually links back to the home page.",
+      "screenshot": "20261205T023425Z_claude-code-view-the-address-of-shop_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|3",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|4",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:34:59.169Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Brand logo in header usually links back to the home page.",
+        "url_changed": true,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ]
+}

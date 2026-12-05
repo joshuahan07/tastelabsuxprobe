@@ -1,0 +1,927 @@
+{
+  "run_id": "20261205T023759Z_codex-astra-view-specific-sale",
+  "category": "dashboard",
+  "model": "codex-astra",
+  "task": "View Specific Sale",
+  "site": "Dashboard-Codex",
+  "task_spec": {
+    "name": "codex-astra-view-specific-sale",
+    "category": "dashboard",
+    "site_model": "codex-astra",
+    "baseline_task": "View Specific Sale",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+    "task": "View the details of order ORD-14645 and tell me the customer's name and the order amount.",
+    "success_criteria": {
+      "done_when": "The details of order ORD-14645 are showing.",
+      "steps": [
+        "The order can be found in the order list or by searching for its ID, and a search for the ID returns it.",
+        "Opening it shows the order ID, the customer and the amount."
+      ]
+    },
+    "source_file": "tasks/dashboard/codex-astra-view-specific-sale.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:37:59+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.66,
+      "timestamp_iso": "2026-12-05T02:38:06.372+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1024,
+          38
+        ]
+      },
+      "coordinates": [
+        1024,
+        38
+      ],
+      "model_coordinates": [
+        800,
+        53
+      ],
+      "target": "Search orders input field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "I will type 'ORD-14645' into the search input at the top of the page to find the specific order.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 7.85,
+      "timestamp_iso": "2026-12-05T02:38:07.562+00:00",
+      "model_turn": 1,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "ORD-14645\n",
+        "coordinate": [
+          1024,
+          38
+        ]
+      },
+      "coordinates": [
+        1024,
+        38
+      ],
+      "model_coordinates": [
+        800,
+        53
+      ],
+      "target": "Search orders input field",
+      "input_value": "ORD-14645\n",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#overview",
+        "content_length": 70540,
+        "content_hash": "f1ca964145e1b4e9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 68722,
+        "content_hash": "7e95839bed0d015f",
+        "form_hash": "212f9be2f0a6ffa4"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0484,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "I will type 'ORD-14645' into the search input at the top of the page to find the specific order.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 3,
+      "timestamp": 12.43,
+      "timestamp_iso": "2026-12-05T02:38:12.145+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          315,
+          628
+        ]
+      },
+      "coordinates": [
+        315,
+        628
+      ],
+      "model_coordinates": [
+        246,
+        872
+      ],
+      "target": "Order #14645 link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 68722,
+        "content_hash": "7e95839bed0d015f",
+        "form_hash": "212f9be2f0a6ffa4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 69716,
+        "content_hash": "a54f748b4f5b75ae",
+        "form_hash": "0fcce80741e8856e"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.496,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking on the order #14645 to open its details view.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 4,
+      "timestamp": 29.93,
+      "timestamp_iso": "2026-12-05T02:38:29.644Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          466,
+          550
+        ]
+      },
+      "coordinates": [
+        466,
+        550
+      ],
+      "model_coordinates": [
+        364,
+        764
+      ],
+      "target": "Status dropdown menu",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 69716,
+        "content_hash": "a54f748b4f5b75ae",
+        "form_hash": "0fcce80741e8856e"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 70707,
+        "content_hash": "78cb769633d45773",
+        "form_hash": "0fcce80741e8856e"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0082,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 4 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Dropdown field with a chevron arrow indicator",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown field with a chevron arrow indicator",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": 38.73,
+      "timestamp_iso": "2026-12-05T02:38:38.439Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1228,
+          38
+        ]
+      },
+      "coordinates": [
+        1228,
+        38
+      ],
+      "model_coordinates": [
+        959,
+        53
+      ],
+      "target": "User profile avatar",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Avatar icon without explicit action label.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar icon without explicit action label.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 39.72,
+      "timestamp_iso": "2026-12-05T02:38:39.429Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1184,
+          38
+        ]
+      },
+      "coordinates": [
+        1184,
+        38
+      ],
+      "model_coordinates": [
+        925,
+        53
+      ],
+      "target": "Notification bell icon",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 73542,
+        "content_hash": "cc8877ccd393e5c9",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6231,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon button without text label.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without text label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": 42.64,
+      "timestamp_iso": "2026-12-05T02:38:42.355Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1171,
+          238
+        ]
+      },
+      "coordinates": [
+        1171,
+        238
+      ],
+      "model_coordinates": [
+        915,
+        330
+      ],
+      "target": "Date range selector pill",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled like a pill button with a calendar icon.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like a pill button with a calendar icon.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 8,
+      "timestamp": 43.58,
+      "timestamp_iso": "2026-12-05T02:38:43.289Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1167,
+          531
+        ]
+      },
+      "coordinates": [
+        1167,
+        531
+      ],
+      "model_coordinates": [
+        912,
+        738
+      ],
+      "target": "Sort order dropdown menu",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 72992,
+        "content_hash": "919a886de0e5c5ba",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "content_length": 73886,
+        "content_hash": "711d4a97798c13a2",
+        "form_hash": "d3b62d22dd60d9d8"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0062,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 3 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/dashboard/codex-astra/20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Dropdown control with a chevron indicator.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown control with a chevron indicator.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Customer's name is James Moore and the order amount is $204.00.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The order can be found in the order list or by searching for its ID, and a search for the ID returns it.",
+      "Opening it shows the order ID, the customer and the amount."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "Searching for 'ORD-14645' successfully filtered and returned order #14645 in the orders list as shown in the screenshot after step 2."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "Opening order #14645 displayed the modal containing the order ID 'Order ORD-14645', customer 'James Moore', and total amount '$204.00' as shown in the screenshot after step 3."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 2:",
+      "Screenshot after step 3:"
+    ],
+    "usage": {
+      "input_tokens": 3881,
+      "output_tokens": 642
+    },
+    "gaps": [],
+    "site_gaps": 0
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "candidates": [
+          {
+            "coordinate": [
+              466,
+              550
+            ],
+            "model_coordinates": [
+              364,
+              764
+            ],
+            "clicked_label": "Status dropdown menu",
+            "why": "Dropdown field with a chevron arrow indicator"
+          },
+          {
+            "coordinate": [
+              202,
+              135
+            ],
+            "model_coordinates": [
+              158,
+              187
+            ],
+            "clicked_label": "Workspace switcher chevron",
+            "why": "Small dropdown arrow next to the workspace label"
+          },
+          {
+            "coordinate": [
+              1229,
+              38
+            ],
+            "model_coordinates": [
+              960,
+              53
+            ],
+            "clicked_label": "User profile picture",
+            "why": "Avatar icon in the header bar"
+          },
+          {
+            "coordinate": [
+              900,
+              115
+            ],
+            "model_coordinates": [
+              703,
+              160
+            ],
+            "clicked_label": "Close modal icon",
+            "why": "Icon without a text label used to close the dialog"
+          },
+          {
+            "coordinate": [
+              1184,
+              38
+            ],
+            "model_coordinates": [
+              925,
+              53
+            ],
+            "clicked_label": "Notification bell icon",
+            "why": "Icon without a text label in top navigation"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/#orders",
+        "candidates": [
+          {
+            "coordinate": [
+              1228,
+              38
+            ],
+            "model_coordinates": [
+              959,
+              53
+            ],
+            "clicked_label": "User profile avatar",
+            "why": "Avatar icon without explicit action label."
+          },
+          {
+            "coordinate": [
+              1184,
+              38
+            ],
+            "model_coordinates": [
+              925,
+              53
+            ],
+            "clicked_label": "Notification bell icon",
+            "why": "Icon button without text label."
+          },
+          {
+            "coordinate": [
+              1171,
+              238
+            ],
+            "model_coordinates": [
+              915,
+              330
+            ],
+            "clicked_label": "Date range selector pill",
+            "why": "Styled like a pill button with a calendar icon."
+          },
+          {
+            "coordinate": [
+              1167,
+              531
+            ],
+            "model_coordinates": [
+              912,
+              738
+            ],
+            "clicked_label": "Sort order dropdown menu",
+            "why": "Dropdown control with a chevron indicator."
+          }
+        ],
+        "used": 4
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "User profile avatar",
+      "Date range selector pill"
+    ],
+    "responded": [
+      "Status dropdown menu",
+      "Notification bell icon",
+      "Sort order dropdown menu"
+    ]
+  },
+  "finished_at": "2026-12-05T02:38:45.206+00:00",
+  "duration_seconds": 45.49,
+  "total_steps": 8,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 12349,
+    "output_tokens": 4104,
+    "requests": 6
+  },
+  "model_notes": [
+    "I will type 'ORD-14645' into the search input at the top of the page to find the specific order.",
+    "Clicking on the order #14645 to open its details view.",
+    "The details modal for order ORD-14645 is now visible, showing customer name James Moore and total order amount of $204.00."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T023759Z_codex-astra-view-specific-sale",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1024,
+        38
+      ],
+      "target": "Search orders input field",
+      "input_value": null,
+      "reasoning": "I will type 'ORD-14645' into the search input at the top of the page to find the specific order.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:06.372+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "input",
+      "coords": null,
+      "target": "Search orders input field",
+      "input_value": "ORD-14645\n",
+      "reasoning": "I will type 'ORD-14645' into the search input at the top of the page to find the specific order.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:07.562+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        315,
+        628
+      ],
+      "target": "Order #14645 link",
+      "input_value": null,
+      "reasoning": "Clicking on the order #14645 to open its details view.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:12.145+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "probe",
+      "coords": [
+        466,
+        550
+      ],
+      "target": "Status dropdown menu",
+      "input_value": null,
+      "reasoning": "Dropdown field with a chevron arrow indicator",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|2",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:29.644Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown field with a chevron arrow indicator",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 5,
+      "action": "probe",
+      "coords": [
+        1228,
+        38
+      ],
+      "target": "User profile avatar",
+      "input_value": null,
+      "reasoning": "Avatar icon without explicit action label.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|3",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|3",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:38.439Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar icon without explicit action label.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        1184,
+        38
+      ],
+      "target": "Notification bell icon",
+      "input_value": null,
+      "reasoning": "Icon button without text label.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|3",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|4",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:39.429Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon button without text label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 7,
+      "action": "probe",
+      "coords": [
+        1171,
+        238
+      ],
+      "target": "Date range selector pill",
+      "input_value": null,
+      "reasoning": "Styled like a pill button with a calendar icon.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_07.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|4",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|4",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:42.355Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled like a pill button with a calendar icon.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 8,
+      "action": "probe",
+      "coords": [
+        1167,
+        531
+      ],
+      "target": "Sort order dropdown menu",
+      "input_value": null,
+      "reasoning": "Dropdown control with a chevron indicator.",
+      "screenshot": "20261205T023759Z_codex-astra-view-specific-sale_screenshots/step_08.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|4",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/codex-astra/dist/|5",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:38:43.289Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown control with a chevron indicator.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ]
+}

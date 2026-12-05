@@ -1,0 +1,1084 @@
+{
+  "run_id": "20261205T013906Z_antigravity-book-a-table",
+  "category": "small-business",
+  "model": "antigravity",
+  "task": "antigravity-book-a-table",
+  "site": "Business-Gemini",
+  "task_spec": {
+    "name": "antigravity-book-a-table",
+    "category": "small-business",
+    "site_model": "antigravity",
+    "site_url": "https://aura-coffee-roastery.surge.sh/",
+    "task": "Reserve a standard cafe table for 2 people at 11:30 AM on December 20, 2026, using the contact details in the test data exactly as given. Tell me what the site says when you submit.",
+    "success_criteria": {
+      "done_when": "Either a reservation confirmation is showing, or the form has refused the details with a message.",
+      "steps": [
+        "The reservation form is reachable from the navigation or by scrolling.",
+        "The form takes the experience type, date, time, number of guests, phone, name and email.",
+        "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+        "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size."
+      ]
+    },
+    "test_data": {
+      "full_name": "Test User",
+      "phone": "12",
+      "email": "test-user-at-example"
+    },
+    "source_file": "tasks/experiments/antigravity-book-a-table.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:39:06+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 8.14,
+      "timestamp_iso": "2026-12-05T01:39:14.950+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          778,
+          75
+        ]
+      },
+      "coordinates": [
+        778,
+        75
+      ],
+      "model_coordinates": [
+        608,
+        104
+      ],
+      "target": "Reserve Table nav link",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/",
+        "content_length": 92972,
+        "content_hash": "6de49adcaa613564",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.3675,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking on Reserve Table in the top navigation to access the reservation form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 2,
+      "timestamp": 14.51,
+      "timestamp_iso": "2026-12-05T01:39:21.322+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          742,
+          364
+        ]
+      },
+      "coordinates": [
+        742,
+        364
+      ],
+      "model_coordinates": [
+        580,
+        505
+      ],
+      "target": "Date input field",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0028,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_01.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking the Date input field to focus it before entering December 20, 2026.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 3,
+      "timestamp": 26.25,
+      "timestamp_iso": "2026-12-05T01:39:33.058+00:00",
+      "model_turn": 3,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "12202026"
+      },
+      "coordinates": null,
+      "model_coordinates": null,
+      "target": "Date input field",
+      "input_value": "12202026",
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "33cefaeb9867474e"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0016,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_02.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Typing 12202026 into the focused date field to set the date to December 20, 2026.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 4,
+      "timestamp": 30.69,
+      "timestamp_iso": "2026-12-05T01:39:37.498+00:00",
+      "model_turn": 4,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1076,
+          455
+        ]
+      },
+      "coordinates": [
+        1076,
+        455
+      ],
+      "model_coordinates": [
+        841,
+        632
+      ],
+      "target": "Phone Number field",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "33cefaeb9867474e"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "33cefaeb9867474e"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0057,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_03.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering test data phone number into the Phone Number input field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 5,
+      "timestamp": 31.67,
+      "timestamp_iso": "2026-12-05T01:39:38.477+00:00",
+      "model_turn": 4,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "12",
+        "coordinate": [
+          1076,
+          455
+        ]
+      },
+      "coordinates": [
+        1076,
+        455
+      ],
+      "model_coordinates": [
+        841,
+        632
+      ],
+      "target": "Phone Number field",
+      "input_value": "12",
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "33cefaeb9867474e"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "9db20949103b63bc"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0006,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_04.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering test data phone number into the Phone Number input field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 6,
+      "timestamp": 35.78,
+      "timestamp_iso": "2026-12-05T01:39:42.588+00:00",
+      "model_turn": 5,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          832,
+          547
+        ]
+      },
+      "coordinates": [
+        832,
+        547
+      ],
+      "model_coordinates": [
+        650,
+        760
+      ],
+      "target": "Full Name field",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "9db20949103b63bc"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "9db20949103b63bc"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0069,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_05.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the test data full name into the Full Name field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 7,
+      "timestamp": 36.91,
+      "timestamp_iso": "2026-12-05T01:39:43.722+00:00",
+      "model_turn": 5,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "Test User",
+        "coordinate": [
+          832,
+          547
+        ]
+      },
+      "coordinates": [
+        832,
+        547
+      ],
+      "model_coordinates": [
+        650,
+        760
+      ],
+      "target": "Full Name field",
+      "input_value": "Test User",
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "9db20949103b63bc"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "343cc0aa4674a30e"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0006,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_06.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the test data full name into the Full Name field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 8,
+      "timestamp": 41.56,
+      "timestamp_iso": "2026-12-05T01:39:48.370+00:00",
+      "model_turn": 6,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          952,
+          639
+        ]
+      },
+      "coordinates": [
+        952,
+        639
+      ],
+      "model_coordinates": [
+        744,
+        888
+      ],
+      "target": "Email Address field",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "343cc0aa4674a30e"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "343cc0aa4674a30e"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.009,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_07.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the test data email address into the Email Address field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 9,
+      "timestamp": 43.07,
+      "timestamp_iso": "2026-12-05T01:39:49.880+00:00",
+      "model_turn": 6,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "test-user-at-example",
+        "coordinate": [
+          952,
+          639
+        ]
+      },
+      "coordinates": [
+        952,
+        639
+      ],
+      "model_coordinates": [
+        744,
+        888
+      ],
+      "target": "Email Address field",
+      "input_value": "test-user-at-example",
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "343cc0aa4674a30e"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "b383eba1d3bc5114"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0012,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_08.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_09.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the test data email address into the Email Address field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 10,
+      "timestamp": 48.12,
+      "timestamp_iso": "2026-12-05T01:39:54.928+00:00",
+      "model_turn": 7,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          952,
+          360
+        ]
+      },
+      "coordinates": [
+        952,
+        360
+      ],
+      "model_coordinates": [
+        744,
+        500
+      ],
+      "target": "Book Your Visit form",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "b383eba1d3bc5114"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "b383eba1d3bc5114"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1515,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_09.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_10.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scrolling down to view and click the submit button for the table reservation form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 11,
+      "timestamp": 52.51,
+      "timestamp_iso": "2026-12-05T01:39:59.317+00:00",
+      "model_turn": 8,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          952,
+          523
+        ]
+      },
+      "coordinates": [
+        952,
+        523
+      ],
+      "model_coordinates": [
+        744,
+        727
+      ],
+      "target": "Confirm Reservation button",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93066,
+        "content_hash": "59fad557d5ffff63",
+        "form_hash": "b383eba1d3bc5114"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#reserve",
+        "content_length": 93294,
+        "content_hash": "98413d6bb372ae76",
+        "form_hash": "29c8b55232e618fc"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1636,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_10.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking the Confirm Reservation button to submit the reservation form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 12,
+      "timestamp_iso": "2026-12-05T01:40:17.511+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The form submitted successfully despite the Phone Number field containing '12' and the Email Address field containing 'test-user-at-example'.",
+      "expectation_gap": {
+        "criterion_number": 3,
+        "criterion": "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+        "expected": "Fields with invalid values should be refused before submission with an error message indicating which field is incorrect.",
+        "observed": "The form submitted successfully despite the Phone Number field containing '12' and the Email Address field containing 'test-user-at-example'.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      }
+    },
+    {
+      "step": 13,
+      "timestamp_iso": "2026-12-05T01:40:17.511+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size.",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#reserve",
+      "page_before": "/",
+      "page_after": "/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The site issued a reservation confirmation modal for booking #RES-5439 even though invalid phone and email details were submitted.",
+      "expectation_gap": {
+        "criterion_number": 4,
+        "criterion": "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size.",
+        "expected": "Only valid details should lead to a completed confirmation screen.",
+        "observed": "The site issued a reservation confirmation modal for booking #RES-5439 even though invalid phone and email details were submitted.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Reservation #RES-5439 confirmed for Test User! (Booking #RES-5439: Standard Cafe Table Reservation for 2 guests on Sun, Dec 20, 2026 at 11:30 AM).",
+  "final_url": "https://aura-coffee-roastery.surge.sh/#reserve",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The reservation form is reachable from the navigation or by scrolling.",
+      "The form takes the experience type, date, time, number of guests, phone, name and email.",
+      "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+      "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "Clicking 'Reserve Table' in the navigation opened the 'Book Your Visit' reservation section immediately."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "The form includes fields for Experience Type, Date, Time, Number of Guests, Phone Number, Full Name, and Email Address."
+      },
+      {
+        "criterion": 3,
+        "verdict": "not_met",
+        "evidence": "The site allowed form submission when given an invalid phone number ('12') and an invalid email address ('test-user-at-example') without displaying any error messages."
+      },
+      {
+        "criterion": 4,
+        "verdict": "not_met",
+        "evidence": "A confirmation popup appeared and confirmed the booking despite invalid contact details being submitted."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:",
+      "Screenshot after step 3:",
+      "Screenshot after step 4:",
+      "Screenshot after step 5:",
+      "Screenshot after step 6:",
+      "Screenshot after step 7:",
+      "Screenshot after step 8:",
+      "Screenshot after step 9:",
+      "Screenshot after step 10:",
+      "Screenshot after step 11:"
+    ],
+    "usage": {
+      "input_tokens": 13044,
+      "output_tokens": 2187
+    },
+    "gaps": [
+      {
+        "criterion_number": 3,
+        "criterion": "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+        "expected": "Fields with invalid values should be refused before submission with an error message indicating which field is incorrect.",
+        "observed": "The form submitted successfully despite the Phone Number field containing '12' and the Email Address field containing 'test-user-at-example'.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      },
+      {
+        "criterion_number": 4,
+        "criterion": "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size.",
+        "expected": "Only valid details should lead to a completed confirmation screen.",
+        "observed": "The site issued a reservation confirmation modal for booking #RES-5439 even though invalid phone and email details were submitted.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 2
+  },
+  "finished_at": "2026-12-05T01:40:17.514+00:00",
+  "duration_seconds": 70.7,
+  "total_steps": 13,
+  "cumulative_scroll_distance": 300,
+  "usage": {
+    "input_tokens": 31058,
+    "output_tokens": 7317,
+    "requests": 10
+  },
+  "model_notes": [
+    "Clicking on Reserve Table in the top navigation to access the reservation form.",
+    "Clicking the Date input field to focus it before entering December 20, 2026.",
+    "Typing 12202026 into the focused date field to set the date to December 20, 2026.",
+    "Entering test data phone number into the Phone Number input field.",
+    "Entering the test data full name into the Full Name field.",
+    "Entering the test data email address into the Email Address field.",
+    "Scrolling down to view and click the submit button for the table reservation form.",
+    "Clicking the Confirm Reservation button to submit the reservation form.",
+    "The reservation confirmation modal is displayed on screen showing Booking #RES-5439 confirmed for Test User."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T013906Z_antigravity-book-a-table",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        778,
+        75
+      ],
+      "target": "Reserve Table nav link",
+      "input_value": null,
+      "reasoning": "Clicking on Reserve Table in the top navigation to access the reservation form.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:14.950+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "coords": [
+        742,
+        364
+      ],
+      "target": "Date input field",
+      "input_value": null,
+      "reasoning": "Clicking the Date input field to focus it before entering December 20, 2026.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_02.png",
+      "sig_before": "/|1",
+      "sig_after": "/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:21.322+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "input",
+      "coords": null,
+      "target": "Date input field",
+      "input_value": "12202026",
+      "reasoning": "Typing 12202026 into the focused date field to set the date to December 20, 2026.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_03.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:33.058+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "click",
+      "coords": [
+        1076,
+        455
+      ],
+      "target": "Phone Number field",
+      "input_value": null,
+      "reasoning": "Entering test data phone number into the Phone Number input field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_04.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:37.498+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "input",
+      "coords": null,
+      "target": "Phone Number field",
+      "input_value": "12",
+      "reasoning": "Entering test data phone number into the Phone Number input field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_05.png",
+      "sig_before": "/|3",
+      "sig_after": "/|4",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:38.477+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 6,
+      "action": "click",
+      "coords": [
+        832,
+        547
+      ],
+      "target": "Full Name field",
+      "input_value": null,
+      "reasoning": "Entering the test data full name into the Full Name field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_06.png",
+      "sig_before": "/|4",
+      "sig_after": "/|5",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:42.588+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 7,
+      "action": "input",
+      "coords": null,
+      "target": "Full Name field",
+      "input_value": "Test User",
+      "reasoning": "Entering the test data full name into the Full Name field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_07.png",
+      "sig_before": "/|5",
+      "sig_after": "/|6",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:43.722+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "coords": [
+        952,
+        639
+      ],
+      "target": "Email Address field",
+      "input_value": null,
+      "reasoning": "Entering the test data email address into the Email Address field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_08.png",
+      "sig_before": "/|6",
+      "sig_after": "/|7",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:48.370+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 9,
+      "action": "input",
+      "coords": null,
+      "target": "Email Address field",
+      "input_value": "test-user-at-example",
+      "reasoning": "Entering the test data email address into the Email Address field.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_09.png",
+      "sig_before": "/|7",
+      "sig_after": "/|8",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:39:49.880+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 10,
+      "action": "scroll",
+      "coords": null,
+      "target": "Book Your Visit form",
+      "input_value": null,
+      "reasoning": "Scrolling down to view and click the submit button for the table reservation form.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_10.png",
+      "sig_before": "/|8",
+      "sig_after": "/|9",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:39:54.928+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 11,
+      "action": "click",
+      "coords": [
+        952,
+        523
+      ],
+      "target": "Confirm Reservation button",
+      "input_value": null,
+      "reasoning": "Clicking the Confirm Reservation button to submit the reservation form.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "sig_before": "/|9",
+      "sig_after": "/|10",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:39:59.317+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 12,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+      "input_value": null,
+      "reasoning": "The form submitted successfully despite the Phone Number field containing '12' and the Email Address field containing 'test-user-at-example'.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "sig_before": "/|10",
+      "sig_after": "/|10",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:40:17.511+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 3,
+        "criterion": "Fields with invalid values (a phone number too short to be real, an email address without an @ and domain) are refused before the reservation goes through, with a message saying which field is wrong.",
+        "expected": "Fields with invalid values should be refused before submission with an error message indicating which field is incorrect.",
+        "observed": "The form submitted successfully despite the Phone Number field containing '12' and the Email Address field containing 'test-user-at-example'.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      }
+    },
+    {
+      "n": 13,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size.",
+      "input_value": null,
+      "reasoning": "The site issued a reservation confirmation modal for booking #RES-5439 even though invalid phone and email details were submitted.",
+      "screenshot": "20261205T013906Z_antigravity-book-a-table_screenshots/step_11.png",
+      "sig_before": "/|10",
+      "sig_after": "/|10",
+      "state_changed": false,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T01:40:17.511+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 4,
+        "criterion": "Only valid details lead to a confirmation, and the confirmation repeats the date, time and party size.",
+        "expected": "Only valid details should lead to a completed confirmation screen.",
+        "observed": "The site issued a reservation confirmation modal for booking #RES-5439 even though invalid phone and email details were submitted.",
+        "noticed_at_step": 11,
+        "cause": "site"
+      }
+    }
+  ]
+}

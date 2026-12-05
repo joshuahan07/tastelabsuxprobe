@@ -1,0 +1,678 @@
+{
+  "run_id": "20261205T011628Z_codex-astra-view-reviews-of-shop",
+  "category": "small-business",
+  "model": "codex-astra",
+  "task": "View Reviews of Shop",
+  "site": "Business-Codex",
+  "task_spec": {
+    "name": "codex-astra-view-reviews-of-shop",
+    "category": "small-business",
+    "site_model": "codex-astra",
+    "baseline_task": "View Reviews of Shop",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+    "task": "Find the customer reviews of this shop and tell me the name of one reviewer.",
+    "success_criteria": "Customer reviews of the shop are visible on screen.",
+    "source_file": "tasks/small-business/codex-astra-view-reviews-of-shop.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T01:16:28+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.21,
+      "timestamp_iso": "2026-12-05T01:16:34.305+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          975,
+          55
+        ]
+      },
+      "coordinates": [
+        975,
+        55
+      ],
+      "model_coordinates": [
+        762,
+        77
+      ],
+      "target": "Kind words nav link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4289,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on 'Kind words' in the top navigation to find customer reviews.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 15.35,
+      "timestamp_iso": "2026-12-05T01:16:43.451Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          122,
+          589
+        ]
+      },
+      "coordinates": [
+        122,
+        589
+      ],
+      "model_coordinates": [
+        95,
+        818
+      ],
+      "target": "AM avatar",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Avatar circle next to reviewer name",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": 16.27,
+      "timestamp_iso": "2026-12-05T01:16:44.373Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          506,
+          589
+        ]
+      },
+      "coordinates": [
+        506,
+        589
+      ],
+      "model_coordinates": [
+        395,
+        818
+      ],
+      "target": "JT avatar",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Avatar circle next to reviewer name",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": 17.2,
+      "timestamp_iso": "2026-12-05T01:16:45.294Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          890,
+          589
+        ]
+      },
+      "coordinates": [
+        890,
+        589
+      ],
+      "model_coordinates": [
+        695,
+        818
+      ],
+      "target": "SR avatar",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Avatar circle next to reviewer name",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": 18.3,
+      "timestamp_iso": "2026-12-05T01:16:46.401Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          796,
+          12
+        ]
+      },
+      "coordinates": [
+        796,
+        12
+      ],
+      "model_coordinates": [
+        622,
+        16
+      ],
+      "target": "Meet us around the corner link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#visit",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.7776,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Text link with an arrow icon",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Text link with an arrow icon",
+        "url_changed": true,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": 21.35,
+      "timestamp_iso": "2026-12-05T01:16:49.451Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          256,
+          492
+        ]
+      },
+      "coordinates": [
+        256,
+        492
+      ],
+      "model_coordinates": [
+        200,
+        684
+      ],
+      "target": "Review card",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+      "page_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "content_length": 9021,
+        "content_hash": "1d8c6d2c43ba1591",
+        "form_hash": "da39a3ee5e6b4b0d"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/codex-astra/20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Card container styled like an interactive tile",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Card container styled like an interactive tile",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Alex M.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+  "success_check": null,
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/#reviews",
+        "candidates": [
+          {
+            "coordinate": [
+              122,
+              589
+            ],
+            "model_coordinates": [
+              95,
+              818
+            ],
+            "clicked_label": "AM avatar",
+            "why": "Avatar circle next to reviewer name"
+          },
+          {
+            "coordinate": [
+              506,
+              589
+            ],
+            "model_coordinates": [
+              395,
+              818
+            ],
+            "clicked_label": "JT avatar",
+            "why": "Avatar circle next to reviewer name"
+          },
+          {
+            "coordinate": [
+              890,
+              589
+            ],
+            "model_coordinates": [
+              695,
+              818
+            ],
+            "clicked_label": "SR avatar",
+            "why": "Avatar circle next to reviewer name"
+          },
+          {
+            "coordinate": [
+              796,
+              12
+            ],
+            "model_coordinates": [
+              622,
+              16
+            ],
+            "clicked_label": "Meet us around the corner link",
+            "why": "Text link with an arrow icon"
+          },
+          {
+            "coordinate": [
+              256,
+              492
+            ],
+            "model_coordinates": [
+              200,
+              684
+            ],
+            "clicked_label": "Review card",
+            "why": "Card container styled like an interactive tile"
+          }
+        ],
+        "used": 5
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "AM avatar",
+      "JT avatar",
+      "SR avatar",
+      "Review card"
+    ],
+    "responded": [
+      "Meet us around the corner link"
+    ]
+  },
+  "finished_at": "2026-12-05T01:16:49.452+00:00",
+  "duration_seconds": 21.35,
+  "total_steps": 6,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 5014,
+    "output_tokens": 1531,
+    "requests": 3
+  },
+  "model_notes": [
+    "Clicking on 'Kind words' in the top navigation to find customer reviews.",
+    "Customer reviews are now visible on the screen, showing reviewer names like Alex M., Jamie T., and Sam R."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T011628Z_codex-astra-view-reviews-of-shop",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        975,
+        55
+      ],
+      "target": "Kind words nav link",
+      "input_value": null,
+      "reasoning": "Clicking on 'Kind words' in the top navigation to find customer reviews.",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:34.305+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "probe",
+      "coords": [
+        122,
+        589
+      ],
+      "target": "AM avatar",
+      "input_value": null,
+      "reasoning": "Avatar circle next to reviewer name",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:43.451Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 3,
+      "action": "probe",
+      "coords": [
+        506,
+        589
+      ],
+      "target": "JT avatar",
+      "input_value": null,
+      "reasoning": "Avatar circle next to reviewer name",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:44.373Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 4,
+      "action": "probe",
+      "coords": [
+        890,
+        589
+      ],
+      "target": "SR avatar",
+      "input_value": null,
+      "reasoning": "Avatar circle next to reviewer name",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:45.294Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Avatar circle next to reviewer name",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    },
+    {
+      "n": 5,
+      "action": "probe",
+      "coords": [
+        796,
+        12
+      ],
+      "target": "Meet us around the corner link",
+      "input_value": null,
+      "reasoning": "Text link with an arrow icon",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:46.401Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Text link with an arrow icon",
+        "url_changed": true,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 6,
+      "action": "probe",
+      "coords": [
+        256,
+        492
+      ],
+      "target": "Review card",
+      "input_value": null,
+      "reasoning": "Card container styled like an interactive tile",
+      "screenshot": "20261205T011628Z_codex-astra-view-reviews-of-shop_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|2",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/codex-astra/dist/|2",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T01:16:49.451Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Card container styled like an interactive tile",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ]
+}

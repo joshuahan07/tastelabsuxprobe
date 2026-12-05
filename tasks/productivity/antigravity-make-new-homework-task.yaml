@@ -6,4 +6,13 @@ site_model: antigravity
 baseline_task: Make New Homework Task
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/
 task: Make a new homework task called "Lab report 3". Then confirm it shows up in your task list.
-success_criteria: '"Lab report 3" appears in the task list.'
+success_criteria:
+  done_when: '"Lab report 3" appears in the task list.'
+  steps:
+  - There is a visible way to add a task.
+  - The form or field takes the task name. If something required is missing or wrong, the form says which
+    field and what is wrong.
+  - Saving gives visible confirmation, and the new task appears in the task list with the name that was
+    entered.
+  - Nothing the visitor did not choose (assignee, due date, priority, project) is set on the task without
+    being shown or asked.

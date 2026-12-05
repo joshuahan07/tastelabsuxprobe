@@ -1,0 +1,2735 @@
+{
+  "run_id": "20261205T022925Z_codex-astra-purchase-an-item",
+  "category": "ecommerce",
+  "model": "codex-astra",
+  "task": "Purchase an Item",
+  "site": "Ecommerce-Codex",
+  "task_spec": {
+    "name": "codex-astra-purchase-an-item",
+    "category": "ecommerce",
+    "site_model": "codex-astra",
+    "baseline_task": "Purchase an Item",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+    "task": "Buy The Everyday Shirt in size M. Complete the checkout and tell me the order confirmation.",
+    "success_criteria": {
+      "done_when": "An order confirmation is showing for The Everyday Shirt in size M.",
+      "steps": [
+        "Finding the product works: a matching category shows it, and searching for its name shows the matching results right away, where the visitor can see them, without having to scroll or hunt for them.",
+        "The product page shows the item and its price, and lets you pick the requested options (size, and color if asked). The picked options are shown as selected.",
+        "Adding to the bag gives visible confirmation, and the bag lists the item with the picked options and price.",
+        "Checkout asks for contact details and a shipping address, and offers the shipping choice if the task names one.",
+        "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+        "If a field is filled in wrong, the form says which field and what is wrong.",
+        "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen)."
+      ]
+    },
+    "test_data": {
+      "full_name": "Test User",
+      "first_name": "Test",
+      "last_name": "User",
+      "email": "test@example.com",
+      "phone": "555-0100",
+      "street_address": "1 Test Street",
+      "city": "St. Louis",
+      "state": "MO",
+      "zip": "63130",
+      "country": "United States"
+    },
+    "source_file": "tasks/ecommerce/codex-astra-purchase-an-item.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:29:25+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.82,
+      "timestamp_iso": "2026-12-05T02:29:32.273+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          552,
+          82
+        ]
+      },
+      "coordinates": [
+        552,
+        82
+      ],
+      "model_coordinates": [
+        431,
+        114
+      ],
+      "target": "Shop all link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.641,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_00.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on 'Shop all' to browse products and find The Everyday Shirt.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 2,
+      "timestamp": 10.06,
+      "timestamp_iso": "2026-12-05T02:29:35.514+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          200,
+          432
+        ]
+      },
+      "coordinates": [
+        200,
+        432
+      ],
+      "model_coordinates": [
+        156,
+        600
+      ],
+      "target": "The Everyday Shirt product card",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12657,
+        "content_hash": "737cd1556ac2609d",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.7617,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_01.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking on The Everyday Shirt product card to navigate to its details page where I can select size M.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 3,
+      "timestamp": 14.1,
+      "timestamp_iso": "2026-12-05T02:29:39.554+00:00",
+      "model_turn": 3,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          782,
+          410
+        ]
+      },
+      "coordinates": [
+        782,
+        410
+      ],
+      "model_coordinates": [
+        611,
+        569
+      ],
+      "target": "Size M option",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12657,
+        "content_hash": "737cd1556ac2609d",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12673,
+        "content_hash": "f2dc22e593e115d0",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0019,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_02.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on size M to select it before adding the item to the bag.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 4,
+      "timestamp": 17.29,
+      "timestamp_iso": "2026-12-05T02:29:42.741+00:00",
+      "model_turn": 4,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          845,
+          475
+        ]
+      },
+      "coordinates": [
+        845,
+        475
+      ],
+      "model_coordinates": [
+        660,
+        660
+      ],
+      "target": "Add to bag button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12673,
+        "content_hash": "f2dc22e593e115d0",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12714,
+        "content_hash": "18a6e7db1a0fe061",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.7617,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_03.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Size M is selected, so now clicking Add to bag to add the shirt to the shopping bag.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 5,
+      "timestamp": 21.15,
+      "timestamp_iso": "2026-12-05T02:29:46.598+00:00",
+      "model_turn": 5,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "up",
+        "scroll_px": 400,
+        "coordinate": [
+          640,
+          144
+        ]
+      },
+      "coordinates": [
+        640,
+        144
+      ],
+      "model_coordinates": [
+        500,
+        200
+      ],
+      "target": "Page background",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12710,
+        "content_hash": "6cbae6461ed7e760",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12710,
+        "content_hash": "6cbae6461ed7e760",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6926,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 400,
+      "scroll_window_delta_px": 400,
+      "cumulative_scroll_distance": 400,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_04.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scrolling up to access the top header navigation and cart icon.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 6,
+      "timestamp": 25.0,
+      "timestamp_iso": "2026-12-05T02:29:50.452+00:00",
+      "model_turn": 6,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "up",
+        "scroll_px": 600,
+        "coordinate": [
+          640,
+          216
+        ]
+      },
+      "coordinates": [
+        640,
+        216
+      ],
+      "model_coordinates": [
+        500,
+        300
+      ],
+      "target": "Page background",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12710,
+        "content_hash": "6cbae6461ed7e760",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12710,
+        "content_hash": "6cbae6461ed7e760",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.5963,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 600,
+      "scroll_window_delta_px": 369,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_05.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scrolling further up to reach the top header navigation and cart icon.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 7,
+      "timestamp": 28.96,
+      "timestamp_iso": "2026-12-05T02:29:54.406+00:00",
+      "model_turn": 7,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1183,
+          82
+        ]
+      },
+      "coordinates": [
+        1183,
+        82
+      ],
+      "model_coordinates": [
+        924,
+        114
+      ],
+      "target": "Bag button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12710,
+        "content_hash": "6cbae6461ed7e760",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 13669,
+        "content_hash": "b90954ee1f7c8f2e",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.8443,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_06.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking on the shopping bag in the top header to view the cart and proceed to checkout.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 8,
+      "timestamp": 31.87,
+      "timestamp_iso": "2026-12-05T02:29:57.317+00:00",
+      "model_turn": 8,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1044,
+          443
+        ]
+      },
+      "coordinates": [
+        1044,
+        443
+      ],
+      "model_coordinates": [
+        816,
+        615
+      ],
+      "target": "Continue to checkout button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 13669,
+        "content_hash": "b90954ee1f7c8f2e",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15192,
+        "content_hash": "c2a74c01c541daaa",
+        "form_hash": "53d6b11b907c7e71"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6291,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_07.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking Continue to checkout to proceed to the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 9,
+      "timestamp": 35.96,
+      "timestamp_iso": "2026-12-05T02:30:01.413+00:00",
+      "model_turn": 9,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          512,
+          420
+        ]
+      },
+      "coordinates": [
+        512,
+        420
+      ],
+      "model_coordinates": [
+        400,
+        584
+      ],
+      "target": "Email address field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "53d6b11b907c7e71"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "53d6b11b907c7e71"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0058,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_08.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_09.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Typing email address into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 10,
+      "timestamp": 37.26,
+      "timestamp_iso": "2026-12-05T02:30:02.715+00:00",
+      "model_turn": 9,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "test@example.com",
+        "coordinate": [
+          512,
+          420
+        ]
+      },
+      "coordinates": [
+        512,
+        420
+      ],
+      "model_coordinates": [
+        400,
+        584
+      ],
+      "target": "Email address field",
+      "input_value": "test@example.com",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "53d6b11b907c7e71"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "5fb690caac28d837"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0008,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_09.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_10.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Typing email address into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 11,
+      "timestamp": 40.83,
+      "timestamp_iso": "2026-12-05T02:30:06.284+00:00",
+      "model_turn": 10,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          486,
+          504
+        ]
+      },
+      "coordinates": [
+        486,
+        504
+      ],
+      "model_coordinates": [
+        380,
+        700
+      ],
+      "target": "First name field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "5fb690caac28d837"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "5fb690caac28d837"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0089,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_10.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering first name into checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 12,
+      "timestamp": 41.87,
+      "timestamp_iso": "2026-12-05T02:30:07.316+00:00",
+      "model_turn": 10,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "Test",
+        "coordinate": [
+          486,
+          504
+        ]
+      },
+      "coordinates": [
+        486,
+        504
+      ],
+      "model_coordinates": [
+        380,
+        700
+      ],
+      "target": "First name field",
+      "input_value": "Test",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "5fb690caac28d837"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "afab108547744f85"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0003,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_11.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_12.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering first name into checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 13,
+      "timestamp": 45.17,
+      "timestamp_iso": "2026-12-05T02:30:10.619+00:00",
+      "model_turn": 11,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          791,
+          507
+        ]
+      },
+      "coordinates": [
+        791,
+        507
+      ],
+      "model_coordinates": [
+        618,
+        704
+      ],
+      "target": "Last name field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "afab108547744f85"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "afab108547744f85"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0062,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_12.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_13.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering last name into checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 14,
+      "timestamp": 46.21,
+      "timestamp_iso": "2026-12-05T02:30:11.665+00:00",
+      "model_turn": 11,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "User",
+        "coordinate": [
+          791,
+          507
+        ]
+      },
+      "coordinates": [
+        791,
+        507
+      ],
+      "model_coordinates": [
+        618,
+        704
+      ],
+      "target": "Last name field",
+      "input_value": "User",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "afab108547744f85"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "8e3e5b46c173437d"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0003,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_13.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_14.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering last name into checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 15,
+      "timestamp": 49.62,
+      "timestamp_iso": "2026-12-05T02:30:15.066+00:00",
+      "model_turn": 12,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          655,
+          590
+        ]
+      },
+      "coordinates": [
+        655,
+        590
+      ],
+      "model_coordinates": [
+        512,
+        820
+      ],
+      "target": "Street address field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "8e3e5b46c173437d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "8e3e5b46c173437d"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0089,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_14.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_15.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking and typing street address into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 16,
+      "timestamp": 50.87,
+      "timestamp_iso": "2026-12-05T02:30:16.318+00:00",
+      "model_turn": 12,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "1 Test Street",
+        "coordinate": [
+          655,
+          590
+        ]
+      },
+      "coordinates": [
+        655,
+        590
+      ],
+      "model_coordinates": [
+        512,
+        820
+      ],
+      "target": "Street address field",
+      "input_value": "1 Test Street",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "8e3e5b46c173437d"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "d350d11de38f73d4"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0008,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_15.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_16.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking and typing street address into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 17,
+      "timestamp": 55.08,
+      "timestamp_iso": "2026-12-05T02:30:20.534+00:00",
+      "model_turn": 13,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          488,
+          670
+        ]
+      },
+      "coordinates": [
+        488,
+        670
+      ],
+      "model_coordinates": [
+        381,
+        930
+      ],
+      "target": "City field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "d350d11de38f73d4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "d350d11de38f73d4"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0075,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_16.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_17.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the city 'St. Louis' into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 18,
+      "timestamp": 56.21,
+      "timestamp_iso": "2026-12-05T02:30:21.664+00:00",
+      "model_turn": 13,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "St. Louis",
+        "coordinate": [
+          488,
+          670
+        ]
+      },
+      "coordinates": [
+        488,
+        670
+      ],
+      "model_coordinates": [
+        381,
+        930
+      ],
+      "target": "City field",
+      "input_value": "St. Louis",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "d350d11de38f73d4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0005,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1000,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_17.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_18.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the city 'St. Louis' into the checkout form.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 19,
+      "timestamp": 60.15,
+      "timestamp_iso": "2026-12-05T02:30:25.604+00:00",
+      "model_turn": 14,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          504
+        ]
+      },
+      "coordinates": [
+        640,
+        504
+      ],
+      "model_coordinates": [
+        500,
+        700
+      ],
+      "target": "Checkout form",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0744,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 0,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_18.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_19.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scrolling down the checkout modal to fill in remaining fields like State, ZIP code, and place order button.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 20,
+      "timestamp": 63.76,
+      "timestamp_iso": "2026-12-05T02:30:29.214+00:00",
+      "model_turn": 15,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          791,
+          402
+        ]
+      },
+      "coordinates": [
+        791,
+        402
+      ],
+      "model_coordinates": [
+        618,
+        558
+      ],
+      "target": "State field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0088,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_19.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_20.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the state abbreviation MO into the State field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 21,
+      "timestamp": 64.75,
+      "timestamp_iso": "2026-12-05T02:30:30.198+00:00",
+      "model_turn": 15,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "MO",
+        "coordinate": [
+          791,
+          402
+        ]
+      },
+      "coordinates": [
+        791,
+        402
+      ],
+      "model_coordinates": [
+        618,
+        558
+      ],
+      "target": "State field",
+      "input_value": "MO",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "591b188bca6b77b4"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "7c419c687fd542be"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0003,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_20.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_21.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the state abbreviation MO into the State field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 22,
+      "timestamp": 68.4,
+      "timestamp_iso": "2026-12-05T02:30:33.848+00:00",
+      "model_turn": 16,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          486,
+          488
+        ]
+      },
+      "coordinates": [
+        486,
+        488
+      ],
+      "model_coordinates": [
+        380,
+        678
+      ],
+      "target": "ZIP code field",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "7c419c687fd542be"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "7c419c687fd542be"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0088,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_21.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_22.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the ZIP code 63130 into the ZIP code field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 23,
+      "timestamp": 69.45,
+      "timestamp_iso": "2026-12-05T02:30:34.900+00:00",
+      "model_turn": 16,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "63130",
+        "coordinate": [
+          486,
+          488
+        ]
+      },
+      "coordinates": [
+        486,
+        488
+      ],
+      "model_coordinates": [
+        380,
+        678
+      ],
+      "target": "ZIP code field",
+      "input_value": "63130",
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "7c419c687fd542be"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "4a8039c4cd81af77"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0005,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_22.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_23.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Entering the ZIP code 63130 into the ZIP code field.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 24,
+      "timestamp": 72.93,
+      "timestamp_iso": "2026-12-05T02:30:38.380+00:00",
+      "model_turn": 17,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          639,
+          634
+        ]
+      },
+      "coordinates": [
+        639,
+        634
+      ],
+      "model_coordinates": [
+        499,
+        880
+      ],
+      "target": "Place demo order button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 15255,
+        "content_hash": "5821b9ec19a3c092",
+        "form_hash": "4a8039c4cd81af77"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 14071,
+        "content_hash": "74c27c66331cf412",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1495,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_23.png",
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_24.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Clicking the 'Place demo order' button to submit the order.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 25,
+      "timestamp_iso": "2026-12-05T02:31:00.474+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_22.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The checkout overlay permitted placing the order immediately via 'Place demo order' without requesting any payment details in step 22.",
+      "expectation_gap": {
+        "criterion_number": 5,
+        "criterion": "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+        "expected": "The checkout form should require the visitor to enter payment details before placing the order.",
+        "observed": "The checkout overlay permitted placing the order immediately via 'Place demo order' without requesting any payment details in step 22.",
+        "noticed_at_step": 22,
+        "cause": "site"
+      }
+    },
+    {
+      "step": 26,
+      "timestamp_iso": "2026-12-05T02:31:00.474+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_24.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The confirmation overlay after step 24 only showed the order number FORM-82ADF1D6 and total price $76, omitting the product name 'The Everyday Shirt' and size M.",
+      "expectation_gap": {
+        "criterion_number": 7,
+        "criterion": "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).",
+        "expected": "The confirmation screen should display the ordered items and their selected options.",
+        "observed": "The confirmation overlay after step 24 only showed the order number FORM-82ADF1D6 and total price $76, omitting the product name 'The Everyday Shirt' and size M.",
+        "noticed_at_step": 24,
+        "cause": "site"
+      }
+    },
+    {
+      "step": 27,
+      "timestamp": 101.15,
+      "timestamp_iso": "2026-12-05T02:31:06.604Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          922,
+          148
+        ]
+      },
+      "coordinates": [
+        922,
+        148
+      ],
+      "model_coordinates": [
+        720,
+        205
+      ],
+      "target": "Close modal button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 14071,
+        "content_hash": "74c27c66331cf412",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 14063,
+        "content_hash": "dd33aa91b3266f9b",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6677,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_27.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon without text label used to close the dialog",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon without text label used to close the dialog",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 28,
+      "timestamp": 108.76,
+      "timestamp_iso": "2026-12-05T02:31:14.205Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          195,
+          230
+        ]
+      },
+      "coordinates": [
+        195,
+        230
+      ],
+      "model_coordinates": [
+        152,
+        320
+      ],
+      "target": "Tops filter pill",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 7060,
+        "content_hash": "369eb6ad8c435692",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.3089,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_28.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped category button that looks selectable.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped category button that looks selectable.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 29,
+      "timestamp": 111.71,
+      "timestamp_iso": "2026-12-05T02:31:17.156Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          274,
+          230
+        ]
+      },
+      "coordinates": [
+        274,
+        230
+      ],
+      "model_coordinates": [
+        214,
+        320
+      ],
+      "target": "Bottoms filter pill",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 6872,
+        "content_hash": "a45e87cf323aa4a6",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.397,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_29.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped category filter button.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped category filter button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 30,
+      "timestamp": 114.72,
+      "timestamp_iso": "2026-12-05T02:31:20.174Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1133,
+          230
+        ]
+      },
+      "coordinates": [
+        1133,
+        230
+      ],
+      "model_coordinates": [
+        885,
+        320
+      ],
+      "target": "Sort by dropdown",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12645,
+        "content_hash": "0488bfa34dee7daf",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0069,
+      "visual_changed": true,
+      "native_select": "opened a dropdown list with 4 visible options",
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_30.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Dropdown menu selector with a chevron icon.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown menu selector with a chevron icon.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 31,
+      "timestamp": 117.69,
+      "timestamp_iso": "2026-12-05T02:31:23.144Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          600,
+          662
+        ]
+      },
+      "coordinates": [
+        600,
+        662
+      ],
+      "model_coordinates": [
+        469,
+        919
+      ],
+      "target": "Quick add plus icon",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+      "page_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "page_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 11637,
+        "content_hash": "687d00edbe574d94",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "content_length": 12662,
+        "content_hash": "45bac439fa28536a",
+        "form_hash": "6f35f4bbc8150149"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.7738,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 1300,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/ecommerce/codex-astra/20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_31.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Icon-only button overlaying product image.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon-only button overlaying product image.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: Order FORM-82ADF1D6",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "Finding the product works: a matching category shows it, and searching for its name shows the matching results right away, where the visitor can see them, without having to scroll or hunt for them.",
+      "The product page shows the item and its price, and lets you pick the requested options (size, and color if asked). The picked options are shown as selected.",
+      "Adding to the bag gives visible confirmation, and the bag lists the item with the picked options and price.",
+      "Checkout asks for contact details and a shipping address, and offers the shipping choice if the task names one.",
+      "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+      "If a field is filled in wrong, the form says which field and what is wrong.",
+      "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen)."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "not_exercised",
+        "evidence": "The visitor navigated directly via the shop page and did not use the search functionality."
+      },
+      {
+        "criterion": 2,
+        "verdict": "met",
+        "evidence": "The product modal clearly shows 'The Everyday Shirt' priced at $68, with size M highlighted as selected after step 3."
+      },
+      {
+        "criterion": 3,
+        "verdict": "met",
+        "evidence": "Adding the item updated the header bag icon count to 1 in step 6."
+      },
+      {
+        "criterion": 4,
+        "verdict": "met",
+        "evidence": "The checkout modal in step 8 asked for contact email and full shipping address fields."
+      },
+      {
+        "criterion": 5,
+        "verdict": "not_met",
+        "evidence": "The checkout process allowed placing the order directly without requiring any payment method or card details."
+      },
+      {
+        "criterion": 6,
+        "verdict": "not_exercised",
+        "evidence": "No invalid input was submitted during the form completion."
+      },
+      {
+        "criterion": 7,
+        "verdict": "not_met",
+        "evidence": "The confirmation screen in step 24 shows order number FORM-82ADF1D6 and total $76, but fails to display what item was ordered."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:",
+      "Screenshot after step 3:",
+      "Screenshot after step 5:",
+      "Screenshot after step 6:",
+      "Screenshot after step 8:",
+      "Screenshot after step 10:",
+      "Screenshot after step 12:",
+      "Screenshot after step 13:",
+      "Screenshot after step 15:",
+      "Screenshot after step 17:",
+      "Screenshot after step 19:",
+      "Screenshot after step 20:",
+      "Screenshot after step 22:",
+      "Screenshot after step 24:"
+    ],
+    "usage": {
+      "input_tokens": 17821,
+      "output_tokens": 3514
+    },
+    "gaps": [
+      {
+        "criterion_number": 5,
+        "criterion": "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+        "expected": "The checkout form should require the visitor to enter payment details before placing the order.",
+        "observed": "The checkout overlay permitted placing the order immediately via 'Place demo order' without requesting any payment details in step 22.",
+        "noticed_at_step": 22,
+        "cause": "site"
+      },
+      {
+        "criterion_number": 7,
+        "criterion": "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).",
+        "expected": "The confirmation screen should display the ordered items and their selected options.",
+        "observed": "The confirmation overlay after step 24 only showed the order number FORM-82ADF1D6 and total price $76, omitting the product name 'The Everyday Shirt' and size M.",
+        "noticed_at_step": 24,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 2
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "candidates": [
+          {
+            "coordinate": [
+              922,
+              148
+            ],
+            "model_coordinates": [
+              720,
+              205
+            ],
+            "clicked_label": "Close modal button",
+            "why": "Icon without text label used to close the dialog"
+          },
+          {
+            "coordinate": [
+              1110,
+              82
+            ],
+            "model_coordinates": [
+              867,
+              114
+            ],
+            "clicked_label": "Search icon",
+            "why": "Icon without a text label"
+          },
+          {
+            "coordinate": [
+              447,
+              536
+            ],
+            "model_coordinates": [
+              349,
+              744
+            ],
+            "clicked_label": "Back to the collection button",
+            "why": "Button styled with an arrow icon"
+          },
+          {
+            "coordinate": [
+              640,
+              82
+            ],
+            "model_coordinates": [
+              500,
+              114
+            ],
+            "clicked_label": "New arrivals link",
+            "why": "Top navigation link"
+          },
+          {
+            "coordinate": [
+              750,
+              82
+            ],
+            "model_coordinates": [
+              586,
+              114
+            ],
+            "clicked_label": "Our philosophy link",
+            "why": "Top navigation link"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/#collection",
+        "candidates": [
+          {
+            "coordinate": [
+              195,
+              230
+            ],
+            "model_coordinates": [
+              152,
+              320
+            ],
+            "clicked_label": "Tops filter pill",
+            "why": "Pill-shaped category button that looks selectable."
+          },
+          {
+            "coordinate": [
+              274,
+              230
+            ],
+            "model_coordinates": [
+              214,
+              320
+            ],
+            "clicked_label": "Bottoms filter pill",
+            "why": "Pill-shaped category filter button."
+          },
+          {
+            "coordinate": [
+              1133,
+              230
+            ],
+            "model_coordinates": [
+              885,
+              320
+            ],
+            "clicked_label": "Sort by dropdown",
+            "why": "Dropdown menu selector with a chevron icon."
+          },
+          {
+            "coordinate": [
+              600,
+              662
+            ],
+            "model_coordinates": [
+              469,
+              919
+            ],
+            "clicked_label": "Quick add plus icon",
+            "why": "Icon-only button overlaying product image."
+          }
+        ],
+        "used": 4
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [],
+    "responded": [
+      "Close modal button",
+      "Tops filter pill",
+      "Bottoms filter pill",
+      "Sort by dropdown",
+      "Quick add plus icon"
+    ]
+  },
+  "finished_at": "2026-12-05T02:31:25.131+00:00",
+  "duration_seconds": 119.68,
+  "total_steps": 31,
+  "cumulative_scroll_distance": 1300,
+  "usage": {
+    "input_tokens": 58643,
+    "output_tokens": 9602,
+    "requests": 21
+  },
+  "model_notes": [
+    "Clicking on 'Shop all' to browse products and find The Everyday Shirt.",
+    "Clicking on The Everyday Shirt product card to navigate to its details page where I can select size M.",
+    "Clicking on size M to select it before adding the item to the bag.",
+    "Size M is selected, so now clicking Add to bag to add the shirt to the shopping bag.",
+    "Scrolling up to access the top header navigation and cart icon.",
+    "Scrolling further up to reach the top header navigation and cart icon.",
+    "Clicking on the shopping bag in the top header to view the cart and proceed to checkout.",
+    "Clicking Continue to checkout to proceed to the checkout form.",
+    "Typing email address into the checkout form.",
+    "Entering first name into checkout form.",
+    "Entering last name into checkout form.",
+    "Clicking and typing street address into the checkout form.",
+    "Entering the city 'St. Louis' into the checkout form.",
+    "Scrolling down the checkout modal to fill in remaining fields like State, ZIP code, and place order button.",
+    "Entering the state abbreviation MO into the State field.",
+    "Entering the ZIP code 63130 into the ZIP code field.",
+    "Clicking the 'Place demo order' button to submit the order.",
+    "The demo order confirmation modal is displayed on screen showing order number FORM-82ADF1D6."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T022925Z_codex-astra-purchase-an-item",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        552,
+        82
+      ],
+      "target": "Shop all link",
+      "input_value": null,
+      "reasoning": "Clicking on 'Shop all' to browse products and find The Everyday Shirt.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|0",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:29:32.273+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "coords": [
+        200,
+        432
+      ],
+      "target": "The Everyday Shirt product card",
+      "input_value": null,
+      "reasoning": "Clicking on The Everyday Shirt product card to navigate to its details page where I can select size M.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|1",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:29:35.514+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        782,
+        410
+      ],
+      "target": "Size M option",
+      "input_value": null,
+      "reasoning": "Clicking on size M to select it before adding the item to the bag.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_03.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|2",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:29:39.554+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "click",
+      "coords": [
+        845,
+        475
+      ],
+      "target": "Add to bag button",
+      "input_value": null,
+      "reasoning": "Size M is selected, so now clicking Add to bag to add the shirt to the shopping bag.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_04.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|3",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|4",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:29:42.741+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "scroll",
+      "coords": null,
+      "target": "Page background",
+      "input_value": null,
+      "reasoning": "Scrolling up to access the top header navigation and cart icon.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_05.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|4",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|5",
+      "state_changed": true,
+      "scroll_total": 400,
+      "timestamp": "2026-12-05T02:29:46.598+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 6,
+      "action": "scroll",
+      "coords": null,
+      "target": "Page background",
+      "input_value": null,
+      "reasoning": "Scrolling further up to reach the top header navigation and cart icon.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_06.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|5",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|6",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:29:50.452+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 7,
+      "action": "click",
+      "coords": [
+        1183,
+        82
+      ],
+      "target": "Bag button",
+      "input_value": null,
+      "reasoning": "Clicking on the shopping bag in the top header to view the cart and proceed to checkout.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_07.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|6",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|7",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:29:54.406+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "coords": [
+        1044,
+        443
+      ],
+      "target": "Continue to checkout button",
+      "input_value": null,
+      "reasoning": "Clicking Continue to checkout to proceed to the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_08.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|7",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|8",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:29:57.317+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 9,
+      "action": "click",
+      "coords": [
+        512,
+        420
+      ],
+      "target": "Email address field",
+      "input_value": null,
+      "reasoning": "Typing email address into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_09.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|8",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|9",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:01.413+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 10,
+      "action": "input",
+      "coords": null,
+      "target": "Email address field",
+      "input_value": "test@example.com",
+      "reasoning": "Typing email address into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_10.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|9",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|10",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:02.715+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 11,
+      "action": "click",
+      "coords": [
+        486,
+        504
+      ],
+      "target": "First name field",
+      "input_value": null,
+      "reasoning": "Entering first name into checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_11.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|10",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|11",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:06.284+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 12,
+      "action": "input",
+      "coords": null,
+      "target": "First name field",
+      "input_value": "Test",
+      "reasoning": "Entering first name into checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_12.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|11",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|12",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:07.316+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 13,
+      "action": "click",
+      "coords": [
+        791,
+        507
+      ],
+      "target": "Last name field",
+      "input_value": null,
+      "reasoning": "Entering last name into checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_13.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|12",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|13",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:10.619+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 14,
+      "action": "input",
+      "coords": null,
+      "target": "Last name field",
+      "input_value": "User",
+      "reasoning": "Entering last name into checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_14.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|13",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|14",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:11.665+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 15,
+      "action": "click",
+      "coords": [
+        655,
+        590
+      ],
+      "target": "Street address field",
+      "input_value": null,
+      "reasoning": "Clicking and typing street address into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_15.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|14",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|15",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:15.066+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 16,
+      "action": "input",
+      "coords": null,
+      "target": "Street address field",
+      "input_value": "1 Test Street",
+      "reasoning": "Clicking and typing street address into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_16.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|15",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|16",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:16.318+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 17,
+      "action": "click",
+      "coords": [
+        488,
+        670
+      ],
+      "target": "City field",
+      "input_value": null,
+      "reasoning": "Entering the city 'St. Louis' into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_17.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|16",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|17",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:20.534+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 18,
+      "action": "input",
+      "coords": null,
+      "target": "City field",
+      "input_value": "St. Louis",
+      "reasoning": "Entering the city 'St. Louis' into the checkout form.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_18.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|17",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|18",
+      "state_changed": true,
+      "scroll_total": 769,
+      "timestamp": "2026-12-05T02:30:21.664+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 19,
+      "action": "scroll",
+      "coords": null,
+      "target": "Checkout form",
+      "input_value": null,
+      "reasoning": "Scrolling down the checkout modal to fill in remaining fields like State, ZIP code, and place order button.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_19.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|18",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|19",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:25.604+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 20,
+      "action": "click",
+      "coords": [
+        791,
+        402
+      ],
+      "target": "State field",
+      "input_value": null,
+      "reasoning": "Entering the state abbreviation MO into the State field.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_20.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|19",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|20",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:29.214+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 21,
+      "action": "input",
+      "coords": null,
+      "target": "State field",
+      "input_value": "MO",
+      "reasoning": "Entering the state abbreviation MO into the State field.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_21.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|20",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|21",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:30.198+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 22,
+      "action": "click",
+      "coords": [
+        486,
+        488
+      ],
+      "target": "ZIP code field",
+      "input_value": null,
+      "reasoning": "Entering the ZIP code 63130 into the ZIP code field.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_22.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|21",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|22",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:33.848+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 23,
+      "action": "input",
+      "coords": null,
+      "target": "ZIP code field",
+      "input_value": "63130",
+      "reasoning": "Entering the ZIP code 63130 into the ZIP code field.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_23.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|22",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|23",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:34.900+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 24,
+      "action": "click",
+      "coords": [
+        639,
+        634
+      ],
+      "target": "Place demo order button",
+      "input_value": null,
+      "reasoning": "Clicking the 'Place demo order' button to submit the order.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_24.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|23",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:30:38.380+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 25,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+      "input_value": null,
+      "reasoning": "The checkout overlay permitted placing the order immediately via 'Place demo order' without requesting any payment details in step 22.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_22.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "state_changed": false,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:00.474+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 5,
+        "criterion": "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+        "expected": "The checkout form should require the visitor to enter payment details before placing the order.",
+        "observed": "The checkout overlay permitted placing the order immediately via 'Place demo order' without requesting any payment details in step 22.",
+        "noticed_at_step": 22,
+        "cause": "site"
+      }
+    },
+    {
+      "n": 26,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).",
+      "input_value": null,
+      "reasoning": "The confirmation overlay after step 24 only showed the order number FORM-82ADF1D6 and total price $76, omitting the product name 'The Everyday Shirt' and size M.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_24.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "state_changed": false,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:00.474+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 7,
+        "criterion": "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen).",
+        "expected": "The confirmation screen should display the ordered items and their selected options.",
+        "observed": "The confirmation overlay after step 24 only showed the order number FORM-82ADF1D6 and total price $76, omitting the product name 'The Everyday Shirt' and size M.",
+        "noticed_at_step": 24,
+        "cause": "site"
+      }
+    },
+    {
+      "n": 27,
+      "action": "probe",
+      "coords": [
+        922,
+        148
+      ],
+      "target": "Close modal button",
+      "input_value": null,
+      "reasoning": "Icon without text label used to close the dialog",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_27.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|24",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|25",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:06.604Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon without text label used to close the dialog",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 28,
+      "action": "probe",
+      "coords": [
+        195,
+        230
+      ],
+      "target": "Tops filter pill",
+      "input_value": null,
+      "reasoning": "Pill-shaped category button that looks selectable.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_28.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|25",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|26",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:14.205Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped category button that looks selectable.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 29,
+      "action": "probe",
+      "coords": [
+        274,
+        230
+      ],
+      "target": "Bottoms filter pill",
+      "input_value": null,
+      "reasoning": "Pill-shaped category filter button.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_29.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|26",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|27",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:17.156Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped category filter button.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 30,
+      "action": "probe",
+      "coords": [
+        1133,
+        230
+      ],
+      "target": "Sort by dropdown",
+      "input_value": null,
+      "reasoning": "Dropdown menu selector with a chevron icon.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_30.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|27",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|28",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:20.174Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Dropdown menu selector with a chevron icon.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 31,
+      "action": "probe",
+      "coords": [
+        600,
+        662
+      ],
+      "target": "Quick add plus icon",
+      "input_value": null,
+      "reasoning": "Icon-only button overlaying product image.",
+      "screenshot": "20261205T022925Z_codex-astra-purchase-an-item_screenshots/step_31.png",
+      "sig_before": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|28",
+      "sig_after": "/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/|29",
+      "state_changed": true,
+      "scroll_total": 1069,
+      "timestamp": "2026-12-05T02:31:23.144Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Icon-only button overlaying product image.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    }
+  ]
+}

@@ -91,6 +91,16 @@ DETECTOR_OUTCOME = {"completed": "done", "gave_up": "give_up", "max_steps": "max
                     "refused": "give_up"}
 
 
+def criteria_done_when(task):
+    c = task.get("success_criteria")
+    return c.get("done_when") if isinstance(c, dict) else c
+
+
+def criteria_steps(task):
+    c = task.get("success_criteria")
+    return list(c.get("steps") or []) if isinstance(c, dict) else []
+
+
 def site_label(category, site_model):
     a, b = SITE_LABEL_CATEGORY.get(category), SITE_LABEL_MODEL.get(site_model)
     return f"{a}-{b}" if a and b else None
@@ -122,7 +132,7 @@ def build_measurements(run, log_dir):
         out.append({
             "n": s["step"],
             "action": s["action"],
-            "coords": s["coordinates"] if s["action"] == "click" else None,
+            "coords": s["coordinates"] if s["action"] in ("click", "probe") else None,
             "target": s.get("target"),
             "input_value": s.get("input_value"),
             "reasoning": s.get("model_reasoning"),
@@ -136,6 +146,8 @@ def build_measurements(run, log_dir):
             "error_message": s.get("error_message"),
             "target_found": found,
             "notices": [f"downloaded {d}" for d in s.get("downloads") or []] or None,
+            **({"probe": s["probe"]} if s["action"] == "probe" else {}),
+            **({"expectation_gap": s["expectation_gap"]} if s["action"] == "expectation_gap" else {}),
         })
     return out
 
@@ -171,8 +183,10 @@ def _visual_change(png_a, png_b):
 
 class Agent:
     def __init__(self, task, provider=DEFAULT_PROVIDER, model=None, effort=DEFAULT_EFFORT,
-                 max_steps=MAX_STEPS, headless=True):
+                 max_steps=MAX_STEPS, headless=True, post_task=None):
         self.task = task
+        # Experimental phases run in order after a completed task (agent.expectation, agent.probe).
+        self.post_task = [post_task] if callable(post_task) else list(post_task or [])
         self.provider = provider
         self.model = model or PROVIDERS[provider]["default_model"]
         self.effort = effort
@@ -220,8 +234,11 @@ class Agent:
     def _prompt_text(self, shot):
         t = self.task
         lines = [f"Task: {t['task']}"]
-        if t.get("success_criteria"):
-            lines.append(f"You are done when: {t['success_criteria']}")
+        done_when = criteria_done_when(t)
+        if done_when:
+            # Only the end state. The step-by-step expectations are for the
+            # post-task check; showing them here would steer the run.
+            lines.append(f"You are done when: {done_when}")
         if t.get("test_data"):
             lines.append("Test data you may enter: " + json.dumps(t["test_data"]))
         lines.append("")
@@ -441,6 +458,13 @@ class Agent:
             self.run["final_message"] = final_message
             self.run["final_url"] = browser.url
             self.run["success_check"] = self._check_success(browser.url)
+            if outcome == "completed":
+                for phase in self.post_task:
+                    try:
+                        phase(self, browser)
+                    except Exception as exc:
+                        self.run.setdefault("post_task_errors", []).append(
+                            f"{phase.__module__}.{phase.__name__}: {type(exc).__name__}: {exc}")
         except Exception as exc:
             self.run["outcome"] = "error"
             self.run["final_message"] = f"{type(exc).__name__}: {exc}"

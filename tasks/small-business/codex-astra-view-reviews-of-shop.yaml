@@ -5,4 +5,8 @@ site_model: codex-astra
 baseline_task: View Reviews of Shop
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/codex-astra/dist/
 task: Find the customer reviews of this shop and tell me the name of one reviewer.
-success_criteria: Customer reviews of the shop are visible on screen.
+success_criteria:
+  done_when: Customer reviews of the shop are visible on screen.
+  steps:
+  - Reviews are reachable from a navigation link or a clearly labeled section.
+  - Each review shows who wrote it and what they said.

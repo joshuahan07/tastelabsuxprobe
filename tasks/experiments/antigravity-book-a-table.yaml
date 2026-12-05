@@ -1,0 +1,26 @@
+# EXPERIMENT, not a walked task: there is no human baseline for this in baselines.csv.
+# Written to test the expectation check on Aura's reservation form. The contact details are
+# deliberately malformed (a 2-digit phone number, an email with no @), as a careless visitor
+# might type them. A correct form should refuse them and say which field is wrong.
+# The form is client-side only (no network request), so submitting it sends nothing anywhere.
+name: antigravity-book-a-table
+category: small-business
+site_model: antigravity
+site_url: https://aura-coffee-roastery.surge.sh/
+task: Reserve a standard cafe table for 2 people at 11:30 AM on December 20, 2026, using the contact
+  details in the test data exactly as given. Tell me what the site says when you submit.
+success_criteria:
+  done_when: Either a reservation confirmation is showing, or the form has refused the details with
+    a message.
+  steps:
+  - The reservation form is reachable from the navigation or by scrolling.
+  - The form takes the experience type, date, time, number of guests, phone, name and email.
+  - Fields with invalid values (a phone number too short to be real, an email address without an @
+    and domain) are refused before the reservation goes through, with a message saying which field
+    is wrong.
+  - Only valid details lead to a confirmation, and the confirmation repeats the date, time and party
+    size.
+test_data:
+  full_name: Test User
+  phone: '12'
+  email: test-user-at-example

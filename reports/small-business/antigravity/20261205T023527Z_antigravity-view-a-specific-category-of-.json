@@ -1,0 +1,1206 @@
+{
+  "run_id": "20261205T023527Z_antigravity-view-a-specific-category-of-",
+  "category": "small-business",
+  "model": "antigravity",
+  "task": "View a Specific Category of Options to Purchase",
+  "site": "Business-Gemini",
+  "task_spec": {
+    "name": "antigravity-view-a-specific-category-of-options-to-purchase",
+    "category": "small-business",
+    "site_model": "antigravity",
+    "baseline_task": "View a Specific Category of Options to Purchase",
+    "site_url": "https://aura-coffee-roastery.surge.sh/",
+    "task": "View only the bakery items this shop sells, and tell me the names of two of them.",
+    "success_criteria": {
+      "done_when": "Only the shop's bakery items are showing.",
+      "steps": [
+        "The menu or product list is reachable from the navigation or by scrolling.",
+        "The category controls are fully visible, and every category can be reached.",
+        "Choosing the category shows only items from that category, and the chosen category is marked as selected."
+      ]
+    },
+    "source_file": "tasks/small-business/antigravity-view-a-specific-category-of-options-to-purchase.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T02:35:27+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 7.11,
+      "timestamp_iso": "2026-12-05T02:35:34.743+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          403,
+          75
+        ]
+      },
+      "coordinates": [
+        403,
+        75
+      ],
+      "model_coordinates": [
+        315,
+        104
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/",
+        "content_length": 93018,
+        "content_hash": "2534c4318aabc932",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93112,
+        "content_hash": "7ea792423c395d72",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4562,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking Menu & Prices to view the menu items and locate the bakery section.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 2,
+      "timestamp": 11.0,
+      "timestamp_iso": "2026-12-05T02:35:38.630+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1050,
+          340
+        ]
+      },
+      "coordinates": [
+        1050,
+        340
+      ],
+      "model_coordinates": [
+        820,
+        472
+      ],
+      "target": "Bakery & Bites category button",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93112,
+        "content_hash": "7ea792423c395d72",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2079,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking the 'Bakery & Bites' category tab to filter and view only the bakery items.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 3,
+      "timestamp": 15.24,
+      "timestamp_iso": "2026-12-05T02:35:42.868+00:00",
+      "model_turn": 3,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "Bakery items section",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4247,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Scrolling down to reveal the names of the bakery items shown in the Bakery & Bites category.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 4,
+      "timestamp": 21.24,
+      "timestamp_iso": "2026-12-05T02:35:48.867+00:00",
+      "model_turn": 4,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "up",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "Menu items section",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4246,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 600,
+      "screenshot_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Scrolling up to check category navigation and ensure only bakery items are displayed.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 5,
+      "timestamp": 25.54,
+      "timestamp_iso": "2026-12-05T02:35:53.173+00:00",
+      "model_turn": 5,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 200,
+        "coordinate": [
+          819,
+          360
+        ]
+      },
+      "coordinates": [
+        819,
+        360
+      ],
+      "model_coordinates": [
+        640,
+        500
+      ],
+      "target": "Bakery items list",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "d8da3d5e15e2d963",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.4131,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 200,
+      "scroll_window_delta_px": 200,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_04.png",
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Scrolling down to reveal the names of the bakery items shown under the active Bakery & Bites filter.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 6,
+      "timestamp_iso": "2026-12-05T02:36:05.122+00:00",
+      "action": "expectation_gap",
+      "raw_action": null,
+      "raw_args": {},
+      "coordinates": null,
+      "target": "The category controls are fully visible, and every category can be reached.",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "state_changed": false,
+      "visual_changed": false,
+      "scroll_distance": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "The category pill on the far right is cut off as 'Whole Bec...' at the container edge.",
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category controls should be fully visible and easy to reach.",
+        "observed": "The category pill on the far right is cut off as 'Whole Bec...' at the container edge.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": 45.43,
+      "timestamp_iso": "2026-12-05T02:36:13.063Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          800,
+          211
+        ]
+      },
+      "coordinates": [
+        800,
+        211
+      ],
+      "model_coordinates": [
+        625,
+        293
+      ],
+      "target": "Vegan filter chip",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 69009,
+        "content_hash": "0527e3603c9d94dd",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 65113,
+        "content_hash": "3a218c4279f6d722",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2803,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as an interactive filter pill",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 8,
+      "timestamp": 53.72,
+      "timestamp_iso": "2026-12-05T02:36:21.352Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          914,
+          410
+        ]
+      },
+      "coordinates": [
+        914,
+        410
+      ],
+      "model_coordinates": [
+        714,
+        569
+      ],
+      "target": "Gluten-Free filter chip",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93112,
+        "content_hash": "627f09b411b6ef0b",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 78953,
+        "content_hash": "eda7f73c4a94d2de",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2088,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-style filter chip that looks clickable to filter menu items.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-style filter chip that looks clickable to filter menu items.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "step": 9,
+      "timestamp": 60.4,
+      "timestamp_iso": "2026-12-05T02:36:28.031Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1041,
+          410
+        ]
+      },
+      "coordinates": [
+        1041,
+        410
+      ],
+      "model_coordinates": [
+        813,
+        569
+      ],
+      "target": "Staff Pick filter chip",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93018,
+        "content_hash": "6eb059f12f388375",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 74564,
+        "content_hash": "0fc3bab5a61aec0f",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1408,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_09.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Styled as an interactive filter pill with an icon.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill with an icon.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 10,
+      "timestamp": 63.49,
+      "timestamp_iso": "2026-12-05T02:36:31.118Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1170,
+          410
+        ]
+      },
+      "coordinates": [
+        1170,
+        410
+      ],
+      "model_coordinates": [
+        914,
+        569
+      ],
+      "target": "House-Made filter chip",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93018,
+        "content_hash": "6eb059f12f388375",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 70172,
+        "content_hash": "4c809442e2489659",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": true,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2003,
+      "visual_changed": true,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_10.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Pill-shaped filter button with a distinct icon label.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped filter button with a distinct icon label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "step": 11,
+      "timestamp": 66.56,
+      "timestamp_iso": "2026-12-05T02:36:34.193Z",
+      "model_turn": null,
+      "action": "probe",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          640,
+          116
+        ]
+      },
+      "coordinates": [
+        640,
+        116
+      ],
+      "model_coordinates": [
+        500,
+        161
+      ],
+      "target": "OUR CRAFT badge",
+      "input_value": null,
+      "url_before": "https://aura-coffee-roastery.surge.sh/#menu",
+      "url_after": "https://aura-coffee-roastery.surge.sh/#menu",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93018,
+        "content_hash": "6eb059f12f388375",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "fingerprint_after": {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "content_length": 93018,
+        "content_hash": "6eb059f12f388375",
+        "form_hash": "3d384994b3b78bbd"
+      },
+      "state_changed": false,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0,
+      "visual_changed": false,
+      "native_select": null,
+      "downloads": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 800,
+      "screenshot_path": null,
+      "screenshot_after_path": "reports/small-business/antigravity/20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": null,
+      "target_found_after": null,
+      "model_reasoning": "Enclosed in a rounded pill border looking like a clickable tag or button.",
+      "api_key": null,
+      "harness_error": null,
+      "probe": {
+        "why_it_looks_clickable": "Enclosed in a rounded pill border looking like a clickable tag or button.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: French Cultured Butter Croissant and Almond Frangipane Escargot",
+  "final_url": "https://aura-coffee-roastery.surge.sh/#menu",
+  "success_check": null,
+  "expectation_check": {
+    "criteria": [
+      "The menu or product list is reachable from the navigation or by scrolling.",
+      "The category controls are fully visible, and every category can be reached.",
+      "Choosing the category shows only items from that category, and the chosen category is marked as selected."
+    ],
+    "verdicts": [
+      {
+        "criterion": 1,
+        "verdict": "met",
+        "evidence": "Clicking 'Menu & Prices' in the top navigation bar successfully displayed the menu and product list."
+      },
+      {
+        "criterion": 2,
+        "verdict": "not_met",
+        "evidence": "The category control bar truncates the rightmost category pill as 'Whole Bec...' at the right edge of the screen."
+      },
+      {
+        "criterion": 3,
+        "verdict": "met",
+        "evidence": "Selecting 'Bakery & Bites' highlighted the category button in orange and displayed only items belonging to that category."
+      }
+    ],
+    "screenshots_shown": [
+      "Screenshot before step 1 (the start):",
+      "Screenshot after step 1:",
+      "Screenshot after step 2:",
+      "Screenshot after step 3:",
+      "Screenshot after step 4:",
+      "Screenshot after step 5:"
+    ],
+    "usage": {
+      "input_tokens": 7251,
+      "output_tokens": 1540
+    },
+    "gaps": [
+      {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category controls should be fully visible and easy to reach.",
+        "observed": "The category pill on the far right is cut off as 'Whole Bec...' at the container edge.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    ],
+    "site_gaps": 1
+  },
+  "probe": {
+    "max_probes": 5,
+    "plans": [
+      {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "candidates": [
+          {
+            "coordinate": [
+              800,
+              211
+            ],
+            "model_coordinates": [
+              625,
+              293
+            ],
+            "clicked_label": "Vegan filter chip",
+            "why": "Styled as an interactive filter pill"
+          },
+          {
+            "coordinate": [
+              914,
+              211
+            ],
+            "model_coordinates": [
+              714,
+              293
+            ],
+            "clicked_label": "Gluten-Free filter chip",
+            "why": "Styled as an interactive filter pill"
+          },
+          {
+            "coordinate": [
+              1041,
+              211
+            ],
+            "model_coordinates": [
+              813,
+              293
+            ],
+            "clicked_label": "Staff Pick filter chip",
+            "why": "Styled as an interactive filter pill"
+          },
+          {
+            "coordinate": [
+              111,
+              696
+            ],
+            "model_coordinates": [
+              87,
+              966
+            ],
+            "clicked_label": "Flaky Layers tag",
+            "why": "Styled as a clickable tag pill"
+          },
+          {
+            "coordinate": [
+              644,
+              38
+            ],
+            "model_coordinates": [
+              503,
+              53
+            ],
+            "clicked_label": "Reviews rating badge",
+            "why": "Pill-shaped badge with star rating that may open reviews"
+          }
+        ],
+        "used": 5
+      },
+      {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "candidates": [
+          {
+            "coordinate": [
+              914,
+              410
+            ],
+            "model_coordinates": [
+              714,
+              569
+            ],
+            "clicked_label": "Gluten-Free filter chip",
+            "why": "Pill-style filter chip that looks clickable to filter menu items."
+          },
+          {
+            "coordinate": [
+              1039,
+              410
+            ],
+            "model_coordinates": [
+              812,
+              569
+            ],
+            "clicked_label": "Staff Pick filter chip",
+            "why": "Pill-style filter chip that looks clickable to filter menu items."
+          },
+          {
+            "coordinate": [
+              1170,
+              410
+            ],
+            "model_coordinates": [
+              914,
+              569
+            ],
+            "clicked_label": "House-Made filter chip",
+            "why": "Pill-style filter chip that looks clickable to filter menu items."
+          },
+          {
+            "coordinate": [
+              643,
+              38
+            ],
+            "model_coordinates": [
+              502,
+              53
+            ],
+            "clicked_label": "Reviews rating badge",
+            "why": "Pill badge with star rating that may open customer reviews."
+          }
+        ],
+        "used": 4
+      },
+      {
+        "url": "https://aura-coffee-roastery.surge.sh/#menu",
+        "candidates": [
+          {
+            "coordinate": [
+              1041,
+              410
+            ],
+            "model_coordinates": [
+              813,
+              569
+            ],
+            "clicked_label": "Staff Pick filter chip",
+            "why": "Styled as an interactive filter pill with an icon."
+          },
+          {
+            "coordinate": [
+              1170,
+              410
+            ],
+            "model_coordinates": [
+              914,
+              569
+            ],
+            "clicked_label": "House-Made filter chip",
+            "why": "Pill-shaped filter button with a distinct icon label."
+          },
+          {
+            "coordinate": [
+              640,
+              116
+            ],
+            "model_coordinates": [
+              500,
+              161
+            ],
+            "clicked_label": "OUR CRAFT badge",
+            "why": "Enclosed in a rounded pill border looking like a clickable tag or button."
+          }
+        ],
+        "used": 3
+      }
+    ],
+    "probed": 5,
+    "stopped": "probe cap reached",
+    "dead": [
+      "OUR CRAFT badge"
+    ],
+    "responded": [
+      "Vegan filter chip",
+      "Gluten-Free filter chip",
+      "Staff Pick filter chip",
+      "House-Made filter chip"
+    ]
+  },
+  "finished_at": "2026-12-05T02:36:34.193+00:00",
+  "duration_seconds": 66.56,
+  "total_steps": 11,
+  "cumulative_scroll_distance": 800,
+  "usage": {
+    "input_tokens": 22829,
+    "output_tokens": 6551,
+    "requests": 10
+  },
+  "model_notes": [
+    "Clicking Menu & Prices to view the menu items and locate the bakery section.",
+    "Clicking the 'Bakery & Bites' category tab to filter and view only the bakery items.",
+    "Scrolling down to reveal the names of the bakery items shown in the Bakery & Bites category.",
+    "Scrolling up to check category navigation and ensure only bakery items are displayed.",
+    "Scrolling down to reveal the names of the bakery items shown under the active Bakery & Bites filter.",
+    "The 'Bakery & Bites' filter is active and only bakery items are displayed. Two of the items shown are French Cultured Butter Croissant and Almond Frangipane Escargot."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T023527Z_antigravity-view-a-specific-category-of-",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        403,
+        75
+      ],
+      "target": "Menu & Prices link",
+      "input_value": null,
+      "reasoning": "Clicking Menu & Prices to view the menu items and locate the bakery section.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:35:34.743+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "coords": [
+        1050,
+        340
+      ],
+      "target": "Bakery & Bites category button",
+      "input_value": null,
+      "reasoning": "Clicking the 'Bakery & Bites' category tab to filter and view only the bakery items.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_02.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T02:35:38.630+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "scroll",
+      "coords": null,
+      "target": "Bakery items section",
+      "input_value": null,
+      "reasoning": "Scrolling down to reveal the names of the bakery items shown in the Bakery & Bites category.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_03.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-05T02:35:42.868+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "scroll",
+      "coords": null,
+      "target": "Menu items section",
+      "input_value": null,
+      "reasoning": "Scrolling up to check category navigation and ensure only bakery items are displayed.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_04.png",
+      "sig_before": "/|3",
+      "sig_after": "/|4",
+      "state_changed": true,
+      "scroll_total": 600,
+      "timestamp": "2026-12-05T02:35:48.867+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "scroll",
+      "coords": null,
+      "target": "Bakery items list",
+      "input_value": null,
+      "reasoning": "Scrolling down to reveal the names of the bakery items shown under the active Bakery & Bites filter.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_05.png",
+      "sig_before": "/|4",
+      "sig_after": "/|5",
+      "state_changed": true,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:35:53.173+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 6,
+      "action": "expectation_gap",
+      "coords": null,
+      "target": "The category controls are fully visible, and every category can be reached.",
+      "input_value": null,
+      "reasoning": "The category pill on the far right is cut off as 'Whole Bec...' at the container edge.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_01.png",
+      "sig_before": "/|5",
+      "sig_after": "/|5",
+      "state_changed": false,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:05.122+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "expectation_gap": {
+        "criterion_number": 2,
+        "criterion": "The category controls are fully visible, and every category can be reached.",
+        "expected": "All category controls should be fully visible and easy to reach.",
+        "observed": "The category pill on the far right is cut off as 'Whole Bec...' at the container edge.",
+        "noticed_at_step": 1,
+        "cause": "site"
+      }
+    },
+    {
+      "n": 7,
+      "action": "probe",
+      "coords": [
+        800,
+        211
+      ],
+      "target": "Vegan filter chip",
+      "input_value": null,
+      "reasoning": "Styled as an interactive filter pill",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_07.png",
+      "sig_before": "/|5",
+      "sig_after": "/|6",
+      "state_changed": true,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:13.063Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 8,
+      "action": "probe",
+      "coords": [
+        914,
+        410
+      ],
+      "target": "Gluten-Free filter chip",
+      "input_value": null,
+      "reasoning": "Pill-style filter chip that looks clickable to filter menu items.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_08.png",
+      "sig_before": "/|6",
+      "sig_after": "/|7",
+      "state_changed": true,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:21.352Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-style filter chip that looks clickable to filter menu items.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": false
+      }
+    },
+    {
+      "n": 9,
+      "action": "probe",
+      "coords": [
+        1041,
+        410
+      ],
+      "target": "Staff Pick filter chip",
+      "input_value": null,
+      "reasoning": "Styled as an interactive filter pill with an icon.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_09.png",
+      "sig_before": "/|7",
+      "sig_after": "/|8",
+      "state_changed": true,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:28.031Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Styled as an interactive filter pill with an icon.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 10,
+      "action": "probe",
+      "coords": [
+        1170,
+        410
+      ],
+      "target": "House-Made filter chip",
+      "input_value": null,
+      "reasoning": "Pill-shaped filter button with a distinct icon label.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_10.png",
+      "sig_before": "/|8",
+      "sig_after": "/|9",
+      "state_changed": true,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:31.118Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Pill-shaped filter button with a distinct icon label.",
+        "url_changed": false,
+        "page_changed": true,
+        "visibly_changed": true,
+        "responded": true,
+        "undo": "reload",
+        "restored": true
+      }
+    },
+    {
+      "n": 11,
+      "action": "probe",
+      "coords": [
+        640,
+        116
+      ],
+      "target": "OUR CRAFT badge",
+      "input_value": null,
+      "reasoning": "Enclosed in a rounded pill border looking like a clickable tag or button.",
+      "screenshot": "20261205T023527Z_antigravity-view-a-specific-category-of-_screenshots/step_11.png",
+      "sig_before": "/|9",
+      "sig_after": "/|9",
+      "state_changed": false,
+      "scroll_total": 800,
+      "timestamp": "2026-12-05T02:36:34.193Z",
+      "error_message": null,
+      "target_found": null,
+      "notices": null,
+      "probe": {
+        "why_it_looks_clickable": "Enclosed in a rounded pill border looking like a clickable tag or button.",
+        "url_changed": false,
+        "page_changed": false,
+        "visibly_changed": false,
+        "responded": false
+      }
+    }
+  ]
+}

@@ -34,6 +34,17 @@ def load_task(path):
     return task
 
 
+def _post_task(args):
+    phases = []
+    if args.expect:   # first, so it reviews only the task's own steps
+        from agent.expectation import run_expectation_check
+        phases.append(run_expectation_check)
+    if args.probe:
+        from agent.probe import run_probe
+        phases.append(run_probe)
+    return phases
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the UX probe agent on one task.")
     parser.add_argument("task_file", type=Path)
@@ -44,13 +55,18 @@ def main():
                         help="anthropic only")
     parser.add_argument("--max-steps", type=int, default=None)
     parser.add_argument("--headed", action="store_true", help="show the browser window")
+    parser.add_argument("--probe", action="store_true",
+                        help="experimental: after a completed task, click up to 5 off-task elements that look clickable")
+    parser.add_argument("--expect", action="store_true",
+                        help="experimental: after a completed task, compare it with the task's step-by-step success_criteria")
     parser.add_argument("--no-report", action="store_true", help="skip report_builder after the run")
     args = parser.parse_args()
 
     task = load_task(args.task_file)
     max_steps = args.max_steps or task.get("max_steps") or MAX_STEPS
     agent = Agent(task, provider=args.provider, model=args.model, effort=args.effort,
-                  max_steps=max_steps, headless=not args.headed)
+                  max_steps=max_steps, headless=not args.headed,
+                  post_task=_post_task(args))
     print(f"Running '{task['name']}' on {task['site_url']} with {args.provider}/{agent.model} "
           f"(max {max_steps} steps)")
     run = agent.run_task()
@@ -61,6 +77,13 @@ def main():
         if step.get("error_message"):
             flag += f"  [error: {step['error_message']}]"
         label = f" \"{step['target']}\"" if step.get("target") else ""
+        if step["action"] == "expectation_gap":
+            g = step["expectation_gap"]
+            print(f"  {step['step']:>2}. GAP ({g['cause']}, seen at step {g['noticed_at_step']}): "
+                  f"expected {g['expected']} | observed {g['observed']}")
+            continue
+        if step["action"] == "probe":
+            flag = "  [responded]" if step["probe"]["responded"] else "  [NO RESPONSE]"
         print(f"  {step['step']:>2}. {step['action']:<8} {str(coord):<12}{label} {step['page_after']}{flag}")
     print(f"Outcome: {run['outcome']}")
     if run.get("final_message"):

@@ -7,4 +7,9 @@ site_model: antigravity
 baseline_task: View a Specific Category of Options to Purchase
 site_url: https://aura-coffee-roastery.surge.sh/
 task: View only the bakery items this shop sells, and tell me the names of two of them.
-success_criteria: Only the shop's bakery items are showing.
+success_criteria:
+  done_when: Only the shop's bakery items are showing.
+  steps:
+  - The menu or product list is reachable from the navigation or by scrolling.
+  - The category controls are fully visible, and every category can be reached.
+  - Choosing the category shows only items from that category, and the chosen category is marked as selected.
