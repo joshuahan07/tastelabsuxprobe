@@ -100,6 +100,13 @@ class Browser:
         )
         self.page = self._context.new_page()
         self.cursor = (viewport[0] // 2, viewport[1] // 2)
+        # A download shows up in the browser's own UI, which page screenshots
+        # leave out. Record it and draw a download notice on the next
+        # screenshot, as a person would see one, so an export that works
+        # doesn't look like a dead click. Nothing on the page itself changes.
+        self._downloads = []
+        self._notice = None
+        self.page.on("download", lambda d: self._downloads.append(d))
 
     def close(self):
         try:
@@ -167,8 +174,31 @@ class Browser:
         except PlaywrightError:
             return [0, 0]
 
+    def _draw_notice(self, png, text):
+        from PIL import Image, ImageDraw, ImageFont
+        img = Image.open(io.BytesIO(png)).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        try:
+            font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 15)
+        except OSError:
+            font = ImageFont.load_default()
+        w = int(draw.textlength(text, font=font)) + 56
+        x1, y1 = img.width - 16, 12
+        x0, y0 = x1 - w, y1 + 44
+        draw.rounded_rectangle([x0, y1, x1, y0], radius=10, fill="white", outline="#9aa0a6", width=1)
+        ax, ay = x0 + 22, y1 + 12  # a download arrow, drawn so it doesn't depend on a font glyph
+        draw.line([ax, ay, ax, ay + 14], fill="#1a73e8", width=2)
+        draw.line([ax - 5, ay + 9, ax, ay + 14, ax + 5, ay + 9], fill="#1a73e8", width=2)
+        draw.line([ax - 7, ay + 19, ax + 7, ay + 19], fill="#1a73e8", width=2)
+        draw.text((x0 + 38, y1 + 13), text, fill="#202124", font=font)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        return buf.getvalue()
+
     def screenshot(self):
         png = self.page.screenshot(type="png")
+        if self._notice:
+            png, self._notice = self._draw_notice(png, self._notice), None
         if self.sent_size == self.viewport:
             return Shot(png, *self.viewport)
         from PIL import Image  # only needed when the viewport exceeds model limits
@@ -424,6 +454,11 @@ class Browser:
             raise ValueError(f"unsupported action: {name}")
 
         self.wait_for_settle()
+        if self._downloads:
+            names = [d.suggested_filename for d in self._downloads]
+            self._downloads.clear()
+            info["downloads"] = names
+            self._notice = "Downloaded " + ", ".join(names)
         return info
 
 

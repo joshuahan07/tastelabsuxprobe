@@ -1,0 +1,8 @@
+# Human baseline: baselines.csv, small-business / claude-code / "View the Address of Shop".
+name: claude-code-view-the-address-of-shop
+category: small-business
+site_model: claude-code
+baseline_task: View the Address of Shop
+site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/
+task: Find the shop's street address and tell me what it is.
+success_criteria: The shop's street address is visible on screen.

@@ -1,0 +1,19 @@
+# Human baseline: baselines.csv, ecommerce / codex-astra / "Purchase an Item".
+name: codex-astra-purchase-an-item
+category: ecommerce
+site_model: codex-astra
+baseline_task: Purchase an Item
+site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/ecommerce/codex-astra/dist/
+task: Buy The Everyday Shirt in size M. Complete the checkout and tell me the order confirmation.
+success_criteria: An order confirmation is showing for The Everyday Shirt in size M.
+test_data:
+  full_name: Test User
+  first_name: Test
+  last_name: User
+  email: test@example.com
+  phone: 555-0100
+  street_address: 1 Test Street
+  city: St. Louis
+  state: MO
+  zip: '63130'
+  country: United States

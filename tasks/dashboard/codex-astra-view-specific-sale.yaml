@@ -1,0 +1,8 @@
+# Human baseline: baselines.csv, dashboard / codex-astra / "View Specific Sale".
+name: codex-astra-view-specific-sale
+category: dashboard
+site_model: codex-astra
+baseline_task: View Specific Sale
+site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/codex-astra/dist/
+task: View the details of order ORD-14645 and tell me the customer's name and the order amount.
+success_criteria: The details of order ORD-14645 are showing.

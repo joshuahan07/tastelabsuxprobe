@@ -291,7 +291,9 @@ class Agent:
                         "page_after": _path_of(url_after),
                         "fingerprint_before": fp_before,
                         "fingerprint_after": fp_after,
-                        "state_changed": state_changed(fp_before, fp_after, self_changing),
+                        # A finished download is a visible effect even though the page is unchanged.
+                        "state_changed": state_changed(fp_before, fp_after, self_changing) or bool(info.get("downloads")),
+                        "downloads": info.get("downloads"),
                         "page_self_changing": self_changing,
                         "visual_change_ratio": round(visual_ratio, 4),
                         "visual_changed": visual_ratio >= VISUAL_CHANGE_MIN,

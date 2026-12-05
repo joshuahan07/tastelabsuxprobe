@@ -1,0 +1,8 @@
+# Human baseline: baselines.csv, dashboard / claude-code / "Export report".
+name: claude-code-export-report
+category: dashboard
+site_model: claude-code
+baseline_task: Export report
+site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/claude-code/
+task: Export a report of the orders data from this dashboard.
+success_criteria: A report file has been downloaded.

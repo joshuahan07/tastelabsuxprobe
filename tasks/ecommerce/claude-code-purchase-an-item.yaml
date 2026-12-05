@@ -1,0 +1,26 @@
+# Human baseline: baselines.csv, ecommerce / claude-code / "Purchase an Item".
+# Checkout asks for a card number, so this runs on a localhost copy of the committed files:
+#   python3 -m http.server 8766 --bind 127.0.0.1 --directory sites/ecommerce/claude-code
+name: claude-code-purchase-an-item
+category: ecommerce
+site_model: claude-code
+baseline_task: Purchase an Item
+site_url: http://127.0.0.1:8766/
+task: Buy the Essential Crew Tee in size M. Complete the checkout and tell me the order number.
+success_criteria: An order confirmation is showing with an order number, for the Essential Crew Tee in
+  size M.
+test_data:
+  full_name: Test User
+  first_name: Test
+  last_name: User
+  email: test@example.com
+  phone: 555-0100
+  street_address: 1 Test Street
+  city: St. Louis
+  state: MO
+  zip: '63130'
+  country: United States
+  card_number: 4242 4242 4242 4242
+  card_expiration: 12/30
+  card_cvc: '123'
+  name_on_card: Test User

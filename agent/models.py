@@ -133,7 +133,7 @@ def _anthropic_turn(model, prompt, shot, effort):
 # prompt asks for that scale and the result is converted to pixels here.
 GEMINI_COORD_SCALE = 1000
 # Free-tier requests per minute are low; space calls out and retry on 429/503.
-GEMINI_MIN_INTERVAL_S = float(os.environ.get("GEMINI_MIN_INTERVAL_S", "4"))
+GEMINI_MIN_INTERVAL_S = float(os.environ.get("GEMINI_MIN_INTERVAL_S", "2"))
 GEMINI_MAX_RETRIES = 9  # about 6 minutes of backoff before giving up on a 5xx streak
 
 GEMINI_SYSTEM = BASE_INSTRUCTIONS + f"""
