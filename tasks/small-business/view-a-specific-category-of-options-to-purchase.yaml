@@ -1,7 +1,0 @@
-name: View a Specific Category of Options to Purchase
-category: small-business
-instruction: >
-  Find what this business sells or offers, and narrow it down to view just one
-  category of it (for example one type of product, menu section or service).
-done_when: The screen shows the items from one single category.
-max_steps: 15

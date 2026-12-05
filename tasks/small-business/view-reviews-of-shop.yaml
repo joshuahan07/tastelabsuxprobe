@@ -1,6 +1,0 @@
-name: View Reviews of Shop
-category: small-business
-instruction: >
-  Find what customers have said about this business (its reviews or testimonials).
-done_when: Customer reviews or testimonials are visible on screen.
-max_steps: 20

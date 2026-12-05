@@ -1,7 +1,0 @@
-name: Change Viewing Timeframe
-category: dashboard
-instruction: >
-  Change the time period the dashboard's data covers to a different one than it
-  shows now (for example from the last 30 days to the last 7 days).
-done_when: The dashboard shows data for the new time period.
-max_steps: 15

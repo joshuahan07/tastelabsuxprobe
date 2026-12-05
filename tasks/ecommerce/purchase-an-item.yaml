@@ -1,7 +1,0 @@
-name: Purchase an Item
-category: ecommerce
-instruction: >
-  Buy any one item from this store: add it to your bag and complete checkout
-  until the order is placed. Use these test details wherever the site asks for them: name Alex Rivera, email alex.rivera@example.com, phone 314-555-0100, address 1 Brookings Drive, St. Louis, MO 63130, USA, card number 4242 4242 4242 4242, expiry 12/30, CVC 123.
-done_when: The site confirms that the order was placed.
-max_steps: 40
