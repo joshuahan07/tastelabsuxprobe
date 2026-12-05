@@ -1,0 +1,212 @@
+{
+  "run_id": "20261205T002200Z_claude-code-view-the-address-of-shop",
+  "category": "small-business",
+  "model": "claude-code",
+  "task": "View the Address of Shop",
+  "site": "Business-Claude",
+  "task_spec": {
+    "name": "claude-code-view-the-address-of-shop",
+    "category": "small-business",
+    "site_model": "claude-code",
+    "baseline_task": "View the Address of Shop",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+    "task": "Find the shop's street address and tell me what it is.",
+    "success_criteria": "The shop's street address is visible on screen.",
+    "source_file": "tasks/small-business/claude-code-view-the-address-of-shop.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T00:22:00+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 7.32,
+      "timestamp_iso": "2026-12-05T00:22:07.856+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1128,
+          32
+        ]
+      },
+      "coordinates": [
+        1128,
+        32
+      ],
+      "model_coordinates": [
+        881,
+        44
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2609,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/small-business/claude-code/20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_00.png",
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking Visit & Contact to navigate to the page containing the shop's street address.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 13.57,
+      "timestamp_iso": "2026-12-05T00:22:14.106+00:00",
+      "model_turn": 2,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 600,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "page background",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+      "page_before": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "page_after": "/tastelabsuxprobe/sites/small-business/claude-code/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+        "content_length": 77612,
+        "content_hash": "57472346d1138d70",
+        "form_hash": "942a50e3b1540ee6"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1054,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 600,
+      "scroll_window_delta_px": 444,
+      "cumulative_scroll_distance": 600,
+      "screenshot_path": "reports/small-business/claude-code/20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "screenshot_after_path": "reports/small-business/claude-code/20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scrolling down to view the Visit & Contact section and find the street address.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: 418 Alder Street",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/small-business/claude-code/#visit",
+  "success_check": null,
+  "finished_at": "2026-12-05T00:22:16.979+00:00",
+  "duration_seconds": 16.44,
+  "total_steps": 2,
+  "cumulative_scroll_distance": 600,
+  "usage": {
+    "input_tokens": 5125,
+    "output_tokens": 1424,
+    "requests": 3
+  },
+  "model_notes": [
+    "Clicking Visit & Contact to navigate to the page containing the shop's street address.",
+    "Scrolling down to view the Visit & Contact section and find the street address.",
+    "The shop's street address, 418 Alder Street, is visible at the bottom of the page."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T002200Z_claude-code-view-the-address-of-shop",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1128,
+        32
+      ],
+      "target": "VISIT & CONTACT link",
+      "input_value": null,
+      "reasoning": "Clicking Visit & Contact to navigate to the page containing the shop's street address.",
+      "screenshot": "20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|0",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T00:22:07.856+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "scroll",
+      "coords": null,
+      "target": "page background",
+      "input_value": null,
+      "reasoning": "Scrolling down to view the Visit & Contact section and find the street address.",
+      "screenshot": "20261205T002200Z_claude-code-view-the-address-of-shop_screenshots/step_02.png",
+      "sig_before": "/tastelabsuxprobe/sites/small-business/claude-code/|1",
+      "sig_after": "/tastelabsuxprobe/sites/small-business/claude-code/|2",
+      "state_changed": true,
+      "scroll_total": 444,
+      "timestamp": "2026-12-05T00:22:14.106+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null
+    }
+  ]
+}

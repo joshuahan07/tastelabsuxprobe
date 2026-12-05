@@ -3,7 +3,7 @@
   "category": "ecommerce",
   "model": "antigravity",
   "task": "Purchase an Item",
-  "site": "http://127.0.0.1:8765/",
+  "site": "Ecommerce-Gemini",
   "task_spec": {
     "name": "antigravity-buy-jeans",
     "category": "ecommerce",
@@ -897,7 +897,7 @@
     1280,
     720
   ],
-  "outcome": "completed",
+  "outcome": "done",
   "final_message": "DONE: #AET-175007",
   "final_url": "http://127.0.0.1:8765/#collection",
   "success_check": null,
@@ -934,5 +934,318 @@
   "api_keys_used": [
     "GEMINI_API_KEY_1",
     "GEMINI_API_KEY_2"
+  ],
+  "session_id": "20261202T035701Z_antigravity-buy-jeans",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1047,
+        73
+      ],
+      "target": "Search garments input",
+      "input_value": null,
+      "reasoning": "Searching for Japanese Selvedge Denim Jeans to navigate directly to the product page.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-02T03:57:26.962+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "input",
+      "coords": null,
+      "target": "Search garments input",
+      "input_value": "Japanese Selvedge Denim Jeans\n",
+      "reasoning": "Searching for Japanese Selvedge Denim Jeans to navigate directly to the product page.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_02.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-02T03:57:28.586+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        653,
+        73
+      ],
+      "target": "TROUSERS category link",
+      "input_value": null,
+      "reasoning": "Search didn't submit or redirect, so clicking TROUSERS category to find the Japanese Selvedge Denim Jeans.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_03.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-02T03:57:41.252+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "scroll",
+      "coords": null,
+      "target": "page body",
+      "input_value": null,
+      "reasoning": "Scrolling down to view the products under Trousers & Denim.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_04.png",
+      "sig_before": "/|3",
+      "sig_after": "/|4",
+      "state_changed": true,
+      "scroll_total": 400,
+      "timestamp": "2026-12-02T03:57:47.558+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "click",
+      "coords": [
+        166,
+        396
+      ],
+      "target": "Japanese Selvedge Denim Jeans product card",
+      "input_value": null,
+      "reasoning": "Clicking on the Japanese Selvedge Denim Jeans product card to view its details, select the Deep Indigo color and size M.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_05.png",
+      "sig_before": "/|4",
+      "sig_after": "/|5",
+      "state_changed": true,
+      "scroll_total": 400,
+      "timestamp": "2026-12-02T03:58:00.189+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 6,
+      "action": "click",
+      "coords": [
+        855,
+        458
+      ],
+      "target": "Size M option",
+      "input_value": null,
+      "reasoning": "Clicking size M to select the required size for the Japanese Selvedge Denim Jeans.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_06.png",
+      "sig_before": "/|5",
+      "sig_after": "/|6",
+      "state_changed": true,
+      "scroll_total": 400,
+      "timestamp": "2026-12-02T03:58:13.788+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 7,
+      "action": "scroll",
+      "coords": null,
+      "target": "Modal content",
+      "input_value": null,
+      "reasoning": "Scrolling down inside the product modal to find the Add to Cart / Checkout button.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_07.png",
+      "sig_before": "/|6",
+      "sig_after": "/|7",
+      "state_changed": true,
+      "scroll_total": 700,
+      "timestamp": "2026-12-02T03:58:41.417+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "coords": [
+        916,
+        659
+      ],
+      "target": "ADD TO ATELIER BAG button",
+      "input_value": null,
+      "reasoning": "Clicking Add to Atelier Bag to add the Deep Indigo jeans in size M to the shopping bag.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_08.png",
+      "sig_before": "/|7",
+      "sig_after": "/|8",
+      "state_changed": true,
+      "scroll_total": 700,
+      "timestamp": "2026-12-02T03:58:59.633+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 9,
+      "action": "scroll",
+      "coords": null,
+      "target": "Shopping Bag panel",
+      "input_value": null,
+      "reasoning": "Scrolling down in the Shopping Bag side panel to find the Checkout button.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_09.png",
+      "sig_before": "/|8",
+      "sig_after": "/|9",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T03:59:32.618+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 10,
+      "action": "click",
+      "coords": [
+        1055,
+        673
+      ],
+      "target": "Proceed to Checkout button",
+      "input_value": null,
+      "reasoning": "Clicking Proceed to Checkout to begin the checkout process.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_10.png",
+      "sig_before": "/|9",
+      "sig_after": "/|10",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:00:08.329+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 11,
+      "action": "click",
+      "coords": [
+        654,
+        222
+      ],
+      "target": "Fill Demo Info button",
+      "input_value": null,
+      "reasoning": "Clicking Fill Demo Info to quickly populate the shipping address fields with valid test data.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_11.png",
+      "sig_before": "/|10",
+      "sig_after": "/|11",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:00:22.585+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 12,
+      "action": "click",
+      "coords": [
+        582,
+        599
+      ],
+      "target": "CONTINUE TO DELIVERY button",
+      "input_value": null,
+      "reasoning": "Shipping details are filled out, clicking Continue to Delivery to proceed to shipping options.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_12.png",
+      "sig_before": "/|11",
+      "sig_after": "/|12",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:00:35.366+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 13,
+      "action": "click",
+      "coords": [
+        462,
+        392
+      ],
+      "target": "Priority Express Air option",
+      "input_value": null,
+      "reasoning": "Selecting express shipping as requested by the task.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_13.png",
+      "sig_before": "/|12",
+      "sig_after": "/|13",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:00:52.059+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 14,
+      "action": "click",
+      "coords": [
+        584,
+        585
+      ],
+      "target": "CONTINUE TO PAYMENT button",
+      "input_value": null,
+      "reasoning": "Proceeding to the payment step after confirming express shipping.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_14.png",
+      "sig_before": "/|13",
+      "sig_after": "/|14",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:01:13.445+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 15,
+      "action": "click",
+      "coords": [
+        568,
+        645
+      ],
+      "target": "COMPLETE ORDER ($243.64) button",
+      "input_value": null,
+      "reasoning": "Clicking Complete Order to submit the payment and complete the purchase.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_15.png",
+      "sig_before": "/|14",
+      "sig_after": "/|15",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:01:21.896+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 16,
+      "action": "click",
+      "coords": [
+        532,
+        645
+      ],
+      "target": "Processing Secure Transaction button",
+      "input_value": null,
+      "reasoning": "Waiting for the transaction to complete or clicking the button to proceed to order confirmation.",
+      "screenshot": "20261202T035701Z_antigravity-buy-jeans_screenshots/step_16.png",
+      "sig_before": "/|15",
+      "sig_after": "/|16",
+      "state_changed": true,
+      "scroll_total": 1000,
+      "timestamp": "2026-12-02T04:01:35.292+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null
+    }
   ]
 }

@@ -132,6 +132,23 @@ class Browser:
         except PlaywrightTimeout:
             pass  # sites with polling or analytics never go idle
         self.page.wait_for_timeout(settle_ms)
+        self._wait_for_scroll_to_stop()
+
+    def _wait_for_scroll_to_stop(self, interval_ms=100, max_ms=2000):
+        """Smooth scrolling (e.g. an in-page nav link) keeps moving the page after
+        load settles. A screenshot taken mid-scroll shows controls where they
+        won't be when the click lands, so wait until the scroll position holds."""
+        js = "[scrollX, scrollY, document.scrollingElement ? document.scrollingElement.scrollTop : 0]"
+        try:
+            last = self.page.evaluate(js)
+            for _ in range(max_ms // interval_ms):
+                self.page.wait_for_timeout(interval_ms)
+                now = self.page.evaluate(js)
+                if now == last:
+                    return
+                last = now
+        except PlaywrightError:
+            pass
 
     @property
     def url(self):
@@ -264,18 +281,27 @@ class Browser:
     # popup does. This only shows what is already there; a select the site
     # disabled or broke stays disabled or broken.
 
-    _OPEN_SELECT_JS = """([x, y]) => {
-      const hit = document.elementFromPoint(x, y);
-      const sel = hit && hit.closest('select');
-      if (!sel || sel.disabled || sel.multiple || sel.size > 1) return null;
-      sel.focus();
+    _OPEN_SELECT_JS = """([x, y, startAt]) => {
+      // startAt set: the list is already open and is being scrolled.
+      let sel;
+      if (startAt !== null) {
+        sel = document.querySelector('[data-ux-probe-select-open]');
+        document.querySelectorAll('[data-ux-probe-select-popup]').forEach(e => e.remove());
+        if (!sel) return null;
+      } else {
+        const hit = document.elementFromPoint(x, y);
+        sel = hit && hit.closest('select');
+        if (!sel || sel.disabled || sel.multiple || sel.size > 1) return null;
+        sel.focus();
+      }
       const r = sel.getBoundingClientRect(), cs = getComputedStyle(sel);
       const opts = [...sel.options].filter(o => !o.hidden);
       const font = parseFloat(cs.fontSize) || 13, rowH = Math.max(20, Math.round(font * 1.6));
       const below = innerHeight - r.bottom - 4, above = r.top - 4;
       const room = Math.max(below, above), maxRows = Math.max(1, Math.floor(room / rowH));
       const cur = Math.max(0, opts.findIndex(o => o.selected));
-      const start = Math.max(0, Math.min(cur - Math.floor(maxRows / 2), opts.length - maxRows));
+      const first = startAt !== null ? startAt : cur - Math.floor(maxRows / 2);
+      const start = Math.max(0, Math.min(first, opts.length - maxRows));
       const shown = opts.slice(start, start + maxRows);
       const h = shown.length * rowH + 2;
       const top = (below >= h || below >= above) ? r.bottom + 1 : r.top - h - 1;
@@ -300,7 +326,8 @@ class Browser:
       sel.setAttribute('data-ux-probe-select-open', '');
       return [...box.children].map(c => { const b = c.getBoundingClientRect();
         return {index: +c.dataset.index, text: c.textContent, disabled: sel.options[+c.dataset.index].disabled,
-                left: b.left, top: b.top, right: b.right, bottom: b.bottom}; });
+                left: b.left, top: b.top, right: b.right, bottom: b.bottom,
+                start: start, total: opts.length}; });
     }"""
 
     _CLOSE_SELECT_JS = """(index) => {
@@ -335,7 +362,7 @@ class Browser:
             self._close_select()
             return "closed the open dropdown list (a click outside a native list only closes it)"
         try:
-            rows = self.page.evaluate(self._OPEN_SELECT_JS, [x, y])
+            rows = self.page.evaluate(self._OPEN_SELECT_JS, [x, y, None])
         except PlaywrightError:
             rows = None
         if rows:
@@ -370,6 +397,29 @@ class Browser:
             return self.to_viewport(args[key])
 
         plain_click = name == "left_click" and not args.get("text")
+        rows = getattr(self, "_select_rows", None)
+        if rows and name == "scroll" and args.get("scroll_direction") in ("up", "down"):
+            # The wheel over an open native list scrolls the list, not the page.
+            x, y = point()
+            over = (min(r["left"] for r in rows) <= x <= max(r["right"] for r in rows)
+                    and rows[0]["top"] <= y <= rows[-1]["bottom"])
+            if over:
+                row_h = max(1, rows[0]["bottom"] - rows[0]["top"])
+                step = max(1, round(int(args.get("scroll_px") or 300) / row_h))
+                start = rows[0]["start"] + (step if args["scroll_direction"] == "down" else -step)
+                try:
+                    new_rows = self.page.evaluate(self._OPEN_SELECT_JS, [x, y, start])
+                except PlaywrightError:
+                    new_rows = None
+                if new_rows:
+                    self._select_rows = new_rows
+                    self.cursor = (x, y)
+                    info.update(viewport_coordinates=[x, y], scroll_requested_px=int(args.get("scroll_px") or 300),
+                                scroll_window_delta_px=0,
+                                native_select=f"scrolled the open dropdown list to {new_rows[0]['text']!r}"
+                                              f"-{new_rows[-1]['text']!r} of {new_rows[0]['total']}")
+                    self.wait_for_settle()
+                    return info
         if getattr(self, "_select_rows", None) and not plain_click:
             self._close_select()  # any other input closes a native list too
             info["native_select"] = "closed the open dropdown list"

@@ -1,9 +1,9 @@
 # Human baseline: baselines.csv, productivity / antigravity / "Make New Homework Task".
+# Matches the human walk: a name only (2 clicks on two sites); optional fields are left alone.
 name: antigravity-make-new-homework-task
 category: productivity
 site_model: antigravity
 baseline_task: Make New Homework Task
 site_url: https://joshuahan07.github.io/tastelabsuxprobe/sites/productivity/antigravity/
-task: Make a new homework task called "Lab report 3", due December 5, 2026 at 11:59 PM. Then confirm it
-  shows up in your task list.
-success_criteria: '"Lab report 3" appears in the task list, due December 5, 2026 at 11:59 PM.'
+task: Make a new homework task called "Lab report 3". Then confirm it shows up in your task list.
+success_criteria: '"Lab report 3" appears in the task list.'

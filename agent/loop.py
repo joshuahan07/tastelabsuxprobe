@@ -20,7 +20,7 @@ from agent.models import PROVIDERS, QuotaExhausted, next_turn, ProviderUnavailab
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PROVIDER = "gemini"
 DEFAULT_EFFORT = "medium"
-MAX_STEPS = 30
+MAX_STEPS = 50  # a full checkout is ~30 actions (each field is a click and a type)
 SUMMARY_STEPS = 12  # prior steps described in full; older ones are counted only
 
 CLICK_ACTIONS = {"left_click", "right_click", "middle_click", "double_click", "triple_click"}
@@ -57,8 +57,14 @@ def _describe(step):
     value = f" {json.dumps(step['input_value'])}" if step["input_value"] is not None else ""
     if step["action"] == "scroll":
         value = f" {step['raw_args'].get('scroll_direction')} {step['scroll_distance']}px"
+    note = step.get("native_select") or ""
     if step.get("harness_error"):
         effect = f"failed: {step['harness_error']}"
+    elif note.startswith("closed"):
+        # What a person sees: the list closed and the click did nothing else.
+        effect = "only closed the open dropdown list; the click did not reach the page"
+    elif note:
+        effect = note
     elif step["page_after"] != step["page_before"]:
         effect = f"went to {step['page_after']}"
     elif step["state_changed"] or step["visual_changed"]:
@@ -68,6 +74,83 @@ def _describe(step):
     # The model's own name for the target, so it remembers what it opened or changed.
     label = f" {json.dumps(step['target'])}" if step.get("target") else ""
     return f"{step['step']}. {step['action']}{label}{coord}{value} -> {effect}"
+
+
+# ---- detector log format ------------------------------------------------------
+# defect_detector/ and report_builder/ read a "measurements" list (see
+# report_builder/README.md and defect_detector/sample_log.json). It is built
+# from the detailed "steps" list, so old logs can be converted with
+# build_measurements() too.
+
+SITE_LABEL_CATEGORY = {"productivity": "WebApp", "ecommerce": "Ecommerce",
+                       "small-business": "Business", "dashboard": "Dashboard"}
+SITE_LABEL_MODEL = {"claude-code": "Claude", "antigravity": "Gemini", "codex-astra": "Codex"}
+# The detectors know four outcomes; the agent's own, more detailed one stays in agent_outcome.
+DETECTOR_OUTCOME = {"completed": "done", "gave_up": "give_up", "max_steps": "max_steps",
+                    "stuck": "give_up", "left_site": "give_up", "ended_without_verdict": "give_up",
+                    "refused": "give_up"}
+
+
+def site_label(category, site_model):
+    a, b = SITE_LABEL_CATEGORY.get(category), SITE_LABEL_MODEL.get(site_model)
+    return f"{a}-{b}" if a and b else None
+
+
+def build_measurements(run, log_dir):
+    """The detectors' view of a run: one measurement per action.
+
+    sig_before/sig_after are "<url path>|<screen id>". The screen id goes up by
+    one whenever an action visibly changes the screen (page, pixels, a typed
+    value, a download), so equal signatures mean nothing visible happened.
+    error_message and target_found describe the screen *after* the action.
+    """
+    steps = run["steps"]
+    out, screen_id, scroll_total = [], 0, 0
+    for i, s in enumerate(steps):
+        before = f"{s['page_before']}|{screen_id}"
+        if s["page_after"] != s["page_before"] or s["state_changed"] or s.get("visual_changed"):
+            screen_id += 1
+        if s["action"] == "scroll":
+            moved = s.get("scroll_window_delta_px") or 0
+            # Window scroll is measured; a scroll inside a panel reads 0 there,
+            # so count the requested distance when the screen visibly moved.
+            scroll_total += moved or (s["scroll_distance"] or 0 if s.get("visual_changed") else 0)
+        found = s.get("target_found_after")
+        if found is None and "target_found_after" not in s and i + 1 < len(steps):
+            found = steps[i + 1].get("target_found")  # logs from before target_found_after existed
+        shot = s.get("screenshot_after_path")
+        out.append({
+            "n": s["step"],
+            "action": s["action"],
+            "coords": s["coordinates"] if s["action"] == "click" else None,
+            "target": s.get("target"),
+            "input_value": s.get("input_value"),
+            "reasoning": s.get("model_reasoning"),
+            # Relative to the log file, which sits next to its <run_id>_screenshots folder.
+            "screenshot": f"{Path(shot).parent.name}/{Path(shot).name}" if shot else None,
+            "sig_before": before,
+            "sig_after": f"{s['page_after']}|{screen_id}",
+            "state_changed": before != f"{s['page_after']}|{screen_id}",
+            "scroll_total": scroll_total,
+            "timestamp": s.get("timestamp_iso"),
+            "error_message": s.get("error_message"),
+            "target_found": found,
+            "notices": [f"downloaded {d}" for d in s.get("downloads") or []] or None,
+        })
+    return out
+
+
+def detector_fields(run, log_dir):
+    """Top-level keys the detectors and baseline lookup read, plus measurements."""
+    outcome = run.get("agent_outcome") or run.get("outcome")
+    return {
+        "session_id": run["run_id"],
+        "site": site_label(run["category"], run["model"]),
+        "task_completed": outcome == "completed",
+        "agent_outcome": outcome,
+        "outcome_for_detectors": DETECTOR_OUTCOME.get(outcome, "error"),
+        "measurements": build_measurements(run, log_dir),
+    }
 
 
 # Share of the screen that must change for a step to count as visibly changing
@@ -180,6 +263,10 @@ class Agent:
             skipped_actions=self.skipped_actions,
             api_keys_used=self.api_keys_used,
         )
+        fields = detector_fields(self.run, self.report_dir)
+        # "outcome" is the detectors' key; keep the agent's detailed outcome alongside.
+        fields["outcome"] = fields.pop("outcome_for_detectors")
+        self.run.update(fields)
         self.report_path.write_text(json.dumps(self.run, indent=2))
 
     def _maybe_dismiss_banner(self, browser):
@@ -195,6 +282,9 @@ class Agent:
         visible error message belongs to that step: that is the action that
         triggered it. Errors on the starting page go to the run itself.
         """
+        if self.steps:
+            # What the model could see after the previous action (detectors read it that way).
+            self.steps[-1]["target_found_after"] = turn.found_target
         if not turn.error_message:
             return
         if self.steps:

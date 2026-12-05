@@ -1,0 +1,136 @@
+{
+  "run_id": "20261205T002240Z_antigravity-change-viewing-timeframe",
+  "category": "dashboard",
+  "model": "antigravity",
+  "task": "Change Viewing Timeframe",
+  "site": "Dashboard-Gemini",
+  "task_spec": {
+    "name": "antigravity-change-viewing-timeframe",
+    "category": "dashboard",
+    "site_model": "antigravity",
+    "baseline_task": "Change Viewing Timeframe",
+    "site_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+    "task": "Change the dashboard so it shows the last 90 days instead of its current timeframe.",
+    "success_criteria": "The dashboard shows data for the last 90 days.",
+    "source_file": "tasks/dashboard/antigravity-change-viewing-timeframe.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-05T00:22:40+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 6.08,
+      "timestamp_iso": "2026-12-05T00:22:46.185+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          211,
+          122
+        ]
+      },
+      "coordinates": [
+        211,
+        122
+      ],
+      "model_coordinates": [
+        165,
+        170
+      ],
+      "target": "90D button",
+      "input_value": null,
+      "url_before": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "url_after": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_before": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "page_after": "/tastelabsuxprobe/sites/dashboard/antigravity/",
+      "fingerprint_before": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 92952,
+        "content_hash": "0a9194b277c0c67d",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "fingerprint_after": {
+        "url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+        "content_length": 123580,
+        "content_hash": "2ad61045229339e9",
+        "form_hash": "9904aeffbff5535c"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0227,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/dashboard/antigravity/20261205T002240Z_antigravity-change-viewing-timeframe_screenshots/step_00.png",
+      "screenshot_after_path": "reports/dashboard/antigravity/20261205T002240Z_antigravity-change-viewing-timeframe_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Click on the 90D timeframe option to update the dashboard to show the last 90 days.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: The dashboard has been successfully updated to show data for the last 90 days.",
+  "final_url": "https://joshuahan07.github.io/tastelabsuxprobe/sites/dashboard/antigravity/",
+  "success_check": null,
+  "finished_at": "2026-12-05T00:22:49.100+00:00",
+  "duration_seconds": 9.0,
+  "total_steps": 1,
+  "cumulative_scroll_distance": 0,
+  "usage": {
+    "input_tokens": 3398,
+    "output_tokens": 767,
+    "requests": 2
+  },
+  "model_notes": [
+    "Click on the 90D timeframe option to update the dashboard to show the last 90 days.",
+    "The 90D filter button is now selected and the dashboard displays data for the last 90 days (Aug 1, 2026 \u2013 Oct 30, 2026)."
+  ],
+  "loop_warnings": [],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261205T002240Z_antigravity-change-viewing-timeframe",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        211,
+        122
+      ],
+      "target": "90D button",
+      "input_value": null,
+      "reasoning": "Click on the 90D timeframe option to update the dashboard to show the last 90 days.",
+      "screenshot": "20261205T002240Z_antigravity-change-viewing-timeframe_screenshots/step_01.png",
+      "sig_before": "/tastelabsuxprobe/sites/dashboard/antigravity/|0",
+      "sig_after": "/tastelabsuxprobe/sites/dashboard/antigravity/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-05T00:22:46.185+00:00",
+      "error_message": null,
+      "target_found": null,
+      "notices": null
+    }
+  ]
+}
