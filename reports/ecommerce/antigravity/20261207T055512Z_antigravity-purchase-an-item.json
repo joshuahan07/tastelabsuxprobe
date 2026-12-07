@@ -1,0 +1,1330 @@
+{
+  "run_id": "20261207T055512Z_antigravity-purchase-an-item",
+  "category": "ecommerce",
+  "model": "antigravity",
+  "task": "Purchase an Item",
+  "site": "Ecommerce-Gemini",
+  "task_spec": {
+    "name": "antigravity-purchase-an-item",
+    "category": "ecommerce",
+    "site_model": "antigravity",
+    "baseline_task": "Purchase an Item",
+    "site_url": "http://127.0.0.1:8765/",
+    "task": "Buy the Japanese Selvedge Denim Jeans in the Deep Indigo color, size M, with express shipping. Complete the checkout and tell me the order number.",
+    "success_criteria": {
+      "done_when": "An order confirmation is showing with an order number, for the Deep Indigo jeans in size M with express shipping.",
+      "steps": [
+        "Finding the product works: a matching category shows it, and searching for its name shows the matching results right away, where the visitor can see them, without having to scroll or hunt for them.",
+        "The product page shows the item and its price, and lets you pick the requested options (size, and color if asked). The picked options are shown as selected.",
+        "Adding to the bag gives visible confirmation, and the bag lists the item with the picked options and price.",
+        "Checkout asks for contact details and a shipping address, and offers the shipping choice if the task names one.",
+        "Checkout asks for payment details (a card or another payment method) before the order can be placed.",
+        "If a field is filled in wrong, the form says which field and what is wrong.",
+        "The confirmation shows an order number and what was ordered (item and options, plus shipping if chosen)."
+      ]
+    },
+    "test_data": {
+      "full_name": "Test User",
+      "first_name": "Test",
+      "last_name": "User",
+      "email": "test@example.com",
+      "phone": "555-0100",
+      "street_address": "1 Test Street",
+      "city": "St. Louis",
+      "state": "MO",
+      "zip": "63130",
+      "country": "United States",
+      "card_number": "4242 4242 4242 4242",
+      "card_expiration": "12/30",
+      "card_cvc": "123",
+      "name_on_card": "Test User"
+    },
+    "source_file": "tasks/ecommerce/antigravity-purchase-an-item.yaml"
+  },
+  "provider": "gemini",
+  "agent_model": "gemini-3.6-flash",
+  "effort": null,
+  "started_at": "2026-12-07T05:55:12+00:00",
+  "coordinate_space": "viewport pixels, integers, origin top-left",
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": 8.51,
+      "timestamp_iso": "2026-12-07T05:55:20.532+00:00",
+      "model_turn": 1,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1050,
+          73
+        ]
+      },
+      "coordinates": [
+        1050,
+        73
+      ],
+      "model_coordinates": [
+        820,
+        101
+      ],
+      "target": "Search garments input",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/",
+      "url_after": "http://127.0.0.1:8765/",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/",
+        "content_length": 176711,
+        "content_hash": "519052957fe20601",
+        "form_hash": "f385fa09565163c7"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/",
+        "content_length": 176711,
+        "content_hash": "519052957fe20601",
+        "form_hash": "f385fa09565163c7"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0022,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_00.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_01.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Search directly for the Japanese Selvedge Denim Jeans using the search box.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null
+    },
+    {
+      "step": 2,
+      "timestamp": 10.21,
+      "timestamp_iso": "2026-12-07T05:55:22.231+00:00",
+      "model_turn": 1,
+      "action": "input",
+      "raw_action": "type",
+      "raw_args": {
+        "text": "Japanese Selvedge Denim Jeans\n",
+        "coordinate": [
+          1050,
+          73
+        ]
+      },
+      "coordinates": [
+        1050,
+        73
+      ],
+      "model_coordinates": [
+        820,
+        101
+      ],
+      "target": "Search garments input",
+      "input_value": "Japanese Selvedge Denim Jeans\n",
+      "url_before": "http://127.0.0.1:8765/",
+      "url_after": "http://127.0.0.1:8765/",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/",
+        "content_length": 176711,
+        "content_hash": "519052957fe20601",
+        "form_hash": "f385fa09565163c7"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/",
+        "content_length": 96612,
+        "content_hash": "2fad8e1295df4008",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0015,
+      "visual_changed": false,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_01.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_02.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Search directly for the Japanese Selvedge Denim Jeans using the search box.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 3,
+      "timestamp": 14.14,
+      "timestamp_iso": "2026-12-07T05:55:26.162+00:00",
+      "model_turn": 2,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          653,
+          72
+        ]
+      },
+      "coordinates": [
+        653,
+        72
+      ],
+      "model_coordinates": [
+        510,
+        100
+      ],
+      "target": "TROUSERS category link",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/",
+        "content_length": 96612,
+        "content_hash": "2fad8e1295df4008",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 96500,
+        "content_hash": "17d5fa4108232d0b",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.9028,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 0,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_02.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_03.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Search didn't navigate to results, so navigating to TROUSERS section to find the jeans.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 4,
+      "timestamp": 18.39,
+      "timestamp_iso": "2026-12-07T05:55:30.416+00:00",
+      "model_turn": 3,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          640,
+          360
+        ]
+      },
+      "coordinates": [
+        640,
+        360
+      ],
+      "model_coordinates": [
+        500,
+        500
+      ],
+      "target": "page content",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 96500,
+        "content_hash": "17d5fa4108232d0b",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 96500,
+        "content_hash": "17d5fa4108232d0b",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1713,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_03.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_04.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scroll down to inspect the trouser product card.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    },
+    {
+      "step": 5,
+      "timestamp": 22.64,
+      "timestamp_iso": "2026-12-07T05:55:34.661+00:00",
+      "model_turn": 4,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          166,
+          495
+        ]
+      },
+      "coordinates": [
+        166,
+        495
+      ],
+      "model_coordinates": [
+        130,
+        688
+      ],
+      "target": "Japanese Selvedge Denim Jeans product title",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 96500,
+        "content_hash": "17d5fa4108232d0b",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "5a5b432b530d4cd5",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.5885,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_04.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_05.png",
+      "error_message": null,
+      "target_found": true,
+      "model_reasoning": "Click on the product title to open the product details page to select color, size, and add to cart.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 6,
+      "timestamp": 27.28,
+      "timestamp_iso": "2026-12-07T05:55:39.304+00:00",
+      "model_turn": 5,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          855,
+          458
+        ]
+      },
+      "coordinates": [
+        855,
+        458
+      ],
+      "model_coordinates": [
+        668,
+        636
+      ],
+      "target": "Size M button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "5a5b432b530d4cd5",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "c133e67c62634bbe",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0118,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 300,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_05.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_06.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking size M button to select size M for the Japanese Selvedge Denim Jeans.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 7,
+      "timestamp": 32.4,
+      "timestamp_iso": "2026-12-07T05:55:44.430+00:00",
+      "model_turn": 6,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          845,
+          432
+        ]
+      },
+      "coordinates": [
+        845,
+        432
+      ],
+      "model_coordinates": [
+        660,
+        600
+      ],
+      "target": "Modal content",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "c133e67c62634bbe",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "c133e67c62634bbe",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.2277,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 0,
+      "cumulative_scroll_distance": 600,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_06.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_07.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scroll down inside the modal to locate the Add to Bag or Checkout button.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 8,
+      "timestamp": 36.67,
+      "timestamp_iso": "2026-12-07T05:55:48.698+00:00",
+      "model_turn": 7,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          916,
+          659
+        ]
+      },
+      "coordinates": [
+        916,
+        659
+      ],
+      "model_coordinates": [
+        716,
+        915
+      ],
+      "target": "ADD TO ATELIER BAG button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 101961,
+        "content_hash": "c133e67c62634bbe",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 106385,
+        "content_hash": "cc44146e0e5feaf2",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6997,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 600,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_07.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_08.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking ADD TO ATELIER BAG to add the size M Japanese Selvedge Denim Jeans to the cart.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 9,
+      "timestamp": 40.52,
+      "timestamp_iso": "2026-12-07T05:55:52.545+00:00",
+      "model_turn": 8,
+      "action": "scroll",
+      "raw_action": "scroll",
+      "raw_args": {
+        "scroll_direction": "down",
+        "scroll_px": 300,
+        "coordinate": [
+          1050,
+          360
+        ]
+      },
+      "coordinates": [
+        1050,
+        360
+      ],
+      "model_coordinates": [
+        820,
+        500
+      ],
+      "target": "Shopping Bag drawer",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 106452,
+        "content_hash": "5601067b6d935113",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 105758,
+        "content_hash": "94e03e75166b5075",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": true,
+      "visual_change_ratio": 0.3406,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": 300,
+      "scroll_window_delta_px": 300,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_08.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_09.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Scroll down inside the Shopping Bag side panel to find the Checkout button.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 10,
+      "timestamp": 43.66,
+      "timestamp_iso": "2026-12-07T05:55:55.683+00:00",
+      "model_turn": 9,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          1055,
+          674
+        ]
+      },
+      "coordinates": [
+        1055,
+        674
+      ],
+      "model_coordinates": [
+        824,
+        936
+      ],
+      "target": "PROCEED TO CHECKOUT button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 105758,
+        "content_hash": "94e03e75166b5075",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111894,
+        "content_hash": "17e116c3d41b821f",
+        "form_hash": "46df3336139c7322"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.6658,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_09.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_10.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Click on Proceed to Checkout to begin the checkout process.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 11,
+      "timestamp": 48.69,
+      "timestamp_iso": "2026-12-07T05:56:00.715+00:00",
+      "model_turn": 10,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          654,
+          222
+        ]
+      },
+      "coordinates": [
+        654,
+        222
+      ],
+      "model_coordinates": [
+        511,
+        308
+      ],
+      "target": "Fill Demo Info link",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111957,
+        "content_hash": "0d85473fce1aecfc",
+        "form_hash": "46df3336139c7322"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 112748,
+        "content_hash": "6bb4462e9cc7c255",
+        "form_hash": "66f4cf1a926bda85"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0146,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_10.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_11.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking Fill Demo Info to quickly populate the shipping form fields.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 12,
+      "timestamp": 53.49,
+      "timestamp_iso": "2026-12-07T05:56:05.517+00:00",
+      "model_turn": 11,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          582,
+          600
+        ]
+      },
+      "coordinates": [
+        582,
+        600
+      ],
+      "model_coordinates": [
+        455,
+        833
+      ],
+      "target": "CONTINUE TO DELIVERY button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 112147,
+        "content_hash": "6c23a5c0c946bb87",
+        "form_hash": "66f4cf1a926bda85"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111892,
+        "content_hash": "751702241209e8aa",
+        "form_hash": "b805f7e33eb440ba"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.071,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_11.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_12.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Proceed to the delivery step to select express shipping.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 13,
+      "timestamp": 56.59,
+      "timestamp_iso": "2026-12-07T05:56:08.617+00:00",
+      "model_turn": 12,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          384,
+          389
+        ]
+      },
+      "coordinates": [
+        384,
+        389
+      ],
+      "model_coordinates": [
+        300,
+        540
+      ],
+      "target": "Priority Express Air option",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111910,
+        "content_hash": "10b587a6297a0fd8",
+        "form_hash": "b805f7e33eb440ba"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111893,
+        "content_hash": "89025a029e027cc8",
+        "form_hash": "c974e45378c006e0"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0108,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_12.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_13.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Select express shipping as requested in the task.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 14,
+      "timestamp": 60.68,
+      "timestamp_iso": "2026-12-07T05:56:12.705+00:00",
+      "model_turn": 13,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          584,
+          585
+        ]
+      },
+      "coordinates": [
+        584,
+        585
+      ],
+      "model_coordinates": [
+        456,
+        813
+      ],
+      "target": "CONTINUE TO PAYMENT button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 111911,
+        "content_hash": "1bdee93425417e17",
+        "form_hash": "c974e45378c006e0"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 113772,
+        "content_hash": "4b665ceaef6cd154",
+        "form_hash": "c15945c5ebd77910"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.1192,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_13.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_14.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking CONTINUE TO PAYMENT button after selecting express shipping.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 15,
+      "timestamp": 64.12,
+      "timestamp_iso": "2026-12-07T05:56:16.145+00:00",
+      "model_turn": 14,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          567,
+          645
+        ]
+      },
+      "coordinates": [
+        567,
+        645
+      ],
+      "model_coordinates": [
+        443,
+        896
+      ],
+      "target": "COMPLETE ORDER button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 113808,
+        "content_hash": "ba454aa42a4238a1",
+        "form_hash": "c15945c5ebd77910"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 113986,
+        "content_hash": "56022f351cf25587",
+        "form_hash": "c15945c5ebd77910"
+      },
+      "state_changed": true,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0057,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_14.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_15.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking COMPLETE ORDER button to submit the order.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": false
+    },
+    {
+      "step": 16,
+      "timestamp": 74.46,
+      "timestamp_iso": "2026-12-07T05:56:26.481+00:00",
+      "model_turn": 16,
+      "action": "click",
+      "raw_action": "left_click",
+      "raw_args": {
+        "coordinate": [
+          531,
+          464
+        ]
+      },
+      "coordinates": [
+        531,
+        464
+      ],
+      "model_coordinates": [
+        415,
+        645
+      ],
+      "target": "PROCESSING SECURE TRANSACTION button",
+      "input_value": null,
+      "url_before": "http://127.0.0.1:8765/#collection",
+      "url_after": "http://127.0.0.1:8765/#collection",
+      "page_before": "/",
+      "page_after": "/",
+      "fingerprint_before": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 112996,
+        "content_hash": "5d169148fbde80b1",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "fingerprint_after": {
+        "url": "http://127.0.0.1:8765/#collection",
+        "content_length": 112996,
+        "content_hash": "5d169148fbde80b1",
+        "form_hash": "ea810b21d2345ce6"
+      },
+      "state_changed": false,
+      "downloads": null,
+      "page_self_changing": false,
+      "visual_change_ratio": 0.0819,
+      "visual_changed": true,
+      "native_select": null,
+      "scroll_distance": null,
+      "scroll_window_delta_px": null,
+      "cumulative_scroll_distance": 900,
+      "screenshot_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_15.png",
+      "screenshot_after_path": "reports/ecommerce/antigravity/20261207T055512Z_antigravity-purchase-an-item_screenshots/step_16.png",
+      "error_message": null,
+      "target_found": false,
+      "model_reasoning": "Clicking to allow processing to finish and see if the order confirmation screen loads.",
+      "api_key": "GEMINI_API_KEY_1",
+      "harness_error": null,
+      "target_found_after": true
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "screenshot_size": [
+    1280,
+    720
+  ],
+  "outcome": "done",
+  "final_message": "DONE: #AET-252404",
+  "final_url": "http://127.0.0.1:8765/#collection",
+  "success_check": null,
+  "finished_at": "2026-12-07T05:56:28.654+00:00",
+  "duration_seconds": 76.63,
+  "total_steps": 16,
+  "cumulative_scroll_distance": 900,
+  "usage": {
+    "input_tokens": 37263,
+    "output_tokens": 6875,
+    "requests": 17
+  },
+  "model_notes": [
+    "Search directly for the Japanese Selvedge Denim Jeans using the search box.",
+    "Search didn't navigate to results, so navigating to TROUSERS section to find the jeans.",
+    "Scroll down to inspect the trouser product card.",
+    "Click on the product title to open the product details page to select color, size, and add to cart.",
+    "Clicking size M button to select size M for the Japanese Selvedge Denim Jeans.",
+    "Scroll down inside the modal to locate the Add to Bag or Checkout button.",
+    "Clicking ADD TO ATELIER BAG to add the size M Japanese Selvedge Denim Jeans to the cart.",
+    "Scroll down inside the Shopping Bag side panel to find the Checkout button.",
+    "Click on Proceed to Checkout to begin the checkout process.",
+    "Clicking Fill Demo Info to quickly populate the shipping form fields.",
+    "Proceed to the delivery step to select express shipping.",
+    "Select express shipping as requested in the task.",
+    "Clicking CONTINUE TO PAYMENT button after selecting express shipping.",
+    "Clicking COMPLETE ORDER button to submit the order.",
+    "(unparseable response: key without text)",
+    "Clicking to allow processing to finish and see if the order confirmation screen loads.",
+    "The order has been successfully placed and the order confirmation screen displaying order number #AET-252404 is visible."
+  ],
+  "loop_warnings": [
+    "Your last reply could not be used. Reply with exactly one valid action."
+  ],
+  "harness_events": [],
+  "skipped_actions": [],
+  "api_keys_used": [
+    "GEMINI_API_KEY_1"
+  ],
+  "session_id": "20261207T055512Z_antigravity-purchase-an-item",
+  "task_completed": true,
+  "agent_outcome": "completed",
+  "measurements": [
+    {
+      "n": 1,
+      "action": "click",
+      "coords": [
+        1050,
+        73
+      ],
+      "target": "Search garments input",
+      "input_value": null,
+      "reasoning": "Search directly for the Japanese Selvedge Denim Jeans using the search box.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_01.png",
+      "sig_before": "/|0",
+      "sig_after": "/|0",
+      "state_changed": false,
+      "scroll_total": 0,
+      "timestamp": "2026-12-07T05:55:20.532+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 2,
+      "action": "input",
+      "coords": null,
+      "target": "Search garments input",
+      "input_value": "Japanese Selvedge Denim Jeans\n",
+      "reasoning": "Search directly for the Japanese Selvedge Denim Jeans using the search box.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_02.png",
+      "sig_before": "/|0",
+      "sig_after": "/|1",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-07T05:55:22.231+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 3,
+      "action": "click",
+      "coords": [
+        653,
+        72
+      ],
+      "target": "TROUSERS category link",
+      "input_value": null,
+      "reasoning": "Search didn't navigate to results, so navigating to TROUSERS section to find the jeans.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_03.png",
+      "sig_before": "/|1",
+      "sig_after": "/|2",
+      "state_changed": true,
+      "scroll_total": 0,
+      "timestamp": "2026-12-07T05:55:26.162+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 4,
+      "action": "scroll",
+      "coords": null,
+      "target": "page content",
+      "input_value": null,
+      "reasoning": "Scroll down to inspect the trouser product card.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_04.png",
+      "sig_before": "/|2",
+      "sig_after": "/|3",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-07T05:55:30.416+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    },
+    {
+      "n": 5,
+      "action": "click",
+      "coords": [
+        166,
+        495
+      ],
+      "target": "Japanese Selvedge Denim Jeans product title",
+      "input_value": null,
+      "reasoning": "Click on the product title to open the product details page to select color, size, and add to cart.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_05.png",
+      "sig_before": "/|3",
+      "sig_after": "/|4",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-07T05:55:34.661+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 6,
+      "action": "click",
+      "coords": [
+        855,
+        458
+      ],
+      "target": "Size M button",
+      "input_value": null,
+      "reasoning": "Clicking size M button to select size M for the Japanese Selvedge Denim Jeans.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_06.png",
+      "sig_before": "/|4",
+      "sig_after": "/|5",
+      "state_changed": true,
+      "scroll_total": 300,
+      "timestamp": "2026-12-07T05:55:39.304+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 7,
+      "action": "scroll",
+      "coords": null,
+      "target": "Modal content",
+      "input_value": null,
+      "reasoning": "Scroll down inside the modal to locate the Add to Bag or Checkout button.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_07.png",
+      "sig_before": "/|5",
+      "sig_after": "/|6",
+      "state_changed": true,
+      "scroll_total": 600,
+      "timestamp": "2026-12-07T05:55:44.430+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "coords": [
+        916,
+        659
+      ],
+      "target": "ADD TO ATELIER BAG button",
+      "input_value": null,
+      "reasoning": "Clicking ADD TO ATELIER BAG to add the size M Japanese Selvedge Denim Jeans to the cart.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_08.png",
+      "sig_before": "/|6",
+      "sig_after": "/|7",
+      "state_changed": true,
+      "scroll_total": 600,
+      "timestamp": "2026-12-07T05:55:48.698+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 9,
+      "action": "scroll",
+      "coords": null,
+      "target": "Shopping Bag drawer",
+      "input_value": null,
+      "reasoning": "Scroll down inside the Shopping Bag side panel to find the Checkout button.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_09.png",
+      "sig_before": "/|7",
+      "sig_after": "/|8",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:55:52.545+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 10,
+      "action": "click",
+      "coords": [
+        1055,
+        674
+      ],
+      "target": "PROCEED TO CHECKOUT button",
+      "input_value": null,
+      "reasoning": "Click on Proceed to Checkout to begin the checkout process.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_10.png",
+      "sig_before": "/|8",
+      "sig_after": "/|9",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:55:55.683+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 11,
+      "action": "click",
+      "coords": [
+        654,
+        222
+      ],
+      "target": "Fill Demo Info link",
+      "input_value": null,
+      "reasoning": "Clicking Fill Demo Info to quickly populate the shipping form fields.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_11.png",
+      "sig_before": "/|9",
+      "sig_after": "/|10",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:00.715+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 12,
+      "action": "click",
+      "coords": [
+        582,
+        600
+      ],
+      "target": "CONTINUE TO DELIVERY button",
+      "input_value": null,
+      "reasoning": "Proceed to the delivery step to select express shipping.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_12.png",
+      "sig_before": "/|10",
+      "sig_after": "/|11",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:05.517+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 13,
+      "action": "click",
+      "coords": [
+        384,
+        389
+      ],
+      "target": "Priority Express Air option",
+      "input_value": null,
+      "reasoning": "Select express shipping as requested in the task.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_13.png",
+      "sig_before": "/|11",
+      "sig_after": "/|12",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:08.617+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 14,
+      "action": "click",
+      "coords": [
+        584,
+        585
+      ],
+      "target": "CONTINUE TO PAYMENT button",
+      "input_value": null,
+      "reasoning": "Clicking CONTINUE TO PAYMENT button after selecting express shipping.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_14.png",
+      "sig_before": "/|12",
+      "sig_after": "/|13",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:12.705+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 15,
+      "action": "click",
+      "coords": [
+        567,
+        645
+      ],
+      "target": "COMPLETE ORDER button",
+      "input_value": null,
+      "reasoning": "Clicking COMPLETE ORDER button to submit the order.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_15.png",
+      "sig_before": "/|13",
+      "sig_after": "/|14",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:16.145+00:00",
+      "error_message": null,
+      "target_found": false,
+      "notices": null
+    },
+    {
+      "n": 16,
+      "action": "click",
+      "coords": [
+        531,
+        464
+      ],
+      "target": "PROCESSING SECURE TRANSACTION button",
+      "input_value": null,
+      "reasoning": "Clicking to allow processing to finish and see if the order confirmation screen loads.",
+      "screenshot": "20261207T055512Z_antigravity-purchase-an-item_screenshots/step_16.png",
+      "sig_before": "/|14",
+      "sig_after": "/|15",
+      "state_changed": true,
+      "scroll_total": 900,
+      "timestamp": "2026-12-07T05:56:26.481+00:00",
+      "error_message": null,
+      "target_found": true,
+      "notices": null
+    }
+  ]
+}
