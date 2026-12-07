@@ -126,6 +126,6 @@ One caveat on attribution: every manual defect in the table above came from an A
 
 **Agent capability is a confound.** When the agent fails, we cannot always tell whether the site is confusing or the agent is weak at that interaction. Drag-and-drop, hover menus and date pickers are known weak points. Every flag in this document was reviewed by hand against the screenshots.
 
-**Quota constrained the run count.** The free Gemini tier allows roughly 15 to 20 requests per key per day and one run takes 9 to 26. Three of twelve sites have been run. Remaining runs are queued across rotated keys.
+**Quota constrained the run count.** The free Gemini tier allows roughly 15 to 20 requests per key per day and one run takes 9 to 26. All twelve sites have now been run: one hand-checked run per site, then two more runs with the expectation check (the second also with the probe). Key 1 has billing, so quota no longer limits runs.
 
 **One defect source is unexamined.** The agent found AETHER's broken search twice without flagging it, which means our logs may already contain evidence of defects we are not extracting. Re-reading existing logs for abandoned sub-goals is worth doing before collecting more.
