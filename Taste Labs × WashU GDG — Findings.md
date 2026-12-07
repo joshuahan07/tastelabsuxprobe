@@ -84,7 +84,7 @@ We tested two directions, both now built and described under "Three methods" bel
 
 ## Human versus detector, by defect type
 
-Twelve sites, one verified agent run each. The detectors produced 5 flags and none was a real UX problem. People found 26 real problems by inspection.
+Twelve sites, one verified agent run each. The detectors produced 5 flags and none was a real UX problem. People found 24 distinct real problems by inspection.
 
 | Defect type | Found by hand | Found by detectors | Why the detectors miss it |
 | --- | --- | --- | --- |
@@ -100,9 +100,13 @@ Twelve sites, one verified agent run each. The detectors produced 5 flags and no
 | Scroll-only navigation | 0 | 4 | **False positives.** The human scrolled with 0 clicks; the agent clicked once. The detector treats a 0-click baseline as 1 and ignores scroll, so being more efficient reads as inefficient. |
 | Optional field filled | 0 | 1 | **False positive.** The agent set an optional Project field the human left blank. |
 
-**The dominant pattern is dead affordances.** Seven of the 26 are an element that reads as clickable and does nothing: priority tags, a chevron, two profile pictures, a highlighted card, a decorative avatar. It is the single most common thing these models get wrong, and it is invisible to behavioural detection by construction, because the agent is told to complete a task and a dead control is not on the path.
+**How the 24 were counted.** The source list has 26 entries: 17 from the team's defect tables and 9 noted during agent runs. Two are the same defect logged twice, once by looking and once from a run: the Halden hover bar ("hovering over the size covers the image and the name" in the team table, and "clicking the title adds an XS" from the run) and AETHER's product photo ("wrong image for the clothing" in the team table, and "jeans photo shows a woman in a red dress" from the run). That leaves 24 distinct defects.
 
-**Zero overlap.** Not one of the 26 was independently caught by a detector, and not one of the 5 flags was real. The two methods do not partially agree; they look at different things entirely.
+**The type assignments are a judgment call.** Several findings do not fit cleanly into any of the nine types: Zenith's due-time and priority tags sharing a colour, Zenith's calendar colour reading as urgency, Ninebark's reviews being saved only in the visitor's own browser, Zenith assigning a new task to "Alex" without asking, folio's "Choose a valid deadline." error not saying which part is wrong, and FORM's confirmation not listing what was ordered. Each was placed in the closest type, so the per-type counts are approximate. The total of 24 is not.
+
+**The dominant pattern is dead affordances.** Seven of the 24 are an element that reads as clickable and does nothing: priority tags, a chevron, two profile pictures, a highlighted card, a decorative avatar. It is the single most common thing these models get wrong, and it is invisible to behavioural detection by construction, because the agent is told to complete a task and a dead control is not on the path.
+
+**Zero overlap.** Not one of the 24 was independently caught by a detector, and not one of the 5 flags was real. The two methods do not partially agree; they look at different things entirely.
 
 ## Three methods
 

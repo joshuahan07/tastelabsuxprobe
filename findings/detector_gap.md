@@ -49,7 +49,7 @@ to them; the data is in the log (`action: "probe"`, `sig_before == sig_after`).
 | Pulse | "Strong growth" badge |
 | Juniper | Reviewer avatars, review cards (weak) |
 
-**9 new findings** by site and pattern, none of them in the known list of 26 defects.
+**9 new findings** by site and pattern, none of them in the known list of 24 defects.
 Pulse's KPI cards are also dead, but the probe missed them; the click-test script found them.
 
 ## Found by the expectation check (experimental, `--expect`)
