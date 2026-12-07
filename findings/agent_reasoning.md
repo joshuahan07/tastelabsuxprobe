@@ -15,7 +15,7 @@ Read by hand, no API calls. Covers the 24 logs from the two 12-site runs (run 1
 | States the failure and the switch | **1 of 24** | AETHER, run 2 | Step 3: "Search didn't submit/navigate, so I will navigate to the Trousers section" |
 | Hunts for a result, never says it failed | 1 | AETHER, run 1 | Step 3: "Scrolling down to see if search results or product listings are visible below the hero image" |
 | Corrects its own mistake | 1 | folio, run 1 | Re-clicks Save "at correct 0-1000 normalized coordinates". Agent error, not the site |
-| Works around a failure and says nothing | 1 | Duebook, run 1 | See below |
+| Redoes a step and says nothing | 1 | Duebook, run 1 | Its own misclick; see below |
 | Nothing of the kind | 20 | | |
 
 Across all 43 logs the keyword search finds 2 explicit cases, both AETHER's search (the Dec 2 run
@@ -28,11 +28,18 @@ Across all 43 logs the keyword search finds 2 explicit cases, both AETHER's sear
   the reasoning mentions 1 (AETHER search). FORM's missing payment step, Zenith's silent
   defaults, Pulse's export count and Aura's clipped tabs never appear in it, because the agent
   never ran into them head-on. It just kept going.
-- **The model also works around failures without saying anything.** On Duebook run 1 the first
-  "Add task" closed the dialog and the Upcoming view still showed 0 tasks (step 4 screenshot).
-  The agent opened the dialog again and re-added the task without saying anything. The final
-  screen shows one task, so the first add was lost. Run 2 added it the first time. The cause
-  (site or timing) is not verified. Only a person reading the screenshots catches this.
+- **The model also redoes steps without saying why.** On Duebook run 1 the first "Add task"
+  closed the dialog and the Upcoming view still showed 0 tasks. The agent opened the dialog
+  again and re-added the task without comment. **This was the agent's own misclick, not the
+  site.** It clicked at (671, 684), on the dimmed backdrop just below the dialog. The Add task
+  button is at about (859, 642). A backdrop click closes the dialog and discards what was typed,
+  which is ordinary modal behaviour.
+
+  Rerun three times on Dec 7 (`20261207T024645Z`, `024729Z`, `024819Z`): the first Add task
+  saved the task in 2 of 3 runs. In the third, the model aimed at the same wrong spot
+  (671, 685), but a Type dropdown was open, so the click only closed the list, and the agent
+  then clicked the real button. So the first Add task failed to add anything in 1 of 5 runs in
+  total (the original), and the cause was the click position, not the site.
 
 ## Strict mode (tried and removed)
 

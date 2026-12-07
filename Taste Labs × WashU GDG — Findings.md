@@ -1,6 +1,6 @@
 # Taste Labs × WashU GDG — Findings
 
-Dec 1, 2026 · @Joshua Han
+Dec 1, 2026, updated Dec 7, 2026 · @Joshua Han
 
 ## What we ran
 
@@ -17,15 +17,21 @@ Model settings where recorded: Claude Opus 5.5 at medium effort, Gemini 3.8 Flas
 
 **Human baselines.** One team member walked every task on every site manually and recorded clicks, scroll direction, pages visited, backtracking and completion. Thirty-six walks in total. A click is a mouse or trackpad click; typing into a field counts as one click regardless of keystrokes.
 
-**Agent runs.** Three completed at time of writing, verified against the final screen in each case:
+**Agent runs.** The agent (Gemini 3.6 Flash, screenshots only) walked one task on each of the twelve sites, in three rounds:
+
+1. One run per site, every flag and screenshot reviewed by hand. This is the basis of the "Human versus detector" table below.
+2. Run 1 with the expectation check (`findings/expectation_check.md`). 12 of 12 tasks completed.
+3. Run 2 with the expectation check and the affordance probe, with no code, criteria or task changes since run 1 (`findings/reproducibility.md`). 12 of 12 completed.
+
+The first three runs, before the task set was final (Dec 1), are kept below because they shaped the method:
 
 - AETHER (e-commerce, Antigravity): buy Deep Indigo jeans in size M with express shipping. Completed, order AET-175007, 16 requests, 12 clicks against a human baseline of 15.
 - Duebook (productivity, Claude Code): add an assignment with course, due date, priority and reminder. Completed correctly in 9 requests.
 - Metric (dashboard, Codex Astra): filter to refunded orders, open the most valuable, mark it Shipped. Completed the status change but reported the wrong order afterward.
 
-## Detector findings
+## Detector findings (first three runs)
 
-Across three completed runs the automated detectors produced four flags, and on review all four were false positives.
+Across the first three completed runs the automated detectors produced four flags, and on review all four were false positives.
 
 | Run | Flag | Severity | Verdict |
 | --- | --- | --- | --- |
@@ -42,7 +48,7 @@ Both of these are measurement problems we can fix. The first by rendering dropdo
 
 ## Manual findings
 
-Every genuine defect we have so far came from a person looking at the site, not from the detectors.
+In the first three runs every genuine defect came from a person looking at the site, not from the detectors.
 
 | Site | Category | Problem | What happens |
 | --- | --- | --- | --- |
@@ -59,7 +65,7 @@ The booking-slot and validation problems are the most serious on this list. A si
 
 ## What the detectors missed
 
-Eight real defects found by hand, zero found by the detectors. Four detector flags, all of them false positives. That ratio is our most useful result so far.
+Eight real defects found by hand, zero found by the detectors. Four detector flags, all of them false positives. The twelve-site table below holds the same pattern.
 
 The reason is structural rather than a bug in the detection code. Our five categories infer a defect from the agent getting stuck, and an agent that does not get stuck produces no signal. But a capable agent routes around problems the same way a person does.
 
@@ -74,7 +80,7 @@ The same applies to the other misses:
 
 **What this means for the method.** Behavioural detection catches a specific class of failure: the ones that block progress. It is blind to failures that degrade the experience without stopping it, and blind to anything the agent can work around. An honest version of this tool reports what it caught and is explicit about what it structurally cannot catch.
 
-Two directions worth testing. First, instruct the agent to attempt plausible-looking interactions outside the task path, which would surface the dead tags. Second, add a judgment pass where a model reviews the final screenshots for content and layout problems, which would catch the mismatched photo and the wrapped logo but gives up the reproducibility of deterministic detection.
+We tested two directions, both now built and described under "Three methods" below. First, an affordance probe that clicks plausible-looking elements outside the task path, which surfaces dead tags. Second, an expectation check where a model compares the finished run against what a correct completion looks like. It catches problems the agent worked around, but it is model judgment and gives up some of the reproducibility of deterministic detection.
 
 ## Human versus detector, by defect type
 
@@ -98,6 +104,18 @@ Twelve sites, one verified agent run each. The detectors produced 5 flags and no
 
 **Zero overlap.** Not one of the 26 was independently caught by a detector, and not one of the 5 flags was real. The two methods do not partially agree; they look at different things entirely.
 
+## Three methods
+
+| Method | What it is | Result on twelve sites | Repeated on run 2 |
+| --- | --- | --- | --- |
+| Detectors | Five deterministic rules over the step log, no model calls | 5 flags, 0 real | |
+| Affordance probe | After the task, the model picks up to 5 off-task elements that look clickable; the harness clicks each and records whether anything happened | 9 dead elements nobody had listed, each confirmed by hand (Metric date chip, folio tag and avatar, Zenith topic tags, row avatars and PRO badge, Pulse badge, Juniper avatars and review card) | 17 of 17 overlapping verdicts agreed |
+| Expectation check | After the task, the model compares the run with step-by-step success criteria and blames each gap on the site, the agent or unclear | 7 gaps on 6 sites, all blamed on the site, no false alarms. 2 new: Zenith's silent due date and priority, Ninebark's address with no city | 6 of 7 held; Ninebark flipped, on a criterion already flagged as badly worded |
+
+The detectors see only what blocks the agent. The probe sees what the agent never touched, and the expectation check sees what the agent worked around. Details in `findings/affordance_probe.md`, `findings/expectation_check.md` and `findings/reproducibility.md`.
+
+We also tried a fourth idea and removed it: a strict mode where the agent logs each path it abandons. It found only AETHER's search, which the expectation check already had, and logged one of the agent's own misclicks as site friction. The expectation check avoids that because every gap carries a cause (`findings/agent_reasoning.md`).
+
 ## Cross-model patterns
 
 Three patterns held across all three generators, which makes them properties of how models build web UIs rather than quirks of one site.
@@ -112,7 +130,7 @@ This showed up in the baselines before we noticed it any other way: most small b
 
 **Checkout flows converged on a similar length.** Human walkthroughs needed 16 mandatory clicks on the Claude Code store, 16 on Antigravity, and 13 on Codex Astra. The variation between models was smaller than we expected.
 
-One caveat on attribution: every manual defect in the table above came from an Antigravity site. That is not yet evidence that Antigravity is worse. Those were the sites inspected most closely, and the other eight have not had the same scrutiny.
+One caveat on attribution: every defect in the early manual findings table came from an Antigravity site, because those were inspected first. The twelve-site table covers all three generators, but we have not counted defects per generator, so this is not evidence that any one model is worse.
 
 ## Limitations
 
@@ -128,4 +146,6 @@ One caveat on attribution: every manual defect in the table above came from an A
 
 **Quota constrained the run count.** The free Gemini tier allows roughly 15 to 20 requests per key per day and one run takes 9 to 26. All twelve sites have now been run: one hand-checked run per site, then two more runs with the expectation check (the second also with the probe). Key 1 has billing, so quota no longer limits runs.
 
-**One defect source is unexamined.** The agent found AETHER's broken search twice without flagging it, which means our logs may already contain evidence of defects we are not extracting. Re-reading existing logs for abandoned sub-goals is worth doing before collecting more.
+**The agent's reasoning is not read by anything.** The model states that a path failed in 1 of the 24 runs from the two twelve-site rounds (AETHER's search, run 2), and in 2 of 43 logs overall, both AETHER. That text never becomes a finding. It covers 1 of the 7 expectation-check gaps, so it is not a substitute for the check. The model also redoes steps without explanation: on Duebook it re-added a task after misclicking the dialog backdrop, which we traced by hand (`findings/agent_reasoning.md`).
+
+**Known limits of the probe and expectation check.** `mailto:` links read as dead, a probe whose effect survives a reload uses up the planning limit early, and one expectation-check criterion (Ninebark's city) flipped between runs. Left unfixed so run 1 and run 2 stay comparable (`findings/reproducibility.md`).
