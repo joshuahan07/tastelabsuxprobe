@@ -2,9 +2,9 @@
 
 Turns raw defect-detector output into a report a person would actually read.
 
-Normally you don't call it directly: `runner/run_analysis.py` builds a report after
-every agent run (and `--report-only` rebuilds them all). Use it by hand to
-re-render one log or to tweak options.
+Normally you don't call it directly: `run_test.py` builds a report after every
+agent run (skip it with `--no-report`). Use it by hand to re-render one log or to
+tweak options.
 
 The detectors in `defect_detector/` print things like:
 

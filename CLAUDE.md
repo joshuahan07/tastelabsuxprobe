@@ -12,7 +12,6 @@ controls a human never would, which destroys the signal we measure.
 agent/       the loop (Joshua)
 tasks/       YAML task definitions
 reports/     run logs, organized by category/model
-baselines/   human-walked runs for comparison (Jeremy)
 findings/    observations and writeups
 docs/        planning doc, prompts, defect categories
 sites/       generated websites, by category/model

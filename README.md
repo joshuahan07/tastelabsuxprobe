@@ -5,20 +5,35 @@ UX defects it runs into. WashU GDG × Taste Labs, Fall 2026.
 
 The agent sees **only screenshots**: no DOM, HTML, accessibility tree, URL or
 selectors. That keeps it finding controls the way a person would, which is the
-signal we're measuring. When it struggles, that struggle is the finding.
+signal we're measuring.
+
+We started from the idea that when the agent struggles, that struggle is the finding.
+It wasn't. The five behavioural detectors found 0 of the 24 real defects people found
+by hand, because a capable agent routes around problems instead of struggling with
+them. That is why we built two post-task checks: the affordance probe clicks
+plausible-looking elements the task never touched, and the expectation check compares
+the finished run with what a correct completion looks like. Results are in
+[`Taste Labs × WashU GDG — Findings.md`](Taste%20Labs%20×%20WashU%20GDG%20—%20Findings.md).
 
 ## The pipeline
 
 ```
-tasks/<category>/*.yaml ──▶ agent/ ──▶ reports/<category>/<model>/
-     (what to do)          (does it)     (step log + screenshots)
-                                                 │
-                                                 ▼
-                                         defect_detector/  (flags problems in the log)
-                                                 │
-                                                 ▼
-defect_detector/baselines.csv ──────────▶ report_builder/ ──▶ findings/<category>/<model>/
- (human-walked runs, the reference)       (readable report)    + findings/summary.md
+tasks/<category>/*.yaml ──▶ agent/ ──────────────────────▶ reports/<category>/<model>/
+     (what to do)          (does the task)                (step log + screenshots)
+                              │                                   │
+                              │ after a completed task            │
+                              ├─ --expect  expectation check      │
+                              │   (did the right things happen?)  │
+                              ├─ --probe   affordance probe       │
+                              │   (do off-task controls work?)    │
+                              │                                   │
+                              └─ results logged as steps ────────▶┤
+                                                                  ▼
+                                          defect_detector/  (behavioural flags from the log)
+                                                                  │
+                                                                  ▼
+defect_detector/baselines.csv ──────────────────────────▶ report_builder/ ──▶ findings/<category>/<model>/
+ (human-walked runs, the reference)                       (readable report)    + findings/summary.md
 ```
 
 1. **Pick a site and a task.** Sites live in `sites/<category>/<model>/`; tasks in `tasks/<category>/`.
@@ -26,11 +41,10 @@ defect_detector/baselines.csv ──────────▶ report_builder/ 
 3. **Walk the same task as a human** and record it as a column in `defect_detector/baselines.csv`.
 4. **Build the report.** `report_builder` runs every detector on the log, compares it against the matching human run (by the log's `category`, `model` and `task`), and writes a markdown report into `findings/`.
 
-`runner/run_analysis.py` does steps 2 and 4 for every site and task in one go.
-
-> **Status (Dec 3, 2026):** the whole pipeline runs and is covered by tests, but only
-> with a scripted stand-in for the model. It has not yet been run with Claude itself.
-> See [`TODO.md`](TODO.md) for that and the known limitations.
+> **Status (Dec 2026):** the pipeline has run with a real model: two full passes across
+> all 12 sites, 24 runs, every task completed, using Gemini 3.6 Flash. The expectation
+> check ran on both passes and the affordance probe on the second. Known limitations are
+> in the findings doc and `findings/`.
 
 ## Setup
 
@@ -68,17 +82,17 @@ python -m pytest tests/
 | `--headed` | Show the browser window |
 | `--no-report` | Skip report_builder after the run |
 
-`runner/run_analysis.py` and `python -m agent` are from an earlier version of the agent and no longer run.
-
 ## How the agent works
 
 Each step:
 
-1. The harness takes a 1280x800 screenshot of the page.
-2. Claude gets the task, a one-line-per-step history of its own earlier actions, and that
-   screenshot, and calls an `act` tool with one action: `click x,y`, `type text`,
-   `key Enter`, `scroll up/down`, `back`, `done` or `give_up`. In the same call it reports
-   what it sees: any error message on screen, and whether the thing it needs is visible.
+1. The harness takes a 1280x720 screenshot of the page.
+2. The model gets the task, a one-line-per-step history of its own earlier actions, and
+   that screenshot, and returns one action: click, type, key, scroll, back, done or give
+   up. In the same reply it reports what it sees: any error message on screen, and
+   whether the thing it needs is visible. The default model is Gemini 3.6 Flash
+   (`gemini-3.6-flash`), which answers with a JSON object. Claude is available with
+   `--provider anthropic`, which uses Anthropic's computer-use tool instead.
 3. The harness performs the action with the mouse and keyboard, waits for the screen to
    settle, and records what happened.
 
@@ -140,14 +154,12 @@ python -m report_builder defect_detector/sample_log.json -o findings/sample_repo
 |---|---|
 | `agent/` | The agent (Joshua). `loop.py` runs the screenshot → model → action cycle and writes the step log; `browser.py` drives Chromium (Playwright) and measures page, scroll and screen changes; `models.py` holds the Gemini and Claude calls; `expectation.py` and `probe.py` are the two post-task checks. `run_test.py` runs one task. |
 | `tasks/` | Task definitions in YAML, one folder per site category: 12 tasks, 3 per category, named exactly as in `baselines.csv`. `example.yaml` is the template, including per-site starting state. |
-| `sites/` | The websites under test, generated by different coding models: `sites/<category>/<model>/` where model is `antigravity`, `claude-code`, or `codex-astra`. The start page is `index.html` or `dist/index.html`; the harness serves each folder on a local port. `small-business/antigravity/` is empty, so its runs are skipped. |
-| `runner/` | `run_analysis.py`: the old batch runner. It imports the earlier agent and no longer runs; use `run_test.py`. |
+| `sites/` | The websites under test, generated by different coding models: `sites/<category>/<model>/` where model is `antigravity`, `claude-code`, or `codex-astra`. The start page is `index.html` or `dist/index.html`; the harness serves each folder on a local port. `small-business/antigravity/` (Aura) has no code in the repo, so its task runs against the live deployment. |
 | `reports/` | Raw agent output: step logs and screenshots, `reports/<category>/<model>/`. |
 | `defect_detector/` | One deterministic detector per defect category (Jay). Each can run on its own: `python defect_detector/dead_end.py <log.json>`. `baselines.csv` holds the human-walked runs of every task on every site (Jeremy); check what's parsed with `python -m report_builder.baselines`. `sample_log.json` is a hand-written example log. |
 | `report_builder/` | Runs all detectors on a log and writes the readable report. Command line or Python import. [Docs](report_builder/README.md). |
 | `findings/` | Generated reports (`<category>/<model>/<task>.md`), `summary.md`, and written observations. |
-| `tests/` | Pytest suite. `fixtures/site/` is a small page with controls at known positions, so a scripted model can walk into each defect on purpose. `test_pipeline.py` also runs every task on every real site. |
-| `baselines/` | Empty for now; the baselines CSV moved to `defect_detector/`. |
+| `tests/` | Pytest suite for `report_builder`: detector findings on the sample log, baseline matching, log-format checks and the command line. No API key needed. |
 | `docs/` | Planning doc, prompts, defect category definitions. |
 
 ## Defect categories
@@ -158,7 +170,7 @@ python -m report_builder defect_detector/sample_log.json -o findings/sample_repo
 | `discoverability_failure` | The thing you need is hard to find | More than 1500 px of scrolling before the agent reports the target in view |
 | `unclear_interaction` | A control doesn't do what it looks like | Clicking to a new page and going straight back within 5 s |
 | `unhelpful_error` | An error doesn't say how to fix it | Retrying the same click and getting the same error |
-| `inefficient_path` | The task takes far more steps than it should | Agent clicks ≥ 1.5× the human baseline (completed runs only) |
+| `inefficient_path` | The task takes far more steps than it should | Agent clicks ≥ 1.5× the human baseline (completed runs only). **Known bug:** a zero-click baseline is treated as one click and scrolling is ignored, so an agent that clicks once where the human scrolled is flagged. 4 of the 5 detector flags on the 12 sites came from this; see [`findings/detector_gap.md`](findings/detector_gap.md) |
 
 Detection is deterministic where possible. Model calls are reserved for
 judgment calls, like whether an error message is actually helpful.
